@@ -56,11 +56,11 @@ return [
         /*
          * Description rendered on the home page of the API documentation (`/docs/api`).
          */
-        'description' => 'API de la plateforme Nador Care (soins à domicile). Authentification par téléphone et code OTP, puis jeton `Bearer`. Langue des réponses : en-tête `Accept-Language` (`fr`, `ar`, `en`). Erreurs au format `{ message, code }`, où `code` est stable.',
+        'description' => 'API d\'Azul Santé (soins à domicile). Authentification par téléphone et code OTP, puis jeton `Bearer`. Langue des réponses : en-tête `Accept-Language` (`fr`, `ar`, `en`). Erreurs au format `{ message, code }`, où `code` est stable.',
     ],
 
     'ui' => [
-        'title' => 'Nador Care — API',
+        'title' => 'Azul Santé — API',
     ],
 
     /*

@@ -2,18 +2,20 @@ import 'package:flutter/material.dart';
 
 import 'nc_colors.dart';
 
-/// Logo Nador Care (piste C « Maison-pouls », 2026-11-24) : un toit au-dessus d'un tracé de
+/// Logo Azul Santé, ex-Nador Care (piste C « Maison-pouls », 2026-11-24) : un toit au-dessus d'un tracé de
 /// pouls, dans un carré arrondi comme l'icône de l'application, puis le nom. Même géométrie que
 /// `docs/marque/icone-patient.svg` (grille de 64).
 class NcLogo extends StatelessWidget {
   const NcLogo({this.name, this.size = 56, this.pro = false, super.key});
 
-  /// Nom affiché à côté du symbole (« Nador Care », « Nador Care Pro ») ; sans nom, le symbole seul.
+  /// Nom affiché à côté du symbole (« Azul Santé », « Azul Santé Pro ») ; sans nom, le symbole seul.
   final String? name;
   final double size;
 
   /// Couleurs de l'application soignant : fond teal profond, pouls orange clair.
   final bool pro;
+
+  static final RegExp _arabic = RegExp(r'[؀-ۿ]');
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +29,7 @@ class NcLogo extends StatelessWidget {
       return ExcludeSemantics(child: mark);
     }
 
-    // « Nador » en teal profond, le reste en teal : comme sur le site et le back-office.
+    // Premier mot (« Azul ») en teal profond, le reste en teal : comme sur le site et le back-office.
     final parts = name!.split(' ');
     final first = parts.first;
     final rest = parts.length > 1 ? ' ${parts.sublist(1).join(' ')}' : '';
@@ -55,8 +57,9 @@ class NcLogo extends StatelessWidget {
                 style: style,
                 children: <TextSpan>[TextSpan(text: rest, style: style?.copyWith(color: NcColors.primary))],
               ),
-              // Le nom de la marque s'écrit en lettres latines, de gauche à droite, même en arabe.
-              textDirection: TextDirection.ltr,
+              // « Azul Santé » s'écrit de gauche à droite, même dans un écran en arabe ; « أزول للصحة »
+              // (nom arabe de la marque, 2026-11-30) suit le sens de l'écran.
+              textDirection: _arabic.hasMatch(name!) ? Directionality.of(context) : TextDirection.ltr,
             ),
           ),
         ],

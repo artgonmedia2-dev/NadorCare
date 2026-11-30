@@ -1,9 +1,9 @@
 {
     "openapi": "3.1.2",
     "info": {
-        "title": "Nador Care \u2014 API",
+        "title": "Azul Sant\u00e9 \u2014 API",
         "version": "1.0.0",
-        "description": "API de la plateforme Nador Care (soins \u00e0 domicile). Authentification par t\u00e9l\u00e9phone et code OTP, puis jeton `Bearer`. Langue des r\u00e9ponses : en-t\u00eate `Accept-Language` (`fr`, `ar`, `en`). Erreurs au format `{ message, code }`, o\u00f9 `code` est stable."
+        "description": "API d'Azul Sant\u00e9 (soins \u00e0 domicile). Authentification par t\u00e9l\u00e9phone et code OTP, puis jeton `Bearer`. Langue des r\u00e9ponses : en-t\u00eate `Accept-Language` (`fr`, `ar`, `en`). Erreurs au format `{ message, code }`, o\u00f9 `code` est stable."
     },
     "servers": [
         {

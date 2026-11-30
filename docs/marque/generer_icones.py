@@ -1,4 +1,4 @@
-"""Produit les icônes PNG de Nador Care à partir du symbole (piste C « Maison-pouls »).
+"""Produit les icônes PNG d'Azul Santé (ex-Nador Care) à partir du symbole (piste C « Maison-pouls »).
 
 Même géométrie que icone-patient.svg et icone-soignant.svg (grille de 64). Le dessin est fait
 quatre fois plus grand puis réduit, pour des bords nets à toutes les tailles.

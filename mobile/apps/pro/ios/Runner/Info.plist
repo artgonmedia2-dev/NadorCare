@@ -7,15 +7,15 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Nador Care Pro</string>
+	<string>Azul Santé Pro</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Nador Care partage votre position avec le patient pendant votre trajet vers son domicile.</string>
+	<string>Azul Santé partage votre position avec le patient pendant votre trajet vers son domicile.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Nador Care utilise l'appareil photo pour photographier vos justificatifs et les photos des comptes rendus.</string>
+	<string>Azul Santé utilise l'appareil photo pour photographier vos justificatifs et les photos des comptes rendus.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Nador Care accède à vos photos pour joindre vos justificatifs.</string>
+	<string>Azul Santé accède à vos photos pour joindre vos justificatifs.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Nador Care utilise Face ID pour verrouiller l'application.</string>
+	<string>Azul Santé utilise Face ID pour verrouiller l'application.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

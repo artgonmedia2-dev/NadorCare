@@ -10,10 +10,10 @@ class NcLocalizationsFr extends NcLocalizations {
   NcLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get appNamePatient => 'Nador Care';
+  String get appNamePatient => 'Azul Santé';
 
   @override
-  String get appNamePro => 'Nador Care Pro';
+  String get appNamePro => 'Azul Santé Pro';
 
   @override
   String get languageName => 'Français';
@@ -93,7 +93,7 @@ class NcLocalizationsFr extends NcLocalizations {
 
   @override
   String get consentIntro =>
-      'Nador Care a besoin de votre accord pour créer votre compte.';
+      'Azul Santé a besoin de votre accord pour créer votre compte.';
 
   @override
   String get consentTerms =>
@@ -115,7 +115,7 @@ class NcLocalizationsFr extends NcLocalizations {
 
   @override
   String get emergencyNotice =>
-      'Nador Care ne remplace pas les urgences. En cas d\'urgence vitale, appelez le 141 ou le 15.';
+      'Azul Santé ne remplace pas les urgences. En cas d\'urgence vitale, appelez le 141 ou le 15.';
 
   @override
   String get unlockTitle => 'Application verrouillée';
@@ -129,7 +129,7 @@ class NcLocalizationsFr extends NcLocalizations {
 
   @override
   String get biometricReason =>
-      'Confirmez votre identité pour ouvrir Nador Care';
+      'Confirmez votre identité pour ouvrir Azul Santé';
 
   @override
   String homeGreeting(String name) {
@@ -348,7 +348,7 @@ class NcLocalizationsFr extends NcLocalizations {
 
   @override
   String get locationDenied =>
-      'Autorisez la localisation pour Nador Care dans les réglages du téléphone.';
+      'Autorisez la localisation pour Azul Santé dans les réglages du téléphone.';
 
   @override
   String get locationDisabled => 'Activez la localisation (GPS) du téléphone.';
@@ -625,7 +625,7 @@ class NcLocalizationsFr extends NcLocalizations {
 
   @override
   String get proCreateFileIntro =>
-      'Pour recevoir des missions, votre dossier doit être vérifié par Nador Care.';
+      'Pour recevoir des missions, votre dossier doit être vérifié par Azul Santé.';
 
   @override
   String get proStart => 'Commencer';
@@ -1138,7 +1138,7 @@ class NcLocalizationsFr extends NcLocalizations {
 
   @override
   String get proNoTeamBody =>
-      'Ce compte ne fait pas partie de l\'équipe Nador Care. Contactez l\'agence.';
+      'Ce compte ne fait pas partie de l\'équipe Azul Santé. Contactez l\'agence.';
 
   @override
   String get proPlanningTitle => 'Mon planning';
@@ -1515,7 +1515,7 @@ class NcLocalizationsFr extends NcLocalizations {
       'Langue, taille du texte, verrouillage, déconnexion';
 
   @override
-  String get profilePatientCaption => 'Compte patient Nador Care';
+  String get profilePatientCaption => 'Compte patient Azul Santé';
 
   @override
   String profileProfilesCount(int count) {
@@ -1560,7 +1560,7 @@ class NcLocalizationsFr extends NcLocalizations {
 
   @override
   String get onboardingPatient1Body =>
-      'Médecins, infirmiers et aides-soignants de Nador Care se déplacent à domicile, à Nador et dans sa région.';
+      'Médecins, infirmiers et aides-soignants de Azul Santé se déplacent à domicile, à Nador et dans sa région.';
 
   @override
   String get onboardingPatient2Title => 'Réservez en quelques gestes';
@@ -1577,7 +1577,7 @@ class NcLocalizationsFr extends NcLocalizations {
       'Notre coordination confirme votre demande ; vous voyez ensuite le soignant arriver, puis vous lisez le compte rendu.';
 
   @override
-  String get onboardingPro1Title => 'Bienvenue dans l\'équipe Nador Care';
+  String get onboardingPro1Title => 'Bienvenue dans l\'équipe Azul Santé';
 
   @override
   String get onboardingPro1Body =>

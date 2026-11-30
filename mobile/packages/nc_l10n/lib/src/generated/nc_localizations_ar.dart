@@ -10,10 +10,10 @@ class NcLocalizationsAr extends NcLocalizations {
   NcLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appNamePatient => 'Nador Care';
+  String get appNamePatient => 'أزول للصحة';
 
   @override
-  String get appNamePro => 'Nador Care Pro';
+  String get appNamePro => 'أزول للصحة Pro';
 
   @override
   String get languageName => 'العربية';
@@ -89,7 +89,7 @@ class NcLocalizationsAr extends NcLocalizations {
   String get consentTitle => 'قبل إنشاء حسابك';
 
   @override
-  String get consentIntro => 'يحتاج Nador Care إلى موافقتك لإنشاء حسابك.';
+  String get consentIntro => 'يحتاج أزول للصحة إلى موافقتك لإنشاء حسابك.';
 
   @override
   String get consentTerms => 'أوافق على الشروط العامة للاستخدام.';
@@ -110,7 +110,7 @@ class NcLocalizationsAr extends NcLocalizations {
 
   @override
   String get emergencyNotice =>
-      'Nador Care لا يعوض المستعجلات. في حالة خطر على الحياة، اتصل بالرقم 141 أو 15.';
+      'أزول للصحة لا يعوض المستعجلات. في حالة خطر على الحياة، اتصل بالرقم 141 أو 15.';
 
   @override
   String get unlockTitle => 'التطبيق مقفل';
@@ -122,7 +122,7 @@ class NcLocalizationsAr extends NcLocalizations {
   String get unlockButton => 'فتح القفل';
 
   @override
-  String get biometricReason => 'أكد هويتك لفتح Nador Care';
+  String get biometricReason => 'أكد هويتك لفتح أزول للصحة';
 
   @override
   String homeGreeting(String name) {
@@ -335,7 +335,7 @@ class NcLocalizationsAr extends NcLocalizations {
 
   @override
   String get locationDenied =>
-      'اسمح لـ Nador Care باستعمال الموقع من إعدادات الهاتف.';
+      'اسمح لـ أزول للصحة باستعمال الموقع من إعدادات الهاتف.';
 
   @override
   String get locationDisabled => 'شغل خدمة الموقع (GPS) في الهاتف.';
@@ -611,7 +611,7 @@ class NcLocalizationsAr extends NcLocalizations {
 
   @override
   String get proCreateFileIntro =>
-      'لاستقبال المهام، يجب أن يتحقق Nador Care من ملفك.';
+      'لاستقبال المهام، يجب أن يتحقق أزول للصحة من ملفك.';
 
   @override
   String get proStart => 'ابدأ';
@@ -1119,7 +1119,7 @@ class NcLocalizationsAr extends NcLocalizations {
 
   @override
   String get proNoTeamBody =>
-      'هذا الحساب ليس ضمن فريق Nador Care. اتصل بالوكالة.';
+      'هذا الحساب ليس ضمن فريق أزول للصحة. اتصل بالوكالة.';
 
   @override
   String get proPlanningTitle => 'جدولي';
@@ -1494,7 +1494,7 @@ class NcLocalizationsAr extends NcLocalizations {
   String get profileSettingsSubtitle => 'اللغة، حجم النص، القفل، تسجيل الخروج';
 
   @override
-  String get profilePatientCaption => 'حساب مريض في نادور كير';
+  String get profilePatientCaption => 'حساب مريض في أزول للصحة';
 
   @override
   String profileProfilesCount(int count) {
@@ -1545,7 +1545,7 @@ class NcLocalizationsAr extends NcLocalizations {
 
   @override
   String get onboardingPatient1Body =>
-      'أطباء وممرضو ومساعدو الرعاية في نادور كير يأتون إلى منزلك، في الناظور ونواحيها.';
+      'أطباء وممرضو ومساعدو الرعاية في أزول للصحة يأتون إلى منزلك، في الناظور ونواحيها.';
 
   @override
   String get onboardingPatient2Title => 'احجز بخطوات قليلة';
@@ -1562,7 +1562,7 @@ class NcLocalizationsAr extends NcLocalizations {
       'يؤكد فريق التنسيق طلبك، ثم ترى مقدّم الرعاية في الطريق، وتقرأ تقرير الرعاية بعد ذلك.';
 
   @override
-  String get onboardingPro1Title => 'مرحبًا بك في فريق نادور كير';
+  String get onboardingPro1Title => 'مرحبًا بك في فريق أزول للصحة';
 
   @override
   String get onboardingPro1Body =>

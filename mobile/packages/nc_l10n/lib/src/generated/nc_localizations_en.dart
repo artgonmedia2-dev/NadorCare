@@ -10,10 +10,10 @@ class NcLocalizationsEn extends NcLocalizations {
   NcLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appNamePatient => 'Nador Care';
+  String get appNamePatient => 'Azul Santé';
 
   @override
-  String get appNamePro => 'Nador Care Pro';
+  String get appNamePro => 'Azul Santé Pro';
 
   @override
   String get languageName => 'English';
@@ -90,7 +90,7 @@ class NcLocalizationsEn extends NcLocalizations {
 
   @override
   String get consentIntro =>
-      'Nador Care needs your agreement to create your account.';
+      'Azul Santé needs your agreement to create your account.';
 
   @override
   String get consentTerms => 'I accept the terms of use.';
@@ -111,7 +111,7 @@ class NcLocalizationsEn extends NcLocalizations {
 
   @override
   String get emergencyNotice =>
-      'Nador Care does not replace emergency services. In a life-threatening emergency, call 141 or 15.';
+      'Azul Santé does not replace emergency services. In a life-threatening emergency, call 141 or 15.';
 
   @override
   String get unlockTitle => 'App locked';
@@ -123,7 +123,7 @@ class NcLocalizationsEn extends NcLocalizations {
   String get unlockButton => 'Unlock';
 
   @override
-  String get biometricReason => 'Confirm your identity to open Nador Care';
+  String get biometricReason => 'Confirm your identity to open Azul Santé';
 
   @override
   String homeGreeting(String name) {
@@ -336,7 +336,7 @@ class NcLocalizationsEn extends NcLocalizations {
 
   @override
   String get locationDenied =>
-      'Allow location for Nador Care in the phone settings.';
+      'Allow location for Azul Santé in the phone settings.';
 
   @override
   String get locationDisabled => 'Turn on the phone\'s location (GPS).';
@@ -609,7 +609,7 @@ class NcLocalizationsEn extends NcLocalizations {
 
   @override
   String get proCreateFileIntro =>
-      'To receive assignments, your file must be verified by Nador Care.';
+      'To receive assignments, your file must be verified by Azul Santé.';
 
   @override
   String get proStart => 'Start';
@@ -1119,7 +1119,7 @@ class NcLocalizationsEn extends NcLocalizations {
 
   @override
   String get proNoTeamBody =>
-      'This account is not part of the Nador Care team. Contact the agency.';
+      'This account is not part of the Azul Santé team. Contact the agency.';
 
   @override
   String get proPlanningTitle => 'My schedule';
@@ -1495,7 +1495,7 @@ class NcLocalizationsEn extends NcLocalizations {
   String get profileSettingsSubtitle => 'Language, text size, lock, sign out';
 
   @override
-  String get profilePatientCaption => 'Nador Care patient account';
+  String get profilePatientCaption => 'Azul Santé patient account';
 
   @override
   String profileProfilesCount(int count) {
@@ -1540,7 +1540,7 @@ class NcLocalizationsEn extends NcLocalizations {
 
   @override
   String get onboardingPatient1Body =>
-      'Nador Care doctors, nurses and care assistants come to your home, in Nador and the surrounding area.';
+      'Azul Santé doctors, nurses and care assistants come to your home, in Nador and the surrounding area.';
 
   @override
   String get onboardingPatient2Title => 'Book in a few taps';
@@ -1557,7 +1557,7 @@ class NcLocalizationsEn extends NcLocalizations {
       'Our coordination team confirms your request; then you see the carer on the way and read the care report.';
 
   @override
-  String get onboardingPro1Title => 'Welcome to the Nador Care team';
+  String get onboardingPro1Title => 'Welcome to the Azul Santé team';
 
   @override
   String get onboardingPro1Body =>

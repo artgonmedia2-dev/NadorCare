@@ -292,7 +292,8 @@ class OtpLoginTest extends TestCase
             ->assertHeader('Content-Language', 'ar')
             ->assertJsonPath('message', __('api.otp.sent', locale: 'ar'));
 
-        $this->assertStringContainsString('Nador Care', $this->sms()->lastMessageTo(self::PHONE));
+        // En arabe, la marque s'écrit en arabe : أزول للصحة.
+        $this->assertStringContainsString('أزول للصحة', $this->sms()->lastMessageTo(self::PHONE));
         $this->assertSame(1, preg_match('/\p{Arabic}/u', $this->sms()->lastMessageTo(self::PHONE)));
 
         $this->verify(['code' => 'abc'], ['Accept-Language' => 'en'])

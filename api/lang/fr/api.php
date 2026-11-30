@@ -2,12 +2,12 @@
 
 return [
     'otp' => [
-        'sms' => ':code est votre code Nador Care. Il expire dans :minutes minutes. Ne le partagez avec personne.',
+        'sms' => ':code est votre code Azul Santé. Il expire dans :minutes minutes. Ne le partagez avec personne.',
         'sent' => 'Si ce numéro est valide, un code vient de lui être envoyé par SMS.',
     ],
     // Équipe de l'agence : invitation d'un soignant. Aucune donnée de patient.
     'team' => [
-        'invitation_sms' => 'Bienvenue dans l\'équipe Nador Care. Installez l\'application des soignants : :url Connectez-vous avec ce numéro.',
+        'invitation_sms' => 'Bienvenue dans l\'équipe Azul Santé. Installez l\'application des soignants : :url Connectez-vous avec ce numéro.',
     ],
     // Notifications push : jamais de donnée du patient, elles s'affichent sur l'écran verrouillé.
     'push' => [
@@ -41,7 +41,7 @@ return [
         'payment_method_unavailable' => 'Le paiement par carte n\'est pas encore disponible. Choisissez le paiement en espèces.',
         'address_not_covered' => 'Cette adresse est hors de la zone desservie pour le moment.',
         'slot_unavailable' => 'Ce créneau n\'est plus disponible. Choisissez-en un autre.',
-        'pro_account_unknown' => 'Ce numéro n\'est pas rattaché à l\'équipe Nador Care. Contactez l\'agence.',
+        'pro_account_unknown' => 'Ce numéro n\'est pas rattaché à l\'équipe Azul Santé. Contactez l\'agence.',
         'team_member_exists' => 'Ce numéro appartient déjà à un soignant de l\'équipe.',
         'phone_already_used' => 'Ce numéro est déjà utilisé par un autre compte.',
         'teleconsultation_unavailable' => 'La téléconsultation n\'est pas encore ouverte.',

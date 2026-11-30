@@ -1,4 +1,4 @@
-# Site public Nador Care
+# Site public Azul Santé
 
 Site Next.js (lot 7 du découpage) : présentation de l'offre et réservation en ligne, en français, arabe (droite à gauche) et anglais.
 
@@ -43,7 +43,7 @@ En développement, le code de connexion est dans `api\storage\logs\laravel.log`,
 - **Textes** : aucun texte en dur. Les textes communs avec l'application viennent des fichiers ARB de `mobile/packages/nc_l10n` (liste `sharedKeys` de `scripts/sync-texts.mjs`) ; ceux du site sont dans `src/i18n/web-texts.json`, dans les trois langues. `pnpm texts` régénère `src/i18n/generated`, qui est commité.
 - **Design** : style « Accessible & Ethical » (contraste élevé, texte de 17 px, cibles tactiles de 44 px et plus, focus visible). Couleurs et rayons en variables dans `src/app/globals.css`, sur le vert sarcelle de l'application. Polices Figtree (titres), Noto Sans (texte) et Noto Sans Arabic, téléchargées à la compilation par `next/font` puis servies par le site. Logo : piste C « Maison-pouls » (2026-11-24), `BrandMark` dans `components/icons.tsx`, icônes `src/app/icon.svg` et `apple-icon.png` ; source dans `docs/marque/`.
 - **Mise en page** (seconde refonte du 2026-11-24, après une revue visuelle) : trois fonds seulement (sable de l'accroche, gris clair `#F1F4F4` des pages comme dans les applications, teal profond du pied de page) ; boutons en pilule et cartes sans bordure, comme les applications ; un seul ornement, le tracé de pouls du logo sur la lisière de l'accroche (dessiné une fois, immobile si le visiteur réduit les animations). À éviter, relevé à la revue : surtitre au-dessus des titres, flèche sur les boutons, chiffres sans valeur de preuve, faux champs, bordure colorée sur un côté, une carte par question. Les listes de soins se présentent en lignes (comme la page des tarifs), avec l'icône de la catégorie (`CategoryIcon`).
-- **Pas de témoignage ni de chiffre inventé** : la section « Pourquoi choisir Nador Care » ne cite que des engagements réels du service.
+- **Pas de témoignage ni de chiffre inventé** : la section « Pourquoi choisir Azul Santé » ne cite que des engagements réels du service.
 - **Photos** : `public/images`, en WebP à 640 et 1200 px, affichées par `components/Picture.tsx`. Ce sont des illustrations générées avec Higgsfield (modèle `z_image`) le 2026-11-23, sans personne réelle ; à remplacer par de vraies photos quand il y en aura.
 - **Prix** : lus dans l'API, jamais recopiés. La majoration du soir vient de `/catalogue/surcharges`. Seule exception, provisoire : la garde-malade, dans `src/content/home-guard.ts` (question 26 de `docs/03-questions-ouvertes.md`).
 - **Sens de lecture** : marges et alignements en propriétés logiques (`margin-inline`, `inset-inline-start`). Numéros, codes, heures et montants portent la classe `ltr`.

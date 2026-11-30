@@ -2,11 +2,11 @@
 
 return [
     'otp' => [
-        'sms' => ':code is your Nador Care code. It expires in :minutes minutes. Do not share it with anyone.',
+        'sms' => ':code is your Azul Santé code. It expires in :minutes minutes. Do not share it with anyone.',
         'sent' => 'If this number is valid, a code has just been sent to it by SMS.',
     ],
     'team' => [
-        'invitation_sms' => 'Welcome to the Nador Care team. Install the caregivers app: :url Sign in with this number.',
+        'invitation_sms' => 'Welcome to the Azul Santé team. Install the caregivers app: :url Sign in with this number.',
     ],
     'push' => [
         'assigned' => ['title' => 'Assignment given', 'body' => 'The coordination team has assigned you a mission. Open the app to confirm it.'],
@@ -39,7 +39,7 @@ return [
         'payment_method_unavailable' => 'Card payment is not available yet. Choose cash payment.',
         'address_not_covered' => 'This address is outside the area served for now.',
         'slot_unavailable' => 'This time slot is no longer available. Choose another one.',
-        'pro_account_unknown' => 'This number is not part of the Nador Care team. Contact the agency.',
+        'pro_account_unknown' => 'This number is not part of the Azul Santé team. Contact the agency.',
         'team_member_exists' => 'This number already belongs to a caregiver of the team.',
         'phone_already_used' => 'This number is already used by another account.',
         'teleconsultation_unavailable' => 'Teleconsultation is not open yet.',

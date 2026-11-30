@@ -103,13 +103,13 @@ abstract class NcLocalizations {
   /// No description provided for @appNamePatient.
   ///
   /// In fr, this message translates to:
-  /// **'Nador Care'**
+  /// **'Azul Santé'**
   String get appNamePatient;
 
   /// No description provided for @appNamePro.
   ///
   /// In fr, this message translates to:
-  /// **'Nador Care Pro'**
+  /// **'Azul Santé Pro'**
   String get appNamePro;
 
   /// No description provided for @languageName.
@@ -253,7 +253,7 @@ abstract class NcLocalizations {
   /// No description provided for @consentIntro.
   ///
   /// In fr, this message translates to:
-  /// **'Nador Care a besoin de votre accord pour créer votre compte.'**
+  /// **'Azul Santé a besoin de votre accord pour créer votre compte.'**
   String get consentIntro;
 
   /// No description provided for @consentTerms.
@@ -289,7 +289,7 @@ abstract class NcLocalizations {
   /// No description provided for @emergencyNotice.
   ///
   /// In fr, this message translates to:
-  /// **'Nador Care ne remplace pas les urgences. En cas d\'urgence vitale, appelez le 141 ou le 15.'**
+  /// **'Azul Santé ne remplace pas les urgences. En cas d\'urgence vitale, appelez le 141 ou le 15.'**
   String get emergencyNotice;
 
   /// No description provided for @unlockTitle.
@@ -313,7 +313,7 @@ abstract class NcLocalizations {
   /// No description provided for @biometricReason.
   ///
   /// In fr, this message translates to:
-  /// **'Confirmez votre identité pour ouvrir Nador Care'**
+  /// **'Confirmez votre identité pour ouvrir Azul Santé'**
   String get biometricReason;
 
   /// No description provided for @homeGreeting.
@@ -727,7 +727,7 @@ abstract class NcLocalizations {
   /// No description provided for @locationDenied.
   ///
   /// In fr, this message translates to:
-  /// **'Autorisez la localisation pour Nador Care dans les réglages du téléphone.'**
+  /// **'Autorisez la localisation pour Azul Santé dans les réglages du téléphone.'**
   String get locationDenied;
 
   /// No description provided for @locationDisabled.
@@ -1213,7 +1213,7 @@ abstract class NcLocalizations {
   /// No description provided for @proCreateFileIntro.
   ///
   /// In fr, this message translates to:
-  /// **'Pour recevoir des missions, votre dossier doit être vérifié par Nador Care.'**
+  /// **'Pour recevoir des missions, votre dossier doit être vérifié par Azul Santé.'**
   String get proCreateFileIntro;
 
   /// No description provided for @proStart.
@@ -2089,7 +2089,7 @@ abstract class NcLocalizations {
   /// No description provided for @proNoTeamBody.
   ///
   /// In fr, this message translates to:
-  /// **'Ce compte ne fait pas partie de l\'équipe Nador Care. Contactez l\'agence.'**
+  /// **'Ce compte ne fait pas partie de l\'équipe Azul Santé. Contactez l\'agence.'**
   String get proNoTeamBody;
 
   /// No description provided for @proPlanningTitle.
@@ -2767,7 +2767,7 @@ abstract class NcLocalizations {
   /// No description provided for @profilePatientCaption.
   ///
   /// In fr, this message translates to:
-  /// **'Compte patient Nador Care'**
+  /// **'Compte patient Azul Santé'**
   String get profilePatientCaption;
 
   /// No description provided for @profileProfilesCount.
@@ -2815,7 +2815,7 @@ abstract class NcLocalizations {
   /// No description provided for @onboardingPatient1Body.
   ///
   /// In fr, this message translates to:
-  /// **'Médecins, infirmiers et aides-soignants de Nador Care se déplacent à domicile, à Nador et dans sa région.'**
+  /// **'Médecins, infirmiers et aides-soignants de Azul Santé se déplacent à domicile, à Nador et dans sa région.'**
   String get onboardingPatient1Body;
 
   /// No description provided for @onboardingPatient2Title.
@@ -2845,7 +2845,7 @@ abstract class NcLocalizations {
   /// No description provided for @onboardingPro1Title.
   ///
   /// In fr, this message translates to:
-  /// **'Bienvenue dans l\'équipe Nador Care'**
+  /// **'Bienvenue dans l\'équipe Azul Santé'**
   String get onboardingPro1Title;
 
   /// No description provided for @onboardingPro1Body.

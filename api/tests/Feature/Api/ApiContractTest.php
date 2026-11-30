@@ -105,7 +105,7 @@ class ApiContractTest extends TestCase
     {
         $document = $this->getJson('/docs/api.json')->assertOk()->json();
 
-        $this->assertSame('Nador Care — API', $document['info']['title']);
+        $this->assertSame('Azul Santé — API', $document['info']['title']);
         $this->assertArrayHasKey('/auth/otp/request', $document['paths']);
         $this->assertArrayHasKey('/auth/otp/verify', $document['paths']);
         $this->assertArrayHasKey('/me', $document['paths']);

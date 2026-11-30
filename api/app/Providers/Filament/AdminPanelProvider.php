@@ -32,7 +32,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->brandName('Nador Care')
+            ->brandName('Azul Santé')
             // Refonte du 2026-11-24 : même identité que le site (teal, Figtree, Noto Sans).
             ->brandLogo(fn () => view('filament.brand'))
             ->brandLogoHeight('2.5rem')
@@ -44,7 +44,7 @@ class AdminPanelProvider extends PanelProvider
             ->darkMode(false)
             ->profile()
             ->multiFactorAuthentication([
-                AppAuthentication::make()->recoverable()->brandName('Nador Care'),
+                AppAuthentication::make()->recoverable()->brandName('Azul Santé'),
             ], isRequired: true)
             ->colors([
                 // Nuances fixées à la main : la palette générée par Color::hex() éclaircit trop le teal. Les
