@@ -193,6 +193,67 @@ class CaregiverLedger
     }
 
     /**
+     * Missions réalisées semaine par semaine (lundi à dimanche, à Nador), des `$count`
+     * dernières semaines, la semaine en cours comprise, de la plus ancienne à la plus récente.
+     * Les minutes sont celles du créneau réservé.
+     *
+     * @return list<array{week_start: string, missions: int, minutes: int}>
+     */
+    public function weeks(string $professionalId, CarbonImmutable $now, int $count = 8): array
+    {
+        $timezone = (string) config('nadorcare.timezone');
+        $current = $now->setTimezone($timezone)->startOfWeek(CarbonImmutable::MONDAY);
+        $first = $current->subWeeks($count - 1);
+
+        $weeks = [];
+        for ($i = 0; $i < $count; $i++) {
+            $weeks[$first->addWeeks($i)->format('Y-m-d')] = 0;
+        }
+        $minutes = $weeks;
+        $missions = $weeks;
+
+        $bookings = Booking::query()
+            ->where('professional_id', $professionalId)
+            ->where('status', BookingStatus::Completed)
+            ->where('scheduled_at', '>=', $first->utc())
+            ->where('scheduled_at', '<', $current->addWeek()->utc())
+            ->get(['id', 'scheduled_at', 'scheduled_end_at']);
+
+        foreach ($bookings as $booking) {
+            $at = CarbonImmutable::instance($booking->scheduled_at)->setTimezone($timezone);
+            $week = $at->startOfWeek(CarbonImmutable::MONDAY)->format('Y-m-d');
+            $missions[$week]++;
+            if ($booking->scheduled_end_at !== null) {
+                $minutes[$week] += max(0, (int) $at->diffInMinutes($booking->scheduled_end_at));
+            }
+        }
+
+        $rows = [];
+        foreach (array_keys($weeks) as $week) {
+            $rows[] = ['week_start' => $week, 'missions' => $missions[$week], 'minutes' => $minutes[$week]];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * Minutes de soin des missions réalisées dans le mois (durée du créneau réservé).
+     */
+    public function minutes(string $professionalId, string $period): int
+    {
+        [$start, $end] = self::bounds($period);
+
+        return (int) Booking::query()
+            ->where('professional_id', $professionalId)
+            ->where('status', BookingStatus::Completed)
+            ->whereNotNull('scheduled_end_at')
+            ->where('scheduled_at', '>=', $start->utc())
+            ->where('scheduled_at', '<', $end->utc())
+            ->get(['scheduled_at', 'scheduled_end_at'])
+            ->sum(fn (Booking $booking) => max(0, (int) $booking->scheduled_at->diffInMinutes($booking->scheduled_end_at)));
+    }
+
+    /**
      * Remises d'espèces du mois, de la plus ancienne à la plus récente.
      *
      * @return list<array{date: string, amount: int, note: string|null}>

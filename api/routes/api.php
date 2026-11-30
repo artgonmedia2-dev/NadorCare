@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\DeviceController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\PatientProfileController;
 use App\Http\Controllers\Api\V1\PrescriptionController;
+use App\Http\Controllers\Api\V1\Pro\ActivityController;
 use App\Http\Controllers\Api\V1\Pro\InterventionController;
 use App\Http\Controllers\Api\V1\Pro\MissionController;
 use App\Http\Controllers\Api\V1\Pro\ProfileController;
@@ -48,6 +49,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
         Route::post('/profile/documents', [ProfileController::class, 'uploadDocument'])->name('profile.documents.store');
         Route::post('/profile/submit', [ProfileController::class, 'submit'])->name('profile.submit');
+        Route::get('/activity', [ActivityController::class, 'show'])->name('activity.show');
         Route::get('/schedule-requests', [ScheduleRequestController::class, 'index'])->name('schedule-requests.index');
         Route::post('/schedule-requests', [ScheduleRequestController::class, 'store'])->middleware('throttle:20,1')->name('schedule-requests.store');
         Route::delete('/schedule-requests/{scheduleRequest}', [ScheduleRequestController::class, 'destroy'])->name('schedule-requests.destroy');

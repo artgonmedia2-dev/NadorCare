@@ -17,6 +17,7 @@ use App\Services\Finance\CaregiverLedger;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Laravel\Sanctum\Sanctum;
 use Livewire\Livewire;
 use Tests\Support\CreatesAssignmentData;
 use Tests\TestCase;
@@ -261,5 +262,59 @@ class CaregiverAccountTest extends TestCase
 
         $this->actingAsStaff(Role::Coordinateur);
         $this->get('/admin/finance')->assertForbidden();
+    }
+
+    // --- Activité vue par le soignant ---
+
+    public function test_the_caregiver_reads_his_activity_by_week_and_for_the_month(): void
+    {
+        $this->completedMission('2026-12-01 10:00');
+        $this->completedMission('2026-12-03 15:00');
+        $this->completedMission('2026-12-04 09:00', collected: false);
+        $this->completedMission('2026-11-28 10:00');
+        $this->completedMission('2026-12-07 08:00');
+        // D'un autre soignant, ou pas encore réalisée : ne compte pas.
+        $this->completedMission('2026-12-02 10:00', professional: $this->createProfessional(['name' => 'Karim Bennani']));
+        $this->createBooking(BookingStatus::Assigned, '2026-12-08 10:00', $this->samira);
+        CaregiverRemuneration::query()->create(['professional_id' => $this->samira->id, 'period' => '2026-12-01', 'amount' => 450000, 'note' => 'Note interne']);
+
+        Sanctum::actingAs(User::query()->findOrFail($this->samira->user_id), ['app:pro']);
+        $response = $this->getJson('/api/v1/pro/activity')->assertOk();
+
+        $weeks = $response->json('data.weeks');
+        $this->assertCount(8, $weeks);
+        $this->assertSame('2026-10-19', $weeks[0]['week_start']);
+        $this->assertSame(['week_start' => '2026-11-23', 'missions' => 1, 'minutes' => 30], $weeks[5]);
+        $this->assertSame(['week_start' => '2026-11-30', 'missions' => 3, 'minutes' => 90], $weeks[6]);
+        $this->assertSame(['week_start' => '2026-12-07', 'missions' => 1, 'minutes' => 30], $weeks[7]);
+
+        $response->assertJsonPath('data.month.period', '2026-12')
+            ->assertJsonPath('data.month.missions', 4)
+            ->assertJsonPath('data.month.minutes', 120)
+            ->assertJsonPath('data.month.cash_collected', 30000)
+            ->assertJsonPath('data.month.cash_handed_over', 0)
+            ->assertJsonPath('data.month.remuneration', 450000)
+            // Novembre compris : quatre missions encaissées en espèces.
+            ->assertJsonPath('data.cash_to_hand_over', 40000);
+
+        // La note du comptable reste interne.
+        $this->assertStringNotContainsString('Note interne', $response->getContent());
+    }
+
+    public function test_the_remuneration_is_null_until_the_accountant_enters_it(): void
+    {
+        Sanctum::actingAs(User::query()->findOrFail($this->samira->user_id), ['app:pro']);
+
+        $this->getJson('/api/v1/pro/activity')->assertOk()
+            ->assertJsonPath('data.month.missions', 0)
+            ->assertJsonPath('data.month.remuneration', null)
+            ->assertJsonPath('data.cash_to_hand_over', 0);
+    }
+
+    public function test_a_patient_token_cannot_read_the_activity(): void
+    {
+        Sanctum::actingAs(User::query()->findOrFail($this->samira->user_id), ['app:patient']);
+
+        $this->getJson('/api/v1/pro/activity')->assertForbidden();
     }
 }

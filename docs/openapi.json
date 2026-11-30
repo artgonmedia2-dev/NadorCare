@@ -40,6 +40,9 @@
         },
         {
             "name": "Professionnel \u2014 intervention"
+        },
+        {
+            "name": "Professionnel \u2014 activit\u00e9"
         }
     ],
     "security": [
@@ -3043,6 +3046,105 @@
                     },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/pro/activity": {
+            "get": {
+                "operationId": "v1.pro.activity.show",
+                "description": "`weeks` : les huit derni\u00e8res semaines (lundi \u00e0 dimanche, heure de Nador), la semaine en\ncours comprise. `month` : le mois en cours ; `remuneration` est nul tant que le comptable\nne l'a pas saisie. `cash_to_hand_over` : esp\u00e8ces encore d\u00e9tenues pour l'agence, tous mois\nconfondus. Montants en centimes de dirham.",
+                "summary": "Mon activit\u00e9",
+                "tags": [
+                    "Professionnel \u2014 activit\u00e9"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "weeks": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "week_start": {
+                                                                "type": "string"
+                                                            },
+                                                            "missions": {
+                                                                "type": "string"
+                                                            },
+                                                            "minutes": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "week_start",
+                                                            "missions",
+                                                            "minutes"
+                                                        ]
+                                                    }
+                                                },
+                                                "month": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "period": {
+                                                            "type": "string"
+                                                        },
+                                                        "missions": {
+                                                            "type": "integer"
+                                                        },
+                                                        "minutes": {
+                                                            "type": "integer"
+                                                        },
+                                                        "cash_collected": {
+                                                            "type": "integer"
+                                                        },
+                                                        "cash_handed_over": {
+                                                            "type": "integer"
+                                                        },
+                                                        "remuneration": {
+                                                            "type": [
+                                                                "integer",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "period",
+                                                        "missions",
+                                                        "minutes",
+                                                        "cash_collected",
+                                                        "cash_handed_over",
+                                                        "remuneration"
+                                                    ]
+                                                },
+                                                "cash_to_hand_over": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "required": [
+                                                "weeks",
+                                                "month",
+                                                "cash_to_hand_over"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
