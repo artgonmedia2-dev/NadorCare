@@ -52,6 +52,21 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(env.preferences.settings.languageCode, 'ar');
+
+    // Puis la présentation, déjà en arabe : trois pages, « Commencer » sur la dernière.
+    expect(find.text(ar.onboardingPatient1Title), findsOneWidget);
+    expect(Directionality.of(tester.element(find.text(ar.onboardingPatient1Title))), TextDirection.rtl);
+    await tester.tap(find.byKey(const ValueKey<String>('onboarding-next')));
+    await tester.pumpAndSettle();
+    expect(find.text(ar.onboardingPatient2Title), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey<String>('onboarding-next')));
+    await tester.pumpAndSettle();
+    expect(find.text(ar.onboardingPatient3Title), findsOneWidget);
+    expect(find.text(ar.onboardingStart), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey<String>('onboarding-next')));
+    await tester.pumpAndSettle();
+
+    expect(env.preferences.settings.onboardingSeen, isTrue);
     expect(find.text(ar.phoneTitle), findsOneWidget);
     expect(Directionality.of(tester.element(find.text(ar.phoneTitle))), TextDirection.rtl);
     // Le numéro, lui, se saisit toujours de gauche à droite.
@@ -68,11 +83,47 @@ void main() {
   });
 
   testWidgets('une fois la langue choisie, elle n est plus redemandée', (tester) async {
-    final env = TestEnvironment(settings: const AppSettings(languageCode: 'en'));
+    final env = TestEnvironment(settings: const AppSettings(languageCode: 'en', onboardingSeen: true));
     await env.pumpApp(tester);
 
     expect(find.text(en.phoneTitle), findsOneWidget);
     expect(find.text(en.languageTitle), findsNothing);
+  });
+
+  testWidgets('la présentation se passe d un geste et ne revient plus', (tester) async {
+    final env = TestEnvironment(settings: const AppSettings(languageCode: 'fr'));
+    await env.pumpApp(tester);
+
+    expect(find.text(fr.onboardingPatient1Title), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey<String>('onboarding-skip')));
+    await tester.pumpAndSettle();
+
+    expect(find.text(fr.phoneTitle), findsOneWidget);
+    expect(env.preferences.settings.onboardingSeen, isTrue);
+
+    // Au lancement suivant, l'application ouvre directement la connexion.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await env.pumpApp(tester);
+    expect(find.text(fr.onboardingPatient1Title), findsNothing);
+    expect(find.text(fr.phoneTitle), findsOneWidget);
+  });
+
+  testWidgets('l application soignant a sa propre présentation', (tester) async {
+    await TestEnvironment(clientApp: ClientApp.pro, settings: const AppSettings(languageCode: 'fr')).pumpApp(tester);
+
+    expect(find.text(fr.onboardingPro1Title), findsOneWidget);
+    expect(find.text(fr.onboardingPatient1Title), findsNothing);
+  });
+
+  testWidgets('un compte déjà connecté ne voit pas la présentation', (tester) async {
+    final env = TestEnvironment(
+      settings: const AppSettings(languageCode: 'fr'),
+      session: InMemorySessionStorage(token: 'jeton', user: testUser),
+    );
+    await env.pumpApp(tester);
+
+    expect(find.text(fr.onboardingPatient1Title), findsNothing);
+    expect(find.byKey(const ValueKey<String>('home')), findsOneWidget);
   });
 
   testWidgets('l écran du numéro rappelle que le service ne remplace pas les urgences', (tester) async {

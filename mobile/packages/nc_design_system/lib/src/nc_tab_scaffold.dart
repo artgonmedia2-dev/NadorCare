@@ -36,7 +36,9 @@ class NcTabScaffold extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      body: body,
+      // Une mémoire de défilement par onglet : sans clé, les onglets, construits de la même façon,
+      // partageaient la position enregistrée, et un onglet s'ouvrait déjà défilé.
+      body: KeyedSubtree(key: PageStorageKey<String>('nc-tab-$index'), child: body),
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
           color: NcColors.card,

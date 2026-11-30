@@ -21,6 +21,7 @@ class AppSettings {
     this.languageCode,
     this.textSize = NcTextSize.normal,
     this.biometricEnabled = false,
+    this.onboardingSeen = false,
   });
 
   /// `null` tant que l'utilisateur n'a pas choisi : l'écran de langue s'affiche alors.
@@ -28,11 +29,15 @@ class AppSettings {
   final NcTextSize textSize;
   final bool biometricEnabled;
 
-  AppSettings copyWith({String? languageCode, NcTextSize? textSize, bool? biometricEnabled}) {
+  /// Vrai une fois la présentation du premier lancement vue (ou passée) sur cet appareil.
+  final bool onboardingSeen;
+
+  AppSettings copyWith({String? languageCode, NcTextSize? textSize, bool? biometricEnabled, bool? onboardingSeen}) {
     return AppSettings(
       languageCode: languageCode ?? this.languageCode,
       textSize: textSize ?? this.textSize,
       biometricEnabled: biometricEnabled ?? this.biometricEnabled,
+      onboardingSeen: onboardingSeen ?? this.onboardingSeen,
     );
   }
 
@@ -41,8 +46,9 @@ class AppSettings {
       other is AppSettings &&
       other.languageCode == languageCode &&
       other.textSize == textSize &&
-      other.biometricEnabled == biometricEnabled;
+      other.biometricEnabled == biometricEnabled &&
+      other.onboardingSeen == onboardingSeen;
 
   @override
-  int get hashCode => Object.hash(languageCode, textSize, biometricEnabled);
+  int get hashCode => Object.hash(languageCode, textSize, biometricEnabled, onboardingSeen);
 }

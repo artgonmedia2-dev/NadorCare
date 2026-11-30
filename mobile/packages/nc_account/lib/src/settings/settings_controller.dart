@@ -20,6 +20,9 @@ class SettingsController extends Notifier<AppSettings> {
 
   Future<void> setBiometricEnabled(bool enabled) => _update(state.copyWith(biometricEnabled: enabled));
 
+  /// La présentation du premier lancement ne se montre qu'une fois par appareil.
+  Future<void> markOnboardingSeen() => _update(state.copyWith(onboardingSeen: true));
+
   Future<void> _update(AppSettings settings) async {
     state = settings;
     await ref.read(preferencesStoreProvider).write(settings);

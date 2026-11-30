@@ -107,7 +107,7 @@ class FakeBiometricService implements BiometricService {
 class TestEnvironment {
   TestEnvironment({
     this.clientApp = ClientApp.patient,
-    AppSettings settings = const AppSettings(languageCode: 'fr'),
+    AppSettings settings = const AppSettings(languageCode: 'fr', onboardingSeen: true),
     FakeAuthApi? api,
     InMemorySessionStorage? session,
     FakeBiometricService? biometric,

@@ -11,7 +11,10 @@ import '../pro_providers.dart';
 /// Planning du soignant, en lecture : c'est l'agence qui fixe ses zones et sa semaine type.
 /// Pour le changer, il envoie une demande, que la coordination accepte ou refuse.
 class PlanningScreen extends ConsumerStatefulWidget {
-  const PlanningScreen({super.key});
+  const PlanningScreen({this.embedded = false, super.key});
+
+  /// Affiché dans un onglet de l'accueil : pas de barre de titre (elle resterait vide, sans retour).
+  final bool embedded;
 
   @override
   ConsumerState<PlanningScreen> createState() => _PlanningScreenState();
@@ -61,7 +64,7 @@ class _PlanningScreenState extends ConsumerState<PlanningScreen> {
     final slots = file?.availabilities ?? const <AvailabilitySlot>[];
 
     return NcPage(
-      appBar: AppBar(),
+      appBar: widget.embedded ? null : AppBar(),
       title: l10n.proPlanningTitle,
       subtitle: l10n.proPlanningHelp,
       children: <Widget>[

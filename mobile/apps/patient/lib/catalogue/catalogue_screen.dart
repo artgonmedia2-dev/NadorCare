@@ -13,7 +13,10 @@ import 'service_card.dart';
 
 /// Catalogue : les catégories, ou le résultat de la recherche dès qu'on tape deux caractères.
 class CatalogueScreen extends ConsumerStatefulWidget {
-  const CatalogueScreen({super.key});
+  const CatalogueScreen({this.embedded = false, super.key});
+
+  /// Affiché dans un onglet de l'accueil : pas de barre de titre (elle resterait vide, sans retour).
+  final bool embedded;
 
   @override
   ConsumerState<CatalogueScreen> createState() => _CatalogueScreenState();
@@ -49,7 +52,7 @@ class _CatalogueScreenState extends ConsumerState<CatalogueScreen> {
     final searching = _query.length >= 2;
 
     return NcPage(
-      appBar: AppBar(),
+      appBar: widget.embedded ? null : AppBar(),
       title: l10n.homeCatalogue,
       children: <Widget>[
         TextField(

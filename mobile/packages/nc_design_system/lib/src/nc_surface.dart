@@ -193,6 +193,39 @@ class NcStatusBadge extends StatelessWidget {
   }
 }
 
+/// Mention discrète (« Ordonnance obligatoire ») : une icône et un texte dans la couleur du ton,
+/// sans pastille de fond, pour qu'une mention répétée sur chaque ligne ne fasse pas de bruit.
+class NcInlineNote extends StatelessWidget {
+  const NcInlineNote({required this.label, required this.icon, this.tone = NcBadgeTone.progress, super.key});
+
+  final String label;
+  final IconData icon;
+  final NcBadgeTone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final (_, Color foreground) = ncToneColors(tone);
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Icon(icon, size: 16, color: foreground),
+        const SizedBox(width: NcSpacing.xs + 2),
+        Flexible(
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: foreground,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Une information en lecture : une icône, un libellé discret, puis la valeur.
 class NcInfoRow extends StatelessWidget {
   const NcInfoRow({required this.icon, required this.label, required this.value, super.key});

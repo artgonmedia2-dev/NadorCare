@@ -129,6 +129,27 @@ class FakeProApi implements ProApi {
   @override
   Future<List<ProfessionCategory>> categories() async => const <ProfessionCategory>[nurse, doctor];
 
+  /// Activité renvoyée par `/pro/activity` : huit semaines, la dernière en cours.
+  ProActivity activityData = ProActivity(
+    weeks: <ActivityWeek>[
+      for (var i = 0; i < 8; i++)
+        ActivityWeek(weekStart: DateTime(2026, 10, 5).add(Duration(days: 7 * i)), missions: i == 7 ? 2 : i, minutes: 30 * i),
+    ],
+    period: '2026-11',
+    missions: 6,
+    minutes: 270,
+    cashCollected: 150000,
+    cashHandedOver: 100000,
+    cashToHandOver: 50000,
+  );
+  int activityCalls = 0;
+
+  @override
+  Future<ProActivity> activity() async {
+    activityCalls++;
+    return activityData;
+  }
+
   @override
   Future<ProfessionalFile?> file() async {
     if (fileFailure != null) {
@@ -1065,6 +1086,90 @@ void main() {
         findsOneWidget,
       );
       expect(byName('withdraw-R1'), findsNothing);
+    });
+  });
+
+  group('activité et profil', () {
+    String dirhams(int amount) => fr.priceDirhams(formatDirhams(amount, 'fr'));
+
+    testWidgets('l accueil montre l activité du mois, les missions par semaine et les espèces', (tester) async {
+      final api = FakeProApi(status: VerificationStatus.verified);
+      await pumpProApp(tester, api: api);
+
+      expect(byName('home-activity'), findsOneWidget);
+      expect(find.text(fr.activityTitle), findsOneWidget);
+      final missions = tester.widget<NcFigure>(byName('activity-missions'));
+      expect((missions.value, missions.label), ('6', fr.activityMonthMissions('novembre')));
+      expect(tester.widget<NcFigure>(byName('activity-hours')).value, fr.activityHoursValue('4,5'));
+
+      // Huit barres, chacune lue par les lecteurs d'écran avec sa semaine et son nombre.
+      final chart = tester.widget<NcBarChart>(byName('activity-chart'));
+      expect(chart.bars, hasLength(8));
+      expect(chart.bars.last.highlighted, isTrue);
+      expect(chart.bars.where((bar) => bar.highlighted), hasLength(1));
+      expect(chart.semanticLabel, contains(fr.activityWeekItem('23 nov.', 2)));
+
+      expect(find.text(dirhams(150000)), findsOneWidget);
+      expect(tester.widget<NcAmountRow>(byName('activity-cash-to-hand-over')).value, dirhams(50000));
+      expect(tester.widget<NcAmountRow>(byName('activity-cash-to-hand-over')).emphasis, isTrue);
+      // La rémunération n'est jamais calculée par l'application : tant que la comptabilité ne
+      // l'a pas saisie, elle est annoncée comme telle.
+      expect(tester.widget<NcAmountRow>(byName('activity-remuneration')).value, fr.activityRemunerationPending);
+    });
+
+    testWidgets('la rémunération saisie par la comptabilité s affiche, et Actualiser relit l activité', (tester) async {
+      final api = FakeProApi(status: VerificationStatus.verified);
+      api.activityData = ProActivity(
+        weeks: api.activityData.weeks,
+        period: '2026-11',
+        missions: 6,
+        minutes: 270,
+        cashCollected: 0,
+        cashHandedOver: 0,
+        cashToHandOver: 0,
+        remuneration: 450000,
+      );
+      await pumpProApp(tester, api: api);
+
+      expect(tester.widget<NcAmountRow>(byName('activity-remuneration')).value, dirhams(450000));
+      expect(tester.widget<NcAmountRow>(byName('activity-cash-to-hand-over')).emphasis, isFalse);
+
+      final calls = api.activityCalls;
+      await tapAndSettle(tester, find.byTooltip(fr.refresh).first);
+      expect(api.activityCalls, calls + 1);
+    });
+
+    testWidgets('l onglet Compte présente le profil du soignant et mène aux réglages', (tester) async {
+      final api = FakeProApi(status: VerificationStatus.verified)
+        ..zonesChosen = const <ServiceZone>[ServiceZone(id: 'Z1', name: 'Nador centre'), ServiceZone(id: 'Z2', name: 'Selouane')]
+        ..licenseNumber = 'AE-2020-114';
+      await pumpProApp(tester, api: api);
+
+      await tapAndSettle(tester, byName('tab-account'));
+
+      final header = tester.widget<NcProfileHeader>(byName('profile-header'));
+      expect(header.name, 'Samira');
+      expect(header.phone, '+212600000101');
+      expect(header.caption, 'Infirmier');
+      expect(find.text(fr.profileVerified), findsOneWidget);
+      expect(find.text('Nador centre, Selouane'), findsOneWidget);
+      expect(find.text('AE-2020-114'), findsOneWidget);
+      // Le numéro s'affiche toujours de gauche à droite.
+      expect(tester.widget<Text>(find.text('+212600000101')).textDirection, TextDirection.ltr);
+
+      await tapAndSettle(tester, byName('profile-settings'));
+      expect(byName('name-field'), findsOneWidget);
+    });
+
+    testWidgets('depuis le profil, le dossier s ouvre dans son onglet', (tester) async {
+      final api = FakeProApi(status: VerificationStatus.verified);
+      await pumpProApp(tester, api: api);
+
+      await tapAndSettle(tester, byName('tab-account'));
+      await tapAndSettle(tester, byName('profile-file'));
+
+      expect(byName('profile-header'), findsNothing);
+      expect(find.text('Infirmier'), findsWidgets);
     });
   });
 

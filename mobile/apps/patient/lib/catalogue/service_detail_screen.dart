@@ -54,7 +54,6 @@ class ServiceDetailScreen extends ConsumerWidget {
         icon: service.isRemote ? Icons.videocam_outlined : categoryIcon(service.categorySlug),
         title: service.name,
         subtitle: service.categoryName,
-        badge: service.requiresPrescription ? const PrescriptionBadge() : null,
       ),
       actions: <Widget>[
         NcPrimaryButton(

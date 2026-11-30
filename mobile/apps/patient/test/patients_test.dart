@@ -7,6 +7,7 @@ import 'package:nadorcare_patient/patients/patients_providers.dart';
 import 'package:nc_account/nc_account.dart';
 import 'package:nc_api_client/nc_api_client.dart';
 import 'package:nc_core/nc_core.dart';
+import 'package:nc_design_system/nc_design_system.dart';
 import 'package:nc_l10n/nc_l10n.dart';
 
 final NcLocalizations fr = lookupNcLocalizations(const Locale('fr'));
@@ -471,6 +472,35 @@ void main() {
 
       expect(find.text('Un soin est prévu ou en cours à cette adresse.'), findsOneWidget);
       expect(api.addresses, hasLength(1));
+    });
+  });
+
+  group('compte', () {
+    testWidgets('l onglet Compte présente le profil et compte les patients et les adresses', (tester) async {
+      final api = FakePatientsApi()
+        ..profiles.add(
+          const PatientProfile(
+            id: 'P1',
+            firstName: 'Karim',
+            lastName: 'Alaoui',
+            relationship: PatientRelationship.self,
+            hasCareNotes: false,
+          ),
+        );
+      await pumpPatientApp(tester, api: api);
+
+      await tapAndSettle(tester, byName('tab-account'));
+
+      final header = tester.widget<NcProfileHeader>(byName('profile-header'));
+      expect(header.name, 'Karim');
+      expect(header.caption, fr.profilePatientCaption);
+      expect(tester.widget<Text>(find.text('+212612345678')).textDirection, TextDirection.ltr);
+      expect(find.text(fr.profileProfilesCount(1)), findsOneWidget);
+      expect(find.text(fr.profileAddressesCount(0)), findsOneWidget);
+      expect(find.text(fr.emergencyNotice), findsOneWidget);
+
+      await tapAndSettle(tester, byName('account-profiles'));
+      expect(find.text('Karim Alaoui'), findsOneWidget);
     });
   });
 

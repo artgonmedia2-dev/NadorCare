@@ -59,6 +59,24 @@ final bookingReportProvider = FutureProvider.autoDispose.family<Intervention, St
   retry: (retryCount, error) => null,
 );
 
+/// Vrai quand l'heure du soin est passée alors qu'il n'a pas commencé : la demande attend
+/// encore une validation, un soignant ou son départ. Heure de Nador, comparée à celle du téléphone.
+bool bookingIsOverdue(Booking booking, DateTime now) {
+  const waiting = <BookingStatus>{BookingStatus.pending, BookingStatus.confirmed, BookingStatus.assigned};
+  if (!waiting.contains(booking.status)) {
+    return false;
+  }
+  final parts = booking.scheduledTime.split(':');
+  final at = DateTime(
+    booking.scheduledDate.year,
+    booking.scheduledDate.month,
+    booking.scheduledDate.day,
+    int.tryParse(parts.first) ?? 0,
+    parts.length > 1 ? int.tryParse(parts[1]) ?? 0 : 0,
+  );
+  return at.isBefore(now);
+}
+
 /// Étiquette d'état d'une réservation : icône et texte, pour ne pas dépendre de la couleur.
 NcStatusBadge bookingStatusBadge(NcLocalizations l10n, BookingStatus status, {Key? key}) {
   final (IconData icon, NcBadgeTone tone) = switch (status) {

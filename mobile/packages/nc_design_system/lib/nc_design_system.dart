@@ -7,6 +7,7 @@ library;
 export 'src/nc_colors.dart';
 
 export 'src/nc_buttons.dart';
+export 'src/nc_chart.dart';
 export 'src/nc_choice_list.dart';
 export 'src/nc_detail.dart';
 export 'src/nc_font_licenses.dart';

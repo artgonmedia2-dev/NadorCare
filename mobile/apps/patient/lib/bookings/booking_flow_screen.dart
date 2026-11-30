@@ -289,6 +289,24 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     });
   }
 
+  /// Majoration d'un créneau du soir, lue dans le devis de l'un d'eux : « + 50 DH le soir ».
+  /// Rien tant que le devis n'est pas arrivé, ni s'il n'y a pas de majoration.
+  String? _eveningNote(CareService service, BookingDay day) {
+    final evening = day.slots.where((slot) => _dayPart(slot.time) == 2).firstOrNull;
+    if (evening == null) {
+      return null;
+    }
+    final QuoteQuery query = (serviceId: service.id, slot: evening);
+    final quote = ref.watch(bookingQuoteProvider(query)).value;
+    final extra = quote == null ? 0 : quote.total - quote.base;
+    if (extra <= 0) {
+      return null;
+    }
+    final l10n = context.l10n;
+    final language = Localizations.localeOf(context).languageCode;
+    return l10n.slotEveningSurcharge(l10n.priceDirhams(formatDirhams(extra, language)));
+  }
+
   /// Jours proposés en bande : aujourd'hui et les six suivants ; les autres par le calendrier.
   static const int _stripDays = 7;
 
@@ -302,7 +320,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     return hour < 12 ? 0 : 1;
   }
 
-  Widget _slotGroups(BuildContext context, BookingDay loaded, bool asap) {
+  Widget _slotGroups(BuildContext context, BookingDay loaded, bool asap, String? eveningNote) {
     final l10n = context.l10n;
     final textTheme = Theme.of(context).textTheme;
     final parts = <(String, IconData)>[
@@ -347,6 +365,17 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
+                  if (index == 2 && eveningNote != null) ...<Widget>[
+                    const SizedBox(width: NcSpacing.sm),
+                    Text(
+                      eveningNote,
+                      key: const ValueKey<String>('evening-surcharge'),
+                      style: textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: Theme.of(context).colorScheme.tertiary,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -433,7 +462,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
         else if (loaded.slots.isEmpty && !(isToday && loaded.immediateAvailable))
           NcEmptyState(message: l10n.slotNone, icon: Icons.event_busy_outlined)
         else
-          _slotGroups(context, loaded, isToday && loaded.immediateAvailable),
+          _slotGroups(context, loaded, isToday && loaded.immediateAvailable, _eveningNote(service, loaded)),
       ],
     );
   }
@@ -529,6 +558,16 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
       appBar: _appBar(),
       title: l10n.bookingStepSummaryTitle,
       actions: <Widget>[
+        if (service.requiresPrescription && _prescriptionFileId == null)
+          Text(
+            l10n.prescriptionToSend,
+            key: const ValueKey<String>('prescription-to-send'),
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         NcPrimaryButton(
           label: l10n.bookingConfirm,
           isLoading: _sending,

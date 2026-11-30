@@ -99,6 +99,12 @@ final professionalFileProvider = AsyncNotifierProvider<ProfessionalFileControlle
   retry: (retryCount, error) => null,
 );
 
+/// Activité du soignant (missions par semaine, espèces, rémunération), pour l'accueil.
+final activityProvider = FutureProvider.autoDispose<ProActivity>(
+  (ref) => ref.watch(proApiProvider).activity(),
+  retry: (retryCount, error) => null,
+);
+
 /// Demandes du soignant sur son planning (semaine proposée, indisponibilité).
 final scheduleRequestsProvider = FutureProvider.autoDispose<List<ScheduleRequest>>(
   (ref) => ref.watch(proApiProvider).scheduleRequests(),

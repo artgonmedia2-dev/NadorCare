@@ -63,7 +63,10 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
                   title: booking.serviceName,
                   subtitle:
                       '${booking.patientName}\n${l10n.dateAtTime(longDate(booking.scheduledDate, language), booking.scheduledTime)}',
-                  badge: bookingStatusBadge(l10n, booking.status),
+                  // Heure passée sans que le soin ait commencé : on le dit, au lieu d'un état devenu trompeur.
+                  badge: bookingIsOverdue(booking, DateTime.now())
+                      ? NcStatusBadge(label: l10n.bookingOverdue, icon: Icons.schedule, tone: NcBadgeTone.danger)
+                      : bookingStatusBadge(l10n, booking.status),
                   onTap: () => context.push(routeBooking(booking.id)),
                 ),
             ],
@@ -246,12 +249,6 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                 icon: Icons.description_outlined,
                 onPressed: () => context.push(routeBookingReport(booking.id)),
               ),
-            if (booking.canCancel)
-              NcSecondaryButton(
-                key: const ValueKey<String>('booking-cancel'),
-                label: l10n.bookingCancel,
-                onPressed: _cancelling ? null : () => _cancel(booking),
-              ),
           ],
           children: <Widget>[
             if (_error != null) ...<Widget>[
@@ -318,6 +315,19 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
               icon: Icons.payments_outlined,
               children: <Widget>[PriceBreakdown(price: booking.price)],
             ),
+            // L'annulation n'occupe plus la place de l'action principale : un lien rouge, en fin de
+            // page, qui demande encore confirmation.
+            if (booking.canCancel)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const ValueKey<String>('booking-cancel'),
+                  onPressed: _cancelling ? null : () => _cancel(booking),
+                  style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+                  icon: const Icon(Icons.event_busy_outlined),
+                  label: Text(l10n.bookingCancel),
+                ),
+              ),
           ],
         ),
       AsyncError<Booking>(:final error) => NcPage(

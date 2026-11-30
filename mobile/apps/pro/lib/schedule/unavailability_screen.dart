@@ -107,6 +107,15 @@ class _UnavailabilityScreenState extends ConsumerState<UnavailabilityScreen> {
         title: l10n.planningUnavailabilityTitle,
         subtitle: l10n.planningUnavailabilityHelp,
         actions: <Widget>[
+          // Bouton grisé : on dit pourquoi, au lieu de le laisser inerte sans explication.
+          if (_start == null || _end == null)
+            Text(
+              l10n.planningSendHintDates,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           NcPrimaryButton(
             key: const ValueKey<String>('send-unavailability'),
             label: l10n.planningSend,

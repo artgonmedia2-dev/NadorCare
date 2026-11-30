@@ -8,9 +8,11 @@ import 'package:nc_core/nc_core.dart';
 import 'package:nc_design_system/nc_design_system.dart';
 import 'package:nc_l10n/nc_l10n.dart';
 
+import 'activity/activity_card.dart';
 import 'file/file_screen.dart';
 import 'missions/journey_tracker.dart';
 import 'pro_providers.dart';
+import 'profile/profile_screen.dart';
 import 'schedule/planning_screen.dart';
 
 /// Accueil de l'application professionnel. Ce qu'il montre dépend de l'état du dossier :
@@ -53,6 +55,13 @@ class _ProHomeScreenState extends ConsumerState<ProHomeScreen> {
     ref.invalidate(missionsProvider);
   }
 
+  /// Bouton « Actualiser » : tout, activité comprise. La minuterie, elle, ne relit pas
+  /// l'activité, qui ne change qu'à la clôture d'une mission ou par la comptabilité.
+  void _refreshAll() {
+    _refresh();
+    ref.invalidate(activityProvider);
+  }
+
   /// Rechargement demandé par un geste : on attend la réponse avant de retirer l'indicateur.
   Future<void> _pullToRefresh() async {
     await ref.read(professionalFileProvider.notifier).refreshQuietly();
@@ -60,6 +69,7 @@ class _ProHomeScreenState extends ConsumerState<ProHomeScreen> {
       return;
     }
     ref.invalidate(missionsProvider);
+    ref.invalidate(activityProvider);
   }
 
   @override
@@ -82,9 +92,23 @@ class _ProHomeScreenState extends ConsumerState<ProHomeScreen> {
     );
     final greeting = (name == null || name.isEmpty) ? l10n.homeGreetingAnonymous : l10n.homeGreeting(name);
 
+    // Chargement et erreur : le même en-tête que l'accueil chargé, pour qu'il ne change pas d'allure
+    // à l'arrivée des données (l'ancienne barre « Nador Care Pro » apparaissait le temps du chargement).
+    final header = NcHomeHeader(
+      greeting: greeting,
+      trailing: <Widget>[
+        NcRoundIconButton(icon: Icons.refresh, tooltip: l10n.refresh, onPressed: _refresh),
+        NcRoundIconButton(
+          icon: Icons.settings_outlined,
+          tooltip: l10n.settingsOpen,
+          onPressed: () => context.push(NcRoutes.settings),
+        ),
+      ],
+    );
+
     if (file.hasError && !file.hasValue) {
       return NcPage(
-        appBar: appBar,
+        header: header,
         title: greeting,
         actions: <Widget>[
           NcPrimaryButton(
@@ -98,7 +122,7 @@ class _ProHomeScreenState extends ConsumerState<ProHomeScreen> {
 
     if (file.isLoading && !file.hasValue) {
       return NcPage(
-        appBar: appBar,
+        header: header,
         title: greeting,
         children: const <Widget>[Center(child: CircularProgressIndicator())],
       );
@@ -213,9 +237,9 @@ class _ProHomeScreenState extends ConsumerState<ProHomeScreen> {
         ),
       ],
       body: switch (_tab) {
-        1 => const PlanningScreen(),
+        1 => const PlanningScreen(embedded: true),
         2 => const FileScreen(embedded: true),
-        3 => const SettingsScreen(),
+        3 => ProfileScreen(file: file, onOpenTab: (tab) => setState(() => _tab = tab)),
         _ => _missionsTab(context, greeting, name, file),
       },
     );
@@ -252,7 +276,7 @@ class _ProHomeScreenState extends ConsumerState<ProHomeScreen> {
         greeting: greeting,
         caption: file.categoryName,
         trailing: <Widget>[
-          NcRoundIconButton(icon: Icons.refresh, tooltip: l10n.refresh, onPressed: _refresh),
+          NcRoundIconButton(icon: Icons.refresh, tooltip: l10n.refresh, onPressed: _refreshAll),
           NcAvatar(name: name),
         ],
       ),
@@ -303,7 +327,9 @@ class _ProHomeScreenState extends ConsumerState<ProHomeScreen> {
               onTap: () => context.push(routeMission(mission.id)),
             ),
         ],
-        const SizedBox(height: NcSpacing.sm),
+        // Les missions à confirmer d'abord ; l'activité ensuite, avant la liste des missions.
+        const SizedBox(height: NcSpacing.md),
+        const ActivityCard(),
         NcSectionTitle(l10n.proMissionsTitle),
         // Pendant un rechargement, la liste déjà affichée reste en place : pas de clignotement.
         if (missionList != null && confirmed.isEmpty)

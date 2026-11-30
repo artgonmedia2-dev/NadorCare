@@ -13,6 +13,7 @@ import 'catalogue/catalogue_providers.dart';
 import 'catalogue/catalogue_screen.dart';
 import 'catalogue/service_card.dart';
 import 'patients/patient_texts.dart';
+import 'patients/patients_providers.dart';
 
 /// Accueil de l'application patient, à onglets (refonte du 2026-11-24) : l'accueil, les soins,
 /// les rendez-vous et le compte. Seul l'onglet affiché est construit.
@@ -62,7 +63,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
         ),
       ],
       body: switch (_tab) {
-        1 => const CatalogueScreen(),
+        1 => const CatalogueScreen(embedded: true),
         2 => const BookingsScreen(embedded: true),
         3 => const _AccountTab(),
         _ => _HomeTab(onOpenTab: _open),
@@ -231,18 +232,22 @@ class _UpcomingRow extends StatelessWidget {
     final status = bookingStatusBadge(l10n, booking.status);
     final day = DateFormat.MMMEd(language).format(booking.scheduledDate);
 
+    final overdue = bookingIsOverdue(booking, DateTime.now());
+
     return NcFeedRow(
       key: ValueKey<String>('home-upcoming-${booking.id}'),
-      icon: status.icon,
-      tone: status.tone,
+      icon: overdue ? Icons.schedule : status.icon,
+      tone: overdue ? NcBadgeTone.danger : status.tone,
       title: booking.serviceName,
-      subtitle: '${bookingStatusLabel(l10n, booking.status)} · ${l10n.dateAtTime(day, booking.scheduledTime)}',
+      subtitle:
+          '${overdue ? l10n.bookingOverdue : bookingStatusLabel(l10n, booking.status)} · ${l10n.dateAtTime(day, booking.scheduledTime)}',
       onTap: () => context.push(routeBooking(booking.id)),
     );
   }
 }
 
-/// Onglet du compte : les patients, les adresses, les réglages.
+/// Onglet du compte (2026-11-24) : le profil (nom, téléphone), puis les patients et les adresses
+/// avec leur nombre, les réglages et le rappel des urgences.
 class _AccountTab extends ConsumerWidget {
   const _AccountTab();
 
@@ -250,34 +255,57 @@ class _AccountTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final auth = ref.watch(authControllerProvider);
-    final name = auth is AuthSignedIn ? auth.user.name : null;
+    final user = auth is AuthSignedIn ? auth.user : null;
+    final profiles = ref.watch(profilesControllerProvider).value;
+    final addresses = ref.watch(addressesControllerProvider).value;
+
+    // Flèche directionnelle : elle s'inverse en arabe.
+    final chevron = Icon(
+      Icons.chevron_right,
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+      textDirection: Directionality.of(context),
+    );
 
     return NcPage(
       title: l10n.accountTitle,
-      header: NcHomeHeader(
-        greeting: l10n.accountTitle,
-        caption: name,
-        trailing: <Widget>[NcAvatar(name: name)],
+      header: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          NcHomeHeader(greeting: l10n.accountTitle),
+          NcProfileHeader(
+            key: const ValueKey<String>('profile-header'),
+            name: user?.name,
+            caption: l10n.profilePatientCaption,
+            phone: user?.phone,
+          ),
+        ],
       ),
       children: <Widget>[
-        NcListCard(
+        NcFeedRow(
           key: const ValueKey<String>('account-profiles'),
           icon: Icons.people_outline,
           title: l10n.homeProfiles,
-          subtitle: l10n.homeProfilesSubtitle,
+          // Le nombre dès qu'il est connu ; avant, ce que la rubrique contient.
+          subtitle: profiles == null ? l10n.homeProfilesSubtitle : l10n.profileProfilesCount(profiles.length),
+          trailing: chevron,
           onTap: () => context.push(routeProfiles),
         ),
-        NcListCard(
+        NcFeedRow(
           key: const ValueKey<String>('account-addresses'),
           icon: Icons.home_outlined,
+          tone: NcBadgeTone.info,
           title: l10n.homeAddresses,
-          subtitle: l10n.homeAddressesSubtitle,
+          subtitle: addresses == null ? l10n.homeAddressesSubtitle : l10n.profileAddressesCount(addresses.length),
+          trailing: chevron,
           onTap: () => context.push(routeAddresses),
         ),
-        NcListCard(
+        NcFeedRow(
           key: const ValueKey<String>('account-settings'),
           icon: Icons.settings_outlined,
+          tone: NcBadgeTone.neutral,
           title: l10n.settingsTitle,
+          subtitle: l10n.profileSettingsSubtitle,
+          trailing: chevron,
           onTap: () => context.push(NcRoutes.settings),
         ),
         const SizedBox(height: NcSpacing.md),

@@ -534,7 +534,7 @@ class NcLocalizationsEn extends NcLocalizations {
   String get bookingsPastEmpty => 'No past booking.';
 
   @override
-  String get bookingsUpcoming => 'Current and upcoming';
+  String get bookingsUpcoming => 'Upcoming';
 
   @override
   String get bookingsPast => 'Past';
@@ -1399,4 +1399,185 @@ class NcLocalizationsEn extends NcLocalizations {
   String docProgress(int done, int total) {
     return '$done of $total approved';
   }
+
+  @override
+  String get prescriptionToSend =>
+      'Add a photo of the prescription to send your request.';
+
+  @override
+  String get planningSendHintWeek =>
+      'Change at least one day to send the request.';
+
+  @override
+  String get planningSendHintDates =>
+      'Choose the first and last day to send the request.';
+
+  @override
+  String slotEveningSurcharge(String amount) {
+    return '+ $amount in the evening';
+  }
+
+  @override
+  String get bookingOverdue => 'Time passed';
+
+  @override
+  String get settingsAppliedNow =>
+      'Language, text size and lock apply immediately.';
+
+  @override
+  String get activityTitle => 'My activity';
+
+  @override
+  String activityMonthMissions(String month) {
+    return 'Missions in $month';
+  }
+
+  @override
+  String activityMonthHours(String month) {
+    return 'Hours of care in $month';
+  }
+
+  @override
+  String activityHoursValue(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get activityWeeksTitle => 'Missions per week';
+
+  @override
+  String activityWeekItem(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missions',
+      one: '1 mission',
+      zero: 'no missions',
+    );
+    return 'week of $date, $_temp0';
+  }
+
+  @override
+  String get activityMoneyTitle => 'Cash and pay';
+
+  @override
+  String get activityCashCollected => 'Cash collected this month';
+
+  @override
+  String get activityCashToHandOver => 'Cash to hand over to the agency';
+
+  @override
+  String get activityRemuneration => 'Pay for the month';
+
+  @override
+  String get activityRemunerationPending => 'Not entered yet';
+
+  @override
+  String get activityMoneyNote =>
+      'Figures kept by the agency\'s accounts. A question? Contact the coordination team.';
+
+  @override
+  String get profileVerified => 'File verified';
+
+  @override
+  String get profileWorkTitle => 'My work';
+
+  @override
+  String get profileZonesLabel => 'Areas I cover';
+
+  @override
+  String get profileWeekLabel => 'Usual week';
+
+  @override
+  String get profileShortcuts => 'Shortcuts';
+
+  @override
+  String get profileSettingsSubtitle => 'Language, text size, lock, sign out';
+
+  @override
+  String get profilePatientCaption => 'Nador Care patient account';
+
+  @override
+  String profileProfilesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count patients saved',
+      one: '1 patient saved',
+      zero: 'No patients saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String profileAddressesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count addresses saved',
+      one: '1 address saved',
+      zero: 'No addresses saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String onboardingPage(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get onboardingPatient1Title => 'Care at home, by our own team';
+
+  @override
+  String get onboardingPatient1Body =>
+      'Nador Care doctors, nurses and care assistants come to your home, in Nador and the surrounding area.';
+
+  @override
+  String get onboardingPatient2Title => 'Book in a few taps';
+
+  @override
+  String get onboardingPatient2Body =>
+      'Choose the care, the address and the time: the price is shown before you send, and you pay the carer on the spot.';
+
+  @override
+  String get onboardingPatient3Title => 'Follow every step';
+
+  @override
+  String get onboardingPatient3Body =>
+      'Our coordination team confirms your request; then you see the carer on the way and read the care report.';
+
+  @override
+  String get onboardingPro1Title => 'Welcome to the Nador Care team';
+
+  @override
+  String get onboardingPro1Body =>
+      'The agency\'s coordination team assigns you the care visits; your missions, schedule and file are all here.';
+
+  @override
+  String get onboardingPro2Title => 'Confirm your missions';
+
+  @override
+  String get onboardingPro2Body =>
+      'Each assigned mission waits for your answer: confirm it, or report that you are unavailable and say why.';
+
+  @override
+  String get onboardingPro3Title => 'From departure to report';
+
+  @override
+  String get onboardingPro3Body =>
+      'Mark when you leave and arrive, write the report, then follow your month\'s activity on the home screen.';
+
+  @override
+  String get activityWeeksEmpty =>
+      'No missions completed in the last eight weeks.';
 }

@@ -536,7 +536,7 @@ class NcLocalizationsAr extends NcLocalizations {
   String get bookingsPastEmpty => 'لا يوجد أي حجز سابق.';
 
   @override
-  String get bookingsUpcoming => 'الجارية والقادمة';
+  String get bookingsUpcoming => 'القادمة';
 
   @override
   String get bookingsPast => 'السابقة';
@@ -1397,4 +1397,192 @@ class NcLocalizationsAr extends NcLocalizations {
   String docProgress(int done, int total) {
     return '$done من $total مقبولة';
   }
+
+  @override
+  String get prescriptionToSend => 'أضيفوا صورة الوصفة الطبية لإرسال طلبكم.';
+
+  @override
+  String get planningSendHintWeek =>
+      'عدّلوا يوما واحدا على الأقل لإرسال الطلب.';
+
+  @override
+  String get planningSendHintDates =>
+      'اختاروا اليوم الأول والأخير لإرسال الطلب.';
+
+  @override
+  String slotEveningSurcharge(String amount) {
+    return '+ $amount مساءً';
+  }
+
+  @override
+  String get bookingOverdue => 'تجاوز الموعد';
+
+  @override
+  String get settingsAppliedNow => 'تُطبَّق اللغة وحجم النص والقفل فورا.';
+
+  @override
+  String get activityTitle => 'نشاطي';
+
+  @override
+  String activityMonthMissions(String month) {
+    return 'المهام في $month';
+  }
+
+  @override
+  String activityMonthHours(String month) {
+    return 'ساعات الرعاية في $month';
+  }
+
+  @override
+  String activityHoursValue(String hours) {
+    return '$hours س';
+  }
+
+  @override
+  String get activityWeeksTitle => 'المهام في كل أسبوع';
+
+  @override
+  String activityWeekItem(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة',
+      many: '$count مهمة',
+      few: '$count مهام',
+      two: 'مهمتان',
+      one: 'مهمة واحدة',
+      zero: 'لا مهام',
+    );
+    return 'أسبوع $date، $_temp0';
+  }
+
+  @override
+  String get activityMoneyTitle => 'النقود والأجر';
+
+  @override
+  String get activityCashCollected => 'النقود المحصّلة هذا الشهر';
+
+  @override
+  String get activityCashToHandOver => 'نقود يجب تسليمها للوكالة';
+
+  @override
+  String get activityRemuneration => 'أجر الشهر';
+
+  @override
+  String get activityRemunerationPending => 'لم يُسجَّل بعد';
+
+  @override
+  String get activityMoneyNote =>
+      'أرقام تمسكها محاسبة الوكالة. لديك سؤال؟ اتصل بالتنسيق.';
+
+  @override
+  String get profileVerified => 'ملف موثَّق';
+
+  @override
+  String get profileWorkTitle => 'عملي';
+
+  @override
+  String get profileZonesLabel => 'مناطق التدخل';
+
+  @override
+  String get profileWeekLabel => 'الأسبوع المعتاد';
+
+  @override
+  String get profileShortcuts => 'اختصارات';
+
+  @override
+  String get profileSettingsSubtitle => 'اللغة، حجم النص، القفل، تسجيل الخروج';
+
+  @override
+  String get profilePatientCaption => 'حساب مريض في نادور كير';
+
+  @override
+  String profileProfilesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مريض مسجَّل',
+      many: '$count مريضًا مسجَّلًا',
+      few: '$count مرضى مسجَّلين',
+      two: 'مريضان مسجَّلان',
+      one: 'مريض واحد مسجَّل',
+      zero: 'لا يوجد مريض مسجَّل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String profileAddressesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عنوان مسجَّل',
+      many: '$count عنوانًا مسجَّلًا',
+      few: '$count عناوين مسجَّلة',
+      two: 'عنوانان مسجَّلان',
+      one: 'عنوان واحد مسجَّل',
+      zero: 'لا يوجد عنوان مسجَّل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingSkip => 'تخطي';
+
+  @override
+  String get onboardingNext => 'التالي';
+
+  @override
+  String get onboardingStart => 'ابدأ';
+
+  @override
+  String onboardingPage(int current, int total) {
+    return 'الصفحة $current من $total';
+  }
+
+  @override
+  String get onboardingPatient1Title => 'رعاية في منزلك، من فريقنا';
+
+  @override
+  String get onboardingPatient1Body =>
+      'أطباء وممرضو ومساعدو الرعاية في نادور كير يأتون إلى منزلك، في الناظور ونواحيها.';
+
+  @override
+  String get onboardingPatient2Title => 'احجز بخطوات قليلة';
+
+  @override
+  String get onboardingPatient2Body =>
+      'اختر الخدمة والعنوان والموعد: يظهر السعر قبل الإرسال، وتدفع لمقدّم الرعاية في عين المكان.';
+
+  @override
+  String get onboardingPatient3Title => 'تابع كل مرحلة';
+
+  @override
+  String get onboardingPatient3Body =>
+      'يؤكد فريق التنسيق طلبك، ثم ترى مقدّم الرعاية في الطريق، وتقرأ تقرير الرعاية بعد ذلك.';
+
+  @override
+  String get onboardingPro1Title => 'مرحبًا بك في فريق نادور كير';
+
+  @override
+  String get onboardingPro1Body =>
+      'يُسند إليك فريق التنسيق في الوكالة الزيارات؛ تجد هنا مهامك وجدولك وملفك.';
+
+  @override
+  String get onboardingPro2Title => 'أكّد مهامك';
+
+  @override
+  String get onboardingPro2Body =>
+      'كل مهمة مُسندة تنتظر ردّك: أكّدها، أو أبلغ عن عدم توفّرك مع ذكر السبب.';
+
+  @override
+  String get onboardingPro3Title => 'من الانطلاق إلى التقرير';
+
+  @override
+  String get onboardingPro3Body =>
+      'سجّل انطلاقك ووصولك، واكتب التقرير، ثم تابع نشاطك الشهري في الصفحة الرئيسية.';
+
+  @override
+  String get activityWeeksEmpty =>
+      'لم تُنجَز أي مهمة خلال الأسابيع الثمانية الأخيرة.';
 }

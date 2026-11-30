@@ -24,6 +24,9 @@ abstract interface class ProApi {
   /// Mes demandes de planning, de la plus récente à la plus ancienne.
   Future<List<ScheduleRequest>> scheduleRequests();
 
+  /// Missions réalisées par semaine et chiffres du mois (espèces, rémunération saisie).
+  Future<ProActivity> activity();
+
   /// Propose une nouvelle semaine type : elle ne s'applique que si la coordination l'accepte.
   Future<ScheduleRequest> proposeWeek(List<AvailabilitySlot> slots, {String? note});
 
@@ -134,6 +137,9 @@ class HttpProApi implements ProApi {
 
   @override
   Future<ProfessionalFile> submit() async => _file(await _client.post('/pro/profile/submit'));
+
+  @override
+  Future<ProActivity> activity() async => ProActivity.fromJson(_data(await _client.get('/pro/activity')));
 
   @override
   Future<List<ScheduleRequest>> scheduleRequests() async {

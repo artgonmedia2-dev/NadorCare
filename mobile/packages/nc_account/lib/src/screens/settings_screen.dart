@@ -14,7 +14,10 @@ import 'language_choice.dart';
 
 /// Réglages du compte : nom, langue, taille du texte, verrouillage biométrique, déconnexion.
 class SettingsScreen extends ConsumerStatefulWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({this.embedded = false, super.key});
+
+  /// Affiché dans un onglet de l'accueil : pas de barre de titre (elle resterait vide, sans retour).
+  final bool embedded;
 
   @override
   ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
@@ -144,7 +147,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return NcPage(
-      appBar: AppBar(),
+      appBar: widget.embedded ? null : AppBar(),
       title: l10n.settingsTitle,
       children: <Widget>[
         if (_info != null) ...<Widget>[NcNotice(message: _info!), const SizedBox(height: NcSpacing.md)],
@@ -152,18 +155,29 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           NcNotice(message: _error!, kind: NcNoticeKind.error),
           const SizedBox(height: NcSpacing.md),
         ],
-        NcSectionTitle(l10n.nameLabel),
-        TextField(
-          key: const ValueKey<String>('name-field'),
-          controller: _nameController,
-          textCapitalization: TextCapitalization.words,
-          autofillHints: const <String>[AutofillHints.name],
-          decoration: InputDecoration(hintText: l10n.nameHint, errorText: _nameError),
+        // Le nom s'enregistre avec son bouton, dans sa propre carte ; les autres réglages
+        // s'appliquent tout de suite, et la phrase qui suit le dit.
+        NcSection(
+          title: l10n.nameLabel,
+          icon: Icons.person_outline,
+          children: <Widget>[
+            TextField(
+              key: const ValueKey<String>('name-field'),
+              controller: _nameController,
+              textCapitalization: TextCapitalization.words,
+              autofillHints: const <String>[AutofillHints.name],
+              decoration: InputDecoration(hintText: l10n.nameHint, errorText: _nameError),
+            ),
+            const SizedBox(height: NcSpacing.sm),
+            NcSecondaryButton(label: l10n.save, onPressed: _savingName ? null : _saveName),
+            const SizedBox(height: NcSpacing.xs),
+          ],
         ),
-        const SizedBox(height: NcSpacing.sm),
-        // Action secondaire : sur cet écran, aucun bouton ne doit dominer les réglages.
-        NcSecondaryButton(label: l10n.save, onPressed: _savingName ? null : _saveName),
-        const SizedBox(height: NcSpacing.xl),
+        Text(
+          l10n.settingsAppliedNow,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
+        const SizedBox(height: NcSpacing.lg),
         NcSectionTitle(l10n.languageLabel),
         LanguageChoice(selected: settings.languageCode, onSelected: _changeLanguage),
         const SizedBox(height: NcSpacing.lg),

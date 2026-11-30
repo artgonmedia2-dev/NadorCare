@@ -126,6 +126,13 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
       subtitle: l10n.planningProposeHelp,
       actions: <Widget>[
         // Sans changement, il n'y a rien à proposer.
+        // Bouton grisé : on dit pourquoi, au lieu de le laisser inerte sans explication.
+        if (_signature == _savedSignature)
+          Text(
+            l10n.planningSendHintWeek,
+            textAlign: TextAlign.center,
+            style: textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+          ),
         NcPrimaryButton(
           key: const ValueKey<String>('send-week'),
           label: l10n.planningSend,

@@ -15,6 +15,7 @@ class SharedPreferencesStore implements PreferencesStore {
   static const String _language = 'nc.settings.language';
   static const String _textScale = 'nc.settings.text_scale';
   static const String _biometric = 'nc.settings.biometric';
+  static const String _onboarding = 'nc.settings.onboarding_seen';
 
   final SharedPreferences _preferences;
 
@@ -24,6 +25,7 @@ class SharedPreferencesStore implements PreferencesStore {
       languageCode: _preferences.getString(_language),
       textSize: NcTextSize.fromName(_preferences.getString(_textScale)),
       biometricEnabled: _preferences.getBool(_biometric) ?? false,
+      onboardingSeen: _preferences.getBool(_onboarding) ?? false,
     );
   }
 
@@ -37,6 +39,7 @@ class SharedPreferencesStore implements PreferencesStore {
     }
     await _preferences.setString(_textScale, settings.textSize.name);
     await _preferences.setBool(_biometric, settings.biometricEnabled);
+    await _preferences.setBool(_onboarding, settings.onboardingSeen);
   }
 }
 

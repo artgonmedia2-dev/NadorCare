@@ -550,7 +550,7 @@ class NcLocalizationsFr extends NcLocalizations {
   String get bookingsPastEmpty => 'Aucune réservation passée.';
 
   @override
-  String get bookingsUpcoming => 'En cours et à venir';
+  String get bookingsUpcoming => 'À venir';
 
   @override
   String get bookingsPast => 'Passées';
@@ -1418,4 +1418,186 @@ class NcLocalizationsFr extends NcLocalizations {
   String docProgress(int done, int total) {
     return '$done sur $total validés';
   }
+
+  @override
+  String get prescriptionToSend =>
+      'Ajoutez la photo de l\'ordonnance pour envoyer votre demande.';
+
+  @override
+  String get planningSendHintWeek =>
+      'Modifiez au moins un jour pour envoyer la demande.';
+
+  @override
+  String get planningSendHintDates =>
+      'Choisissez le premier et le dernier jour pour envoyer la demande.';
+
+  @override
+  String slotEveningSurcharge(String amount) {
+    return '+ $amount le soir';
+  }
+
+  @override
+  String get bookingOverdue => 'Horaire dépassé';
+
+  @override
+  String get settingsAppliedNow =>
+      'La langue, la taille du texte et le verrouillage s\'appliquent tout de suite.';
+
+  @override
+  String get activityTitle => 'Mon activité';
+
+  @override
+  String activityMonthMissions(String month) {
+    return 'Missions en $month';
+  }
+
+  @override
+  String activityMonthHours(String month) {
+    return 'Heures de soin en $month';
+  }
+
+  @override
+  String activityHoursValue(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get activityWeeksTitle => 'Missions par semaine';
+
+  @override
+  String activityWeekItem(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missions',
+      one: '1 mission',
+      zero: 'aucune mission',
+    );
+    return 'semaine du $date, $_temp0';
+  }
+
+  @override
+  String get activityMoneyTitle => 'Espèces et rémunération';
+
+  @override
+  String get activityCashCollected => 'Espèces encaissées ce mois';
+
+  @override
+  String get activityCashToHandOver => 'Espèces à remettre à l\'agence';
+
+  @override
+  String get activityRemuneration => 'Rémunération du mois';
+
+  @override
+  String get activityRemunerationPending => 'Pas encore saisie';
+
+  @override
+  String get activityMoneyNote =>
+      'Chiffres tenus par la comptabilité de l\'agence. Une question ? Contactez la coordination.';
+
+  @override
+  String get profileVerified => 'Dossier vérifié';
+
+  @override
+  String get profileWorkTitle => 'Mon travail';
+
+  @override
+  String get profileZonesLabel => 'Zones d\'intervention';
+
+  @override
+  String get profileWeekLabel => 'Semaine type';
+
+  @override
+  String get profileShortcuts => 'Raccourcis';
+
+  @override
+  String get profileSettingsSubtitle =>
+      'Langue, taille du texte, verrouillage, déconnexion';
+
+  @override
+  String get profilePatientCaption => 'Compte patient Nador Care';
+
+  @override
+  String profileProfilesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count patients enregistrés',
+      one: '1 patient enregistré',
+      zero: 'Aucun patient enregistré',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String profileAddressesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adresses enregistrées',
+      one: '1 adresse enregistrée',
+      zero: 'Aucune adresse enregistrée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingSkip => 'Passer';
+
+  @override
+  String get onboardingNext => 'Suivant';
+
+  @override
+  String get onboardingStart => 'Commencer';
+
+  @override
+  String onboardingPage(int current, int total) {
+    return 'Page $current sur $total';
+  }
+
+  @override
+  String get onboardingPatient1Title => 'Des soins chez vous, par notre équipe';
+
+  @override
+  String get onboardingPatient1Body =>
+      'Médecins, infirmiers et aides-soignants de Nador Care se déplacent à domicile, à Nador et dans sa région.';
+
+  @override
+  String get onboardingPatient2Title => 'Réservez en quelques gestes';
+
+  @override
+  String get onboardingPatient2Body =>
+      'Choisissez le soin, l\'adresse et le créneau : le prix s\'affiche avant l\'envoi, et vous réglez le soignant sur place.';
+
+  @override
+  String get onboardingPatient3Title => 'Suivez chaque étape';
+
+  @override
+  String get onboardingPatient3Body =>
+      'Notre coordination confirme votre demande ; vous voyez ensuite le soignant arriver, puis vous lisez le compte rendu.';
+
+  @override
+  String get onboardingPro1Title => 'Bienvenue dans l\'équipe Nador Care';
+
+  @override
+  String get onboardingPro1Body =>
+      'La coordination de l\'agence vous affecte les soins ; vous retrouvez ici vos missions, votre planning et votre dossier.';
+
+  @override
+  String get onboardingPro2Title => 'Confirmez vos missions';
+
+  @override
+  String get onboardingPro2Body =>
+      'Chaque mission affectée attend votre réponse : confirmez-la, ou signalez votre indisponibilité avec un motif.';
+
+  @override
+  String get onboardingPro3Title => 'Du départ au compte rendu';
+
+  @override
+  String get onboardingPro3Body =>
+      'Indiquez votre départ et votre arrivée, rédigez le compte rendu, puis suivez votre activité du mois sur l\'accueil.';
+
+  @override
+  String get activityWeeksEmpty =>
+      'Aucune mission réalisée ces huit dernières semaines.';
 }

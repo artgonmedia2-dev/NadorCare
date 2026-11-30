@@ -20,7 +20,7 @@ class ServiceCard extends StatelessWidget {
 
     return NcListCard(
       key: ValueKey<String>('service-${service.slug}'),
-      icon: Icons.medical_services_outlined,
+      icon: categoryIcon(service.categorySlug),
       title: service.name,
       subtitle: '${l10n.serviceDuration(service.durationMinutes)} · $price',
       badge: service.requiresPrescription ? const PrescriptionBadge() : null,
@@ -49,10 +49,7 @@ class PrescriptionBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return NcStatusBadge(
-      label: context.l10n.servicePrescriptionRequired,
-      icon: Icons.description_outlined,
-      tone: NcBadgeTone.progress,
-    );
+    // Discrète : elle se répète sur une ligne sur deux de la liste.
+    return NcInlineNote(label: context.l10n.servicePrescriptionRequired, icon: Icons.description_outlined);
   }
 }

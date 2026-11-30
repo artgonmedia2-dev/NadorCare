@@ -1081,7 +1081,7 @@ abstract class NcLocalizations {
   /// No description provided for @bookingsUpcoming.
   ///
   /// In fr, this message translates to:
-  /// **'En cours et à venir'**
+  /// **'À venir'**
   String get bookingsUpcoming;
 
   /// No description provided for @bookingsPast.
@@ -2619,6 +2619,270 @@ abstract class NcLocalizations {
   /// In fr, this message translates to:
   /// **'{done} sur {total} validés'**
   String docProgress(int done, int total);
+
+  /// No description provided for @prescriptionToSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez la photo de l\'ordonnance pour envoyer votre demande.'**
+  String get prescriptionToSend;
+
+  /// No description provided for @planningSendHintWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifiez au moins un jour pour envoyer la demande.'**
+  String get planningSendHintWeek;
+
+  /// No description provided for @planningSendHintDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez le premier et le dernier jour pour envoyer la demande.'**
+  String get planningSendHintDates;
+
+  /// No description provided for @slotEveningSurcharge.
+  ///
+  /// In fr, this message translates to:
+  /// **'+ {amount} le soir'**
+  String slotEveningSurcharge(String amount);
+
+  /// No description provided for @bookingOverdue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaire dépassé'**
+  String get bookingOverdue;
+
+  /// No description provided for @settingsAppliedNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'La langue, la taille du texte et le verrouillage s\'appliquent tout de suite.'**
+  String get settingsAppliedNow;
+
+  /// No description provided for @activityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon activité'**
+  String get activityTitle;
+
+  /// No description provided for @activityMonthMissions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Missions en {month}'**
+  String activityMonthMissions(String month);
+
+  /// No description provided for @activityMonthHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures de soin en {month}'**
+  String activityMonthHours(String month);
+
+  /// No description provided for @activityHoursValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'{hours} h'**
+  String activityHoursValue(String hours);
+
+  /// No description provided for @activityWeeksTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Missions par semaine'**
+  String get activityWeeksTitle;
+
+  /// No description provided for @activityWeekItem.
+  ///
+  /// In fr, this message translates to:
+  /// **'semaine du {date}, {count, plural, =0{aucune mission} =1{1 mission} other{{count} missions}}'**
+  String activityWeekItem(String date, int count);
+
+  /// No description provided for @activityMoneyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espèces et rémunération'**
+  String get activityMoneyTitle;
+
+  /// No description provided for @activityCashCollected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espèces encaissées ce mois'**
+  String get activityCashCollected;
+
+  /// No description provided for @activityCashToHandOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espèces à remettre à l\'agence'**
+  String get activityCashToHandOver;
+
+  /// No description provided for @activityRemuneration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rémunération du mois'**
+  String get activityRemuneration;
+
+  /// No description provided for @activityRemunerationPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore saisie'**
+  String get activityRemunerationPending;
+
+  /// No description provided for @activityMoneyNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chiffres tenus par la comptabilité de l\'agence. Une question ? Contactez la coordination.'**
+  String get activityMoneyNote;
+
+  /// No description provided for @profileVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier vérifié'**
+  String get profileVerified;
+
+  /// No description provided for @profileWorkTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon travail'**
+  String get profileWorkTitle;
+
+  /// No description provided for @profileZonesLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Zones d\'intervention'**
+  String get profileZonesLabel;
+
+  /// No description provided for @profileWeekLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine type'**
+  String get profileWeekLabel;
+
+  /// No description provided for @profileShortcuts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raccourcis'**
+  String get profileShortcuts;
+
+  /// No description provided for @profileSettingsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue, taille du texte, verrouillage, déconnexion'**
+  String get profileSettingsSubtitle;
+
+  /// No description provided for @profilePatientCaption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte patient Nador Care'**
+  String get profilePatientCaption;
+
+  /// No description provided for @profileProfilesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun patient enregistré} =1{1 patient enregistré} other{{count} patients enregistrés}}'**
+  String profileProfilesCount(int count);
+
+  /// No description provided for @profileAddressesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune adresse enregistrée} =1{1 adresse enregistrée} other{{count} adresses enregistrées}}'**
+  String profileAddressesCount(int count);
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingPage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Page {current} sur {total}'**
+  String onboardingPage(int current, int total);
+
+  /// No description provided for @onboardingPatient1Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des soins chez vous, par notre équipe'**
+  String get onboardingPatient1Title;
+
+  /// No description provided for @onboardingPatient1Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médecins, infirmiers et aides-soignants de Nador Care se déplacent à domicile, à Nador et dans sa région.'**
+  String get onboardingPatient1Body;
+
+  /// No description provided for @onboardingPatient2Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservez en quelques gestes'**
+  String get onboardingPatient2Title;
+
+  /// No description provided for @onboardingPatient2Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez le soin, l\'adresse et le créneau : le prix s\'affiche avant l\'envoi, et vous réglez le soignant sur place.'**
+  String get onboardingPatient2Body;
+
+  /// No description provided for @onboardingPatient3Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivez chaque étape'**
+  String get onboardingPatient3Title;
+
+  /// No description provided for @onboardingPatient3Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notre coordination confirme votre demande ; vous voyez ensuite le soignant arriver, puis vous lisez le compte rendu.'**
+  String get onboardingPatient3Body;
+
+  /// No description provided for @onboardingPro1Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue dans l\'équipe Nador Care'**
+  String get onboardingPro1Title;
+
+  /// No description provided for @onboardingPro1Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'La coordination de l\'agence vous affecte les soins ; vous retrouvez ici vos missions, votre planning et votre dossier.'**
+  String get onboardingPro1Body;
+
+  /// No description provided for @onboardingPro2Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez vos missions'**
+  String get onboardingPro2Title;
+
+  /// No description provided for @onboardingPro2Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque mission affectée attend votre réponse : confirmez-la, ou signalez votre indisponibilité avec un motif.'**
+  String get onboardingPro2Body;
+
+  /// No description provided for @onboardingPro3Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du départ au compte rendu'**
+  String get onboardingPro3Title;
+
+  /// No description provided for @onboardingPro3Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez votre départ et votre arrivée, rédigez le compte rendu, puis suivez votre activité du mois sur l\'accueil.'**
+  String get onboardingPro3Body;
+
+  /// No description provided for @activityWeeksEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune mission réalisée ces huit dernières semaines.'**
+  String get activityWeeksEmpty;
 }
 
 class _NcLocalizationsDelegate extends LocalizationsDelegate<NcLocalizations> {

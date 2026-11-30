@@ -9,6 +9,9 @@ abstract final class NcColors {
   static const Color primaryDeep = Color(0xFF083F3B);
   static const Color primarySoft = Color(0xFFD5F2EC);
 
+  /// Teal moyen : barres des périodes passées d'un graphique, à côté du teal plein de la période en cours.
+  static const Color primaryMid = Color(0xFF8FD3C6);
+
   /// Ce qui demande une action (compteurs, urgences).
   static const Color accent = Color(0xFFC2410C);
   static const Color accentSoft = Color(0xFFFDEBDD);

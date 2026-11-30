@@ -160,6 +160,12 @@ class NcActionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final labelStyle = textTheme.bodyMedium?.copyWith(
+      fontSize: 15,
+      fontWeight: FontWeight.w700,
+      color: NcColors.text,
+      height: 1.25,
+    );
 
     return DecoratedBox(
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(ncRadius), boxShadow: flat ? null : ncCardShadow),
@@ -178,16 +184,14 @@ class NcActionTile extends StatelessWidget {
                 children: <Widget>[
                   NcIconBubble(icon: icon, background: flat ? NcColors.card : NcColors.primarySoft),
                   const SizedBox(height: NcSpacing.sm + 2),
-                  Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    style: textTheme.bodyMedium?.copyWith(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: NcColors.text,
-                      height: 1.25,
+                  // Un seul mot (« Rendez-vous ») se réduit pour tenir sur une ligne au lieu de se couper.
+                  if (label.contains(' '))
+                    Text(label, textAlign: TextAlign.center, style: labelStyle)
+                  else
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(label, maxLines: 1, textAlign: TextAlign.center, style: labelStyle),
                     ),
-                  ),
                   if (caption != null) ...<Widget>[
                     const SizedBox(height: 2),
                     Text(
@@ -324,6 +328,7 @@ class NcStatTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final (Color background, Color foreground) = ncToneColors(tone);
+    final labelStyle = textTheme.bodyMedium?.copyWith(color: NcColors.textMuted, fontSize: 13, height: 1.25);
 
     return Semantics(
       container: true,
@@ -343,7 +348,16 @@ class NcStatTile extends StatelessWidget {
             const SizedBox(height: NcSpacing.sm),
             Text(value, style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800, height: 1.1)),
             const SizedBox(height: 2),
-            Text(label, style: textTheme.bodyMedium?.copyWith(color: NcColors.textMuted, fontSize: 13, height: 1.25)),
+            // Un libellé d'un seul mot (« Aujourd'hui ») se réduit pour tenir sur une ligne au lieu de se
+            // couper au milieu du mot dans une tuile étroite ; les libellés de plusieurs mots passent à la ligne.
+            if (label.contains(' '))
+              Text(label, style: labelStyle)
+            else
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(label, maxLines: 1, style: labelStyle),
+              ),
           ],
         ),
       ),
