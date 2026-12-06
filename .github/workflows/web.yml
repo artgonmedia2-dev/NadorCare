@@ -1,0 +1,62 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'mobile/packages/nc_l10n/lib/src/arb/**', '.github/workflows/web.yml']
+  pull_request:
+    paths: ['web/**', 'mobile/packages/nc_l10n/lib/src/arb/**', '.github/workflows/web.yml']
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Textes, types, construction
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: web/package.json
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Dépendances
+        run: pnpm install --frozen-lockfile
+
+      - name: Avis de sécurité sur les dépendances
+        run: pnpm audit --prod
+
+      - name: Les textes générés sont à jour
+        # Les dictionnaires du site reprennent des textes des applications (fichiers .arb).
+        run: |
+          pnpm texts
+          git diff --exit-code -- src/i18n/generated \
+            || (echo "::error::Textes du site périmés : lancer 'pnpm texts' dans web/ et commiter le résultat." && exit 1)
+
+      - name: Types
+        run: pnpm typecheck
+
+      - name: Construction
+        # Sans API : le site doit se construire quand même, les pages se remplissent à l'usage.
+        env:
+          API_BASE_URL: http://127.0.0.1:9/api/v1
+        run: pnpm build

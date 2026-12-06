@@ -64,6 +64,10 @@ export default async function LocaleLayout({ children, params }: Props) {
   const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim();
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim().replace(/\D/g, '');
 
+  const alternateNames = [...new Set(locales.map((other) => getDictionary(other).siteName))].filter(
+    (name) => name !== t.siteName,
+  );
+
   // L'agence et le site, décrits pour les moteurs de recherche et les assistants. Seuls des faits
   // établis : pas d'adresse postale ni de note tant qu'elles n'existent pas.
   const organization: Record<string, unknown> = {
@@ -73,6 +77,8 @@ export default async function LocaleLayout({ children, params }: Props) {
         '@type': 'MedicalBusiness',
         '@id': organizationId(),
         name: t.siteName,
+        // La marque a deux écritures (« Azul Santé », « أزول للصحة ») : la même entité.
+        ...(alternateNames.length > 0 ? { alternateName: alternateNames } : {}),
         url: absoluteUrl(`/${locale}`),
         description: t.metaDescription,
         image: absoluteUrl('/images/hero-1200.webp'),
