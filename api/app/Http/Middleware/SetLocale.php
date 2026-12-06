@@ -25,6 +25,8 @@ class SetLocale
 
         $response = $next($request);
         $response->headers->set('Content-Language', app()->getLocale());
+        // Un cache partagé ne doit pas servir le français à qui demande l'arabe.
+        $response->headers->set('Vary', 'Accept-Language', false);
 
         return $response;
     }

@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\User;
 use App\Services\Finance\CaregiverLedger;
+use App\Services\Settings\Settings;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\Support\Generator\OpenApi;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
@@ -20,6 +21,8 @@ class AppServiceProvider extends ServiceProvider
     {
         // Une seule instance par requête : elle garde les chiffres du mois déjà calculés.
         $this->app->scoped(CaregiverLedger::class);
+        // Idem pour les paramètres de gestion : chaque clé n'est lue qu'une fois par requête.
+        $this->app->scoped(Settings::class);
     }
 
     public function boot(): void

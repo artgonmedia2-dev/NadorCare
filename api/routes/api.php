@@ -23,7 +23,8 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->name('api.v1.')->group(function () {
     Route::get('/health', fn () => response()->json(['status' => 'ok', 'version' => 'v1']))->name('health');
 
-    Route::prefix('catalogue')->name('catalogue.')->group(function () {
+    // Catalogue public : une minute de cache chez le client, puis revalidation par ETag (304).
+    Route::prefix('catalogue')->name('catalogue.')->middleware('cache.headers:public;max_age=60;etag')->group(function () {
         Route::get('/categories', [CatalogueController::class, 'categories'])->name('categories');
         Route::get('/services', [CatalogueController::class, 'services'])->name('services');
         Route::get('/services/{slug}', [CatalogueController::class, 'service'])->name('service');

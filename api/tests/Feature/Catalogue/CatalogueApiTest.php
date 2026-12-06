@@ -63,6 +63,28 @@ class CatalogueApiTest extends TestCase
         $this->getJson('/api/v1/catalogue/services/injection')->assertOk();
     }
 
+    public function test_the_catalogue_can_be_cached_and_revalidated(): void
+    {
+        $response = $this->getJson('/api/v1/catalogue/services')->assertOk();
+
+        // Une minute chez le client ; un cache partagé distingue les langues.
+        $this->assertStringContainsString('public', (string) $response->headers->get('Cache-Control'));
+        $this->assertStringContainsString('max-age=60', (string) $response->headers->get('Cache-Control'));
+        $this->assertStringContainsString('Accept-Language', (string) $response->headers->get('Vary'));
+        $etag = $response->headers->get('ETag');
+        $this->assertNotNull($etag);
+
+        // Rien n'a changé : réponse 304, sans corps.
+        $this->getJson('/api/v1/catalogue/services', ['If-None-Match' => $etag])->assertStatus(304);
+
+        // L'arabe n'a pas la même empreinte que le français.
+        $arabic = $this->getJson('/api/v1/catalogue/services', ['Accept-Language' => 'ar'])->assertOk();
+        $this->assertNotSame($etag, $arabic->headers->get('ETag'));
+
+        // Les routes privées ne sont jamais mises en cache par un relais.
+        $this->assertStringNotContainsString('public', (string) $this->getJson('/api/v1/me')->headers->get('Cache-Control'));
+    }
+
     public function test_categories_are_ordered_and_count_their_services(): void
     {
         $this->getJson('/api/v1/catalogue/categories')

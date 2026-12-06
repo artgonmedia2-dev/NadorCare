@@ -60,11 +60,22 @@ class Settings
         'location.retention_days' => 30,
     ];
 
+    /** @var array<string, mixed> valeurs déjà lues pendant cette requête */
+    private array $read = [];
+
+    /**
+     * Lue une fois par requête : le service est lié en `scoped` (AppServiceProvider), donc une
+     * nouvelle requête, ou une nouvelle tâche de file, relit la base.
+     */
     public function get(string $key): mixed
     {
+        if (array_key_exists($key, $this->read)) {
+            return $this->read[$key];
+        }
+
         $raw = DB::table('settings')->where('key', $key)->value('value');
 
-        return $raw === null ? (self::DEFAULTS[$key] ?? null) : json_decode($raw, true);
+        return $this->read[$key] = $raw === null ? (self::DEFAULTS[$key] ?? null) : json_decode($raw, true);
     }
 
     public function bool(string $key): bool
@@ -89,5 +100,6 @@ class Settings
             ['key'],
             ['value', 'updated_at'],
         );
+        unset($this->read[$key]);
     }
 }
