@@ -1,0 +1,2577 @@
+{
+  "generated_at": "2026-12-06",
+  "fr": {
+    "categories": [
+      {
+        "slug": "medecine-a-domicile",
+        "name": "Médecine à domicile",
+        "icon": null,
+        "services_count": 1
+      },
+      {
+        "slug": "soins-infirmiers",
+        "name": "Soins infirmiers",
+        "icon": null,
+        "services_count": 5
+      },
+      {
+        "slug": "pansements-et-plaies",
+        "name": "Pansements et plaies",
+        "icon": null,
+        "services_count": 6
+      },
+      {
+        "slug": "sondes",
+        "name": "Sondes",
+        "icon": null,
+        "services_count": 6
+      },
+      {
+        "slug": "sage-femme",
+        "name": "Sage-femme",
+        "icon": null,
+        "services_count": 1
+      },
+      {
+        "slug": "kinesitherapie",
+        "name": "Kinésithérapie",
+        "icon": null,
+        "services_count": 1
+      },
+      {
+        "slug": "hygiene-et-confort",
+        "name": "Hygiène et confort",
+        "icon": null,
+        "services_count": 1
+      }
+    ],
+    "services": [
+      {
+        "id": "01m84jsqj94cqmts4ncxfa48bk",
+        "slug": "injection-im-sc",
+        "name": "Injection intramusculaire ou sous-cutanée",
+        "description": "Injection réalisée à domicile par un infirmier.",
+        "duration_minutes": 20,
+        "price": {
+          "amount": 34500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Soins infirmiers"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsqtcekxbthzse7deb6nd",
+        "slug": "pansement-chirurgical-propre",
+        "name": "Pansement chirurgical propre",
+        "description": "Réfection d'un pansement après une opération. Consommable inclus.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 34500,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Pansements et plaies"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsrejkchg5pe81j4tyqxq",
+        "slug": "sonde-urinaire-hors-consommable",
+        "name": "Sonde urinaire, sans le matériel",
+        "description": "Pose ou changement d'une sonde urinaire. Consommable et matériel non inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Sondes"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsrjsspx8ynja1pgr81yg",
+        "slug": "passage-sage-femme",
+        "name": "Passage d'une sage-femme",
+        "description": "Examen et prise des constantes vitales à domicile par une sage-femme.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 67000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sage-femme",
+          "name": "Sage-femme"
+        },
+        "professional_category": "Sage-femme"
+      },
+      {
+        "id": "01m84jsrkz5zzn86smpjb00ycz",
+        "slug": "seance-de-kinesitherapie",
+        "name": "Séance de kinésithérapie",
+        "description": "Kinésithérapie motrice ou respiratoire à domicile.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 40000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "kinesitherapie",
+          "name": "Kinésithérapie"
+        },
+        "professional_category": "Kinésithérapeute"
+      },
+      {
+        "id": "01m84jsrn420dxsasewwwa39ey",
+        "slug": "passage-d-hygiene",
+        "name": "Passage d'hygiène",
+        "description": "Toilette intime ou douche au lit pour une personne âgée ou dépendante.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "hygiene-et-confort",
+          "name": "Hygiène et confort"
+        },
+        "professional_category": "Aide-soignant"
+      },
+      {
+        "id": "01m84p33q14v39a52gdje199ms",
+        "slug": "consultation-medecin-generaliste",
+        "name": "Consultation d'un médecin généraliste",
+        "description": "Visite d'un médecin généraliste à domicile : examen, diagnostic et ordonnance si nécessaire.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 50000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "medecine-a-domicile",
+          "name": "Médecine à domicile"
+        },
+        "professional_category": "Médecin généraliste"
+      },
+      {
+        "id": "01m84jsqk5p07ebpdv5k98xsyj",
+        "slug": "injection-intraveineuse",
+        "name": "Injection intraveineuse",
+        "description": "Injection intraveineuse directe ou lente à domicile. Consommable inclus.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Soins infirmiers"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsqv4vf5f989eyfwe6ttv",
+        "slug": "pansement-chirurgical-infecte",
+        "name": "Pansement chirurgical infecté",
+        "description": "Soin et pansement d'une plaie opératoire infectée. Consommable inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Pansements et plaies"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsrf53gg4gwt5shycwcbt",
+        "slug": "sonde-urinaire-avec-consommable",
+        "name": "Sonde urinaire, matériel inclus",
+        "description": "Pose ou changement d'une sonde urinaire. Consommable et matériel inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Sondes"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsqkr1bav7s4rmg45yrm0",
+        "slug": "perfusion-jusqu-a-1h",
+        "name": "Perfusion de 30 minutes à 1 heure",
+        "description": "Pose et surveillance d'une perfusion à domicile. Consommable inclus.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Soins infirmiers"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsqvrfa6j9jcsqa8r48mc",
+        "slug": "escarres-stade-1-2",
+        "name": "Soins d'escarres, stades 1 et 2",
+        "description": "Soin d'escarres de stade 1 ou 2. Consommable non inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Pansements et plaies"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsrg0bq39cxn3p4tdma1n",
+        "slug": "sonde-urinaire-silicone",
+        "name": "Sonde urinaire en silicone, matériel inclus",
+        "description": "Pose ou changement d'une sonde urinaire en silicone. Consommable et matériel inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 60500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Sondes"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsqrjqrf30wnqwvz5bq2n",
+        "slug": "perfusion-plus-d-1h",
+        "name": "Perfusion de plus d'une heure",
+        "description": "Pose et surveillance d'une perfusion longue à domicile. Consommable inclus.",
+        "duration_minutes": 120,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Soins infirmiers"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsqwdnxje40055ebdrdzj",
+        "slug": "escarres-stade-3",
+        "name": "Soins d'escarres, stade 3",
+        "description": "Soin d'escarres de stade 3. Consommable non inclus.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Pansements et plaies"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsrgmdp1qbx4q161ppv26",
+        "slug": "sonde-gastrique-hors-consommable",
+        "name": "Sonde gastrique, sans le matériel",
+        "description": "Pose ou changement d'une sonde gastrique. Consommable et matériel non inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Sondes"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsqs4k4xvw8h97fxcx7fz",
+        "slug": "constantes-vitales",
+        "name": "Prise des constantes vitales",
+        "description": "Tension artérielle, saturation en oxygène, fréquences cardiaque et respiratoire, glycémie.",
+        "duration_minutes": 20,
+        "price": {
+          "amount": 28000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Soins infirmiers"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsqwznyy07ap9dapnwycb",
+        "slug": "pied-diabetique-stade-1-2",
+        "name": "Soins du pied diabétique, stades 1 et 2",
+        "description": "Soin d'une plaie du pied diabétique de stade 1 ou 2. Consommable non inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Pansements et plaies"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsrh5asb7skmxhedfaa7z",
+        "slug": "sonde-gastrique-avec-consommable",
+        "name": "Sonde gastrique, matériel inclus",
+        "description": "Pose ou changement d'une sonde gastrique. Consommable et matériel inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Sondes"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsrd84htyectarve16txh",
+        "slug": "pied-diabetique-stade-3",
+        "name": "Soins du pied diabétique, stade 3",
+        "description": "Soin d'une plaie du pied diabétique de stade 3. Consommable non inclus.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Pansements et plaies"
+        },
+        "professional_category": "Infirmier"
+      },
+      {
+        "id": "01m84jsrhnj9qre8td6qaf03e7",
+        "slug": "sonde-gastrique-silicone",
+        "name": "Sonde gastrique en silicone, matériel inclus",
+        "description": "Pose ou changement d'une sonde gastrique en silicone. Consommable et matériel inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 60500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Sondes"
+        },
+        "professional_category": "Infirmier"
+      }
+    ],
+    "surcharges": [
+      {
+        "type": "night",
+        "name": "Majoration du soir (19 h à 8 h)",
+        "mode": "fixed",
+        "value": 5000,
+        "starts_at": "19:00",
+        "ends_at": "08:00"
+      }
+    ],
+    "details": {
+      "injection-im-sc": {
+        "id": "01m84jsqj94cqmts4ncxfa48bk",
+        "slug": "injection-im-sc",
+        "name": "Injection intramusculaire ou sous-cutanée",
+        "description": "Injection réalisée à domicile par un infirmier.",
+        "duration_minutes": 20,
+        "price": {
+          "amount": 34500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Soins infirmiers"
+        },
+        "professional_category": "Infirmier"
+      },
+      "pansement-chirurgical-propre": {
+        "id": "01m84jsqtcekxbthzse7deb6nd",
+        "slug": "pansement-chirurgical-propre",
+        "name": "Pansement chirurgical propre",
+        "description": "Réfection d'un pansement après une opération. Consommable inclus.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 34500,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Pansements et plaies"
+        },
+        "professional_category": "Infirmier"
+      },
+      "sonde-urinaire-hors-consommable": {
+        "id": "01m84jsrejkchg5pe81j4tyqxq",
+        "slug": "sonde-urinaire-hors-consommable",
+        "name": "Sonde urinaire, sans le matériel",
+        "description": "Pose ou changement d'une sonde urinaire. Consommable et matériel non inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Sondes"
+        },
+        "professional_category": "Infirmier"
+      },
+      "passage-sage-femme": {
+        "id": "01m84jsrjsspx8ynja1pgr81yg",
+        "slug": "passage-sage-femme",
+        "name": "Passage d'une sage-femme",
+        "description": "Examen et prise des constantes vitales à domicile par une sage-femme.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 67000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sage-femme",
+          "name": "Sage-femme"
+        },
+        "professional_category": "Sage-femme"
+      },
+      "seance-de-kinesitherapie": {
+        "id": "01m84jsrkz5zzn86smpjb00ycz",
+        "slug": "seance-de-kinesitherapie",
+        "name": "Séance de kinésithérapie",
+        "description": "Kinésithérapie motrice ou respiratoire à domicile.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 40000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "kinesitherapie",
+          "name": "Kinésithérapie"
+        },
+        "professional_category": "Kinésithérapeute"
+      },
+      "passage-d-hygiene": {
+        "id": "01m84jsrn420dxsasewwwa39ey",
+        "slug": "passage-d-hygiene",
+        "name": "Passage d'hygiène",
+        "description": "Toilette intime ou douche au lit pour une personne âgée ou dépendante.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "hygiene-et-confort",
+          "name": "Hygiène et confort"
+        },
+        "professional_category": "Aide-soignant"
+      },
+      "consultation-medecin-generaliste": {
+        "id": "01m84p33q14v39a52gdje199ms",
+        "slug": "consultation-medecin-generaliste",
+        "name": "Consultation d'un médecin généraliste",
+        "description": "Visite d'un médecin généraliste à domicile : examen, diagnostic et ordonnance si nécessaire.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 50000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "medecine-a-domicile",
+          "name": "Médecine à domicile"
+        },
+        "professional_category": "Médecin généraliste"
+      },
+      "injection-intraveineuse": {
+        "id": "01m84jsqk5p07ebpdv5k98xsyj",
+        "slug": "injection-intraveineuse",
+        "name": "Injection intraveineuse",
+        "description": "Injection intraveineuse directe ou lente à domicile. Consommable inclus.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Soins infirmiers"
+        },
+        "professional_category": "Infirmier"
+      },
+      "pansement-chirurgical-infecte": {
+        "id": "01m84jsqv4vf5f989eyfwe6ttv",
+        "slug": "pansement-chirurgical-infecte",
+        "name": "Pansement chirurgical infecté",
+        "description": "Soin et pansement d'une plaie opératoire infectée. Consommable inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Pansements et plaies"
+        },
+        "professional_category": "Infirmier"
+      },
+      "sonde-urinaire-avec-consommable": {
+        "id": "01m84jsrf53gg4gwt5shycwcbt",
+        "slug": "sonde-urinaire-avec-consommable",
+        "name": "Sonde urinaire, matériel inclus",
+        "description": "Pose ou changement d'une sonde urinaire. Consommable et matériel inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Sondes"
+        },
+        "professional_category": "Infirmier"
+      },
+      "perfusion-jusqu-a-1h": {
+        "id": "01m84jsqkr1bav7s4rmg45yrm0",
+        "slug": "perfusion-jusqu-a-1h",
+        "name": "Perfusion de 30 minutes à 1 heure",
+        "description": "Pose et surveillance d'une perfusion à domicile. Consommable inclus.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Soins infirmiers"
+        },
+        "professional_category": "Infirmier"
+      },
+      "escarres-stade-1-2": {
+        "id": "01m84jsqvrfa6j9jcsqa8r48mc",
+        "slug": "escarres-stade-1-2",
+        "name": "Soins d'escarres, stades 1 et 2",
+        "description": "Soin d'escarres de stade 1 ou 2. Consommable non inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Pansements et plaies"
+        },
+        "professional_category": "Infirmier"
+      },
+      "sonde-urinaire-silicone": {
+        "id": "01m84jsrg0bq39cxn3p4tdma1n",
+        "slug": "sonde-urinaire-silicone",
+        "name": "Sonde urinaire en silicone, matériel inclus",
+        "description": "Pose ou changement d'une sonde urinaire en silicone. Consommable et matériel inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 60500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Sondes"
+        },
+        "professional_category": "Infirmier"
+      },
+      "perfusion-plus-d-1h": {
+        "id": "01m84jsqrjqrf30wnqwvz5bq2n",
+        "slug": "perfusion-plus-d-1h",
+        "name": "Perfusion de plus d'une heure",
+        "description": "Pose et surveillance d'une perfusion longue à domicile. Consommable inclus.",
+        "duration_minutes": 120,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Soins infirmiers"
+        },
+        "professional_category": "Infirmier"
+      },
+      "escarres-stade-3": {
+        "id": "01m84jsqwdnxje40055ebdrdzj",
+        "slug": "escarres-stade-3",
+        "name": "Soins d'escarres, stade 3",
+        "description": "Soin d'escarres de stade 3. Consommable non inclus.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Pansements et plaies"
+        },
+        "professional_category": "Infirmier"
+      },
+      "sonde-gastrique-hors-consommable": {
+        "id": "01m84jsrgmdp1qbx4q161ppv26",
+        "slug": "sonde-gastrique-hors-consommable",
+        "name": "Sonde gastrique, sans le matériel",
+        "description": "Pose ou changement d'une sonde gastrique. Consommable et matériel non inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Sondes"
+        },
+        "professional_category": "Infirmier"
+      },
+      "constantes-vitales": {
+        "id": "01m84jsqs4k4xvw8h97fxcx7fz",
+        "slug": "constantes-vitales",
+        "name": "Prise des constantes vitales",
+        "description": "Tension artérielle, saturation en oxygène, fréquences cardiaque et respiratoire, glycémie.",
+        "duration_minutes": 20,
+        "price": {
+          "amount": 28000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Soins infirmiers"
+        },
+        "professional_category": "Infirmier"
+      },
+      "pied-diabetique-stade-1-2": {
+        "id": "01m84jsqwznyy07ap9dapnwycb",
+        "slug": "pied-diabetique-stade-1-2",
+        "name": "Soins du pied diabétique, stades 1 et 2",
+        "description": "Soin d'une plaie du pied diabétique de stade 1 ou 2. Consommable non inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Pansements et plaies"
+        },
+        "professional_category": "Infirmier"
+      },
+      "sonde-gastrique-avec-consommable": {
+        "id": "01m84jsrh5asb7skmxhedfaa7z",
+        "slug": "sonde-gastrique-avec-consommable",
+        "name": "Sonde gastrique, matériel inclus",
+        "description": "Pose ou changement d'une sonde gastrique. Consommable et matériel inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Sondes"
+        },
+        "professional_category": "Infirmier"
+      },
+      "pied-diabetique-stade-3": {
+        "id": "01m84jsrd84htyectarve16txh",
+        "slug": "pied-diabetique-stade-3",
+        "name": "Soins du pied diabétique, stade 3",
+        "description": "Soin d'une plaie du pied diabétique de stade 3. Consommable non inclus.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Pansements et plaies"
+        },
+        "professional_category": "Infirmier"
+      },
+      "sonde-gastrique-silicone": {
+        "id": "01m84jsrhnj9qre8td6qaf03e7",
+        "slug": "sonde-gastrique-silicone",
+        "name": "Sonde gastrique en silicone, matériel inclus",
+        "description": "Pose ou changement d'une sonde gastrique en silicone. Consommable et matériel inclus.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 60500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Sondes"
+        },
+        "professional_category": "Infirmier"
+      }
+    }
+  },
+  "ar": {
+    "categories": [
+      {
+        "slug": "medecine-a-domicile",
+        "name": "الطب في المنزل",
+        "icon": null,
+        "services_count": 1
+      },
+      {
+        "slug": "soins-infirmiers",
+        "name": "علاجات تمريضية",
+        "icon": null,
+        "services_count": 5
+      },
+      {
+        "slug": "pansements-et-plaies",
+        "name": "الضمادات والجروح",
+        "icon": null,
+        "services_count": 6
+      },
+      {
+        "slug": "sondes",
+        "name": "القساطر والأنابيب",
+        "icon": null,
+        "services_count": 6
+      },
+      {
+        "slug": "sage-femme",
+        "name": "القابلة",
+        "icon": null,
+        "services_count": 1
+      },
+      {
+        "slug": "kinesitherapie",
+        "name": "الترويض الطبي",
+        "icon": null,
+        "services_count": 1
+      },
+      {
+        "slug": "hygiene-et-confort",
+        "name": "النظافة والراحة",
+        "icon": null,
+        "services_count": 1
+      }
+    ],
+    "services": [
+      {
+        "id": "01m84jsqj94cqmts4ncxfa48bk",
+        "slug": "injection-im-sc",
+        "name": "حقنة عضلية أو تحت الجلد",
+        "description": "حقنة يقوم بها ممرض في المنزل.",
+        "duration_minutes": 20,
+        "price": {
+          "amount": 34500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "علاجات تمريضية"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsqtcekxbthzse7deb6nd",
+        "slug": "pansement-chirurgical-propre",
+        "name": "ضمادة جراحية نظيفة",
+        "description": "تغيير الضمادة بعد عملية جراحية. المستلزمات مشمولة.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 34500,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "الضمادات والجروح"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsrejkchg5pe81j4tyqxq",
+        "slug": "sonde-urinaire-hors-consommable",
+        "name": "قسطرة بولية، دون المستلزمات",
+        "description": "وضع أو تغيير قسطرة بولية. المستلزمات والمعدات غير مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "القساطر والأنابيب"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsrjsspx8ynja1pgr81yg",
+        "slug": "passage-sage-femme",
+        "name": "زيارة قابلة",
+        "description": "فحص وقياس العلامات الحيوية في المنزل من طرف قابلة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 67000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sage-femme",
+          "name": "القابلة"
+        },
+        "professional_category": "قابلة"
+      },
+      {
+        "id": "01m84jsrkz5zzn86smpjb00ycz",
+        "slug": "seance-de-kinesitherapie",
+        "name": "حصة ترويض طبي",
+        "description": "ترويض حركي أو تنفسي في المنزل.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 40000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "kinesitherapie",
+          "name": "الترويض الطبي"
+        },
+        "professional_category": "أخصائي الترويض الطبي"
+      },
+      {
+        "id": "01m84jsrn420dxsasewwwa39ey",
+        "slug": "passage-d-hygiene",
+        "name": "زيارة للنظافة",
+        "description": "نظافة شخصية أو استحمام في السرير لشخص مسن أو غير مستقل.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "hygiene-et-confort",
+          "name": "النظافة والراحة"
+        },
+        "professional_category": "مساعد في العلاج"
+      },
+      {
+        "id": "01m84p33q14v39a52gdje199ms",
+        "slug": "consultation-medecin-generaliste",
+        "name": "استشارة طبيب عام",
+        "description": "زيارة طبيب عام في المنزل: فحص وتشخيص ووصفة طبية عند الحاجة.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 50000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "medecine-a-domicile",
+          "name": "الطب في المنزل"
+        },
+        "professional_category": "طبيب عام"
+      },
+      {
+        "id": "01m84jsqk5p07ebpdv5k98xsyj",
+        "slug": "injection-intraveineuse",
+        "name": "حقنة وريدية",
+        "description": "حقنة وريدية مباشرة أو بطيئة في المنزل. المستلزمات مشمولة.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "علاجات تمريضية"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsqv4vf5f989eyfwe6ttv",
+        "slug": "pansement-chirurgical-infecte",
+        "name": "ضمادة جراحية لجرح ملتهب",
+        "description": "علاج وتضميد جرح جراحي ملتهب. المستلزمات مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "الضمادات والجروح"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsrf53gg4gwt5shycwcbt",
+        "slug": "sonde-urinaire-avec-consommable",
+        "name": "قسطرة بولية، المستلزمات مشمولة",
+        "description": "وضع أو تغيير قسطرة بولية. المستلزمات والمعدات مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "القساطر والأنابيب"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsqkr1bav7s4rmg45yrm0",
+        "slug": "perfusion-jusqu-a-1h",
+        "name": "تسريب وريدي من 30 دقيقة إلى ساعة",
+        "description": "وضع ومراقبة تسريب وريدي في المنزل. المستلزمات مشمولة.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "علاجات تمريضية"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsqvrfa6j9jcsqa8r48mc",
+        "slug": "escarres-stade-1-2",
+        "name": "علاج تقرحات الفراش، الدرجتان 1 و2",
+        "description": "علاج تقرحات الفراش من الدرجة 1 أو 2. المستلزمات غير مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "الضمادات والجروح"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsrg0bq39cxn3p4tdma1n",
+        "slug": "sonde-urinaire-silicone",
+        "name": "قسطرة بولية من السيليكون، المستلزمات مشمولة",
+        "description": "وضع أو تغيير قسطرة بولية من السيليكون. المستلزمات والمعدات مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 60500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "القساطر والأنابيب"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsqrjqrf30wnqwvz5bq2n",
+        "slug": "perfusion-plus-d-1h",
+        "name": "تسريب وريدي لأكثر من ساعة",
+        "description": "وضع ومراقبة تسريب وريدي طويل في المنزل. المستلزمات مشمولة.",
+        "duration_minutes": 120,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "علاجات تمريضية"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsqwdnxje40055ebdrdzj",
+        "slug": "escarres-stade-3",
+        "name": "علاج تقرحات الفراش، الدرجة 3",
+        "description": "علاج تقرحات الفراش من الدرجة 3. المستلزمات غير مشمولة.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "الضمادات والجروح"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsrgmdp1qbx4q161ppv26",
+        "slug": "sonde-gastrique-hors-consommable",
+        "name": "أنبوب معدي، دون المستلزمات",
+        "description": "وضع أو تغيير أنبوب معدي. المستلزمات والمعدات غير مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "القساطر والأنابيب"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsqs4k4xvw8h97fxcx7fz",
+        "slug": "constantes-vitales",
+        "name": "قياس العلامات الحيوية",
+        "description": "ضغط الدم، تشبع الأكسجين، نبض القلب، وتيرة التنفس، نسبة السكر في الدم.",
+        "duration_minutes": 20,
+        "price": {
+          "amount": 28000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "علاجات تمريضية"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsqwznyy07ap9dapnwycb",
+        "slug": "pied-diabetique-stade-1-2",
+        "name": "علاج القدم السكرية، الدرجتان 1 و2",
+        "description": "علاج جرح القدم السكرية من الدرجة 1 أو 2. المستلزمات غير مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "الضمادات والجروح"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsrh5asb7skmxhedfaa7z",
+        "slug": "sonde-gastrique-avec-consommable",
+        "name": "أنبوب معدي، المستلزمات مشمولة",
+        "description": "وضع أو تغيير أنبوب معدي. المستلزمات والمعدات مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "القساطر والأنابيب"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsrd84htyectarve16txh",
+        "slug": "pied-diabetique-stade-3",
+        "name": "علاج القدم السكرية، الدرجة 3",
+        "description": "علاج جرح القدم السكرية من الدرجة 3. المستلزمات غير مشمولة.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "الضمادات والجروح"
+        },
+        "professional_category": "ممرض"
+      },
+      {
+        "id": "01m84jsrhnj9qre8td6qaf03e7",
+        "slug": "sonde-gastrique-silicone",
+        "name": "أنبوب معدي من السيليكون، المستلزمات مشمولة",
+        "description": "وضع أو تغيير أنبوب معدي من السيليكون. المستلزمات والمعدات مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 60500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "القساطر والأنابيب"
+        },
+        "professional_category": "ممرض"
+      }
+    ],
+    "surcharges": [
+      {
+        "type": "night",
+        "name": "زيادة المساء (من 19:00 إلى 8:00)",
+        "mode": "fixed",
+        "value": 5000,
+        "starts_at": "19:00",
+        "ends_at": "08:00"
+      }
+    ],
+    "details": {
+      "injection-im-sc": {
+        "id": "01m84jsqj94cqmts4ncxfa48bk",
+        "slug": "injection-im-sc",
+        "name": "حقنة عضلية أو تحت الجلد",
+        "description": "حقنة يقوم بها ممرض في المنزل.",
+        "duration_minutes": 20,
+        "price": {
+          "amount": 34500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "علاجات تمريضية"
+        },
+        "professional_category": "ممرض"
+      },
+      "pansement-chirurgical-propre": {
+        "id": "01m84jsqtcekxbthzse7deb6nd",
+        "slug": "pansement-chirurgical-propre",
+        "name": "ضمادة جراحية نظيفة",
+        "description": "تغيير الضمادة بعد عملية جراحية. المستلزمات مشمولة.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 34500,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "الضمادات والجروح"
+        },
+        "professional_category": "ممرض"
+      },
+      "sonde-urinaire-hors-consommable": {
+        "id": "01m84jsrejkchg5pe81j4tyqxq",
+        "slug": "sonde-urinaire-hors-consommable",
+        "name": "قسطرة بولية، دون المستلزمات",
+        "description": "وضع أو تغيير قسطرة بولية. المستلزمات والمعدات غير مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "القساطر والأنابيب"
+        },
+        "professional_category": "ممرض"
+      },
+      "passage-sage-femme": {
+        "id": "01m84jsrjsspx8ynja1pgr81yg",
+        "slug": "passage-sage-femme",
+        "name": "زيارة قابلة",
+        "description": "فحص وقياس العلامات الحيوية في المنزل من طرف قابلة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 67000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sage-femme",
+          "name": "القابلة"
+        },
+        "professional_category": "قابلة"
+      },
+      "seance-de-kinesitherapie": {
+        "id": "01m84jsrkz5zzn86smpjb00ycz",
+        "slug": "seance-de-kinesitherapie",
+        "name": "حصة ترويض طبي",
+        "description": "ترويض حركي أو تنفسي في المنزل.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 40000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "kinesitherapie",
+          "name": "الترويض الطبي"
+        },
+        "professional_category": "أخصائي الترويض الطبي"
+      },
+      "passage-d-hygiene": {
+        "id": "01m84jsrn420dxsasewwwa39ey",
+        "slug": "passage-d-hygiene",
+        "name": "زيارة للنظافة",
+        "description": "نظافة شخصية أو استحمام في السرير لشخص مسن أو غير مستقل.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "hygiene-et-confort",
+          "name": "النظافة والراحة"
+        },
+        "professional_category": "مساعد في العلاج"
+      },
+      "consultation-medecin-generaliste": {
+        "id": "01m84p33q14v39a52gdje199ms",
+        "slug": "consultation-medecin-generaliste",
+        "name": "استشارة طبيب عام",
+        "description": "زيارة طبيب عام في المنزل: فحص وتشخيص ووصفة طبية عند الحاجة.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 50000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "medecine-a-domicile",
+          "name": "الطب في المنزل"
+        },
+        "professional_category": "طبيب عام"
+      },
+      "injection-intraveineuse": {
+        "id": "01m84jsqk5p07ebpdv5k98xsyj",
+        "slug": "injection-intraveineuse",
+        "name": "حقنة وريدية",
+        "description": "حقنة وريدية مباشرة أو بطيئة في المنزل. المستلزمات مشمولة.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "علاجات تمريضية"
+        },
+        "professional_category": "ممرض"
+      },
+      "pansement-chirurgical-infecte": {
+        "id": "01m84jsqv4vf5f989eyfwe6ttv",
+        "slug": "pansement-chirurgical-infecte",
+        "name": "ضمادة جراحية لجرح ملتهب",
+        "description": "علاج وتضميد جرح جراحي ملتهب. المستلزمات مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "الضمادات والجروح"
+        },
+        "professional_category": "ممرض"
+      },
+      "sonde-urinaire-avec-consommable": {
+        "id": "01m84jsrf53gg4gwt5shycwcbt",
+        "slug": "sonde-urinaire-avec-consommable",
+        "name": "قسطرة بولية، المستلزمات مشمولة",
+        "description": "وضع أو تغيير قسطرة بولية. المستلزمات والمعدات مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "القساطر والأنابيب"
+        },
+        "professional_category": "ممرض"
+      },
+      "perfusion-jusqu-a-1h": {
+        "id": "01m84jsqkr1bav7s4rmg45yrm0",
+        "slug": "perfusion-jusqu-a-1h",
+        "name": "تسريب وريدي من 30 دقيقة إلى ساعة",
+        "description": "وضع ومراقبة تسريب وريدي في المنزل. المستلزمات مشمولة.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "علاجات تمريضية"
+        },
+        "professional_category": "ممرض"
+      },
+      "escarres-stade-1-2": {
+        "id": "01m84jsqvrfa6j9jcsqa8r48mc",
+        "slug": "escarres-stade-1-2",
+        "name": "علاج تقرحات الفراش، الدرجتان 1 و2",
+        "description": "علاج تقرحات الفراش من الدرجة 1 أو 2. المستلزمات غير مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "الضمادات والجروح"
+        },
+        "professional_category": "ممرض"
+      },
+      "sonde-urinaire-silicone": {
+        "id": "01m84jsrg0bq39cxn3p4tdma1n",
+        "slug": "sonde-urinaire-silicone",
+        "name": "قسطرة بولية من السيليكون، المستلزمات مشمولة",
+        "description": "وضع أو تغيير قسطرة بولية من السيليكون. المستلزمات والمعدات مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 60500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "القساطر والأنابيب"
+        },
+        "professional_category": "ممرض"
+      },
+      "perfusion-plus-d-1h": {
+        "id": "01m84jsqrjqrf30wnqwvz5bq2n",
+        "slug": "perfusion-plus-d-1h",
+        "name": "تسريب وريدي لأكثر من ساعة",
+        "description": "وضع ومراقبة تسريب وريدي طويل في المنزل. المستلزمات مشمولة.",
+        "duration_minutes": 120,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "علاجات تمريضية"
+        },
+        "professional_category": "ممرض"
+      },
+      "escarres-stade-3": {
+        "id": "01m84jsqwdnxje40055ebdrdzj",
+        "slug": "escarres-stade-3",
+        "name": "علاج تقرحات الفراش، الدرجة 3",
+        "description": "علاج تقرحات الفراش من الدرجة 3. المستلزمات غير مشمولة.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "الضمادات والجروح"
+        },
+        "professional_category": "ممرض"
+      },
+      "sonde-gastrique-hors-consommable": {
+        "id": "01m84jsrgmdp1qbx4q161ppv26",
+        "slug": "sonde-gastrique-hors-consommable",
+        "name": "أنبوب معدي، دون المستلزمات",
+        "description": "وضع أو تغيير أنبوب معدي. المستلزمات والمعدات غير مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "القساطر والأنابيب"
+        },
+        "professional_category": "ممرض"
+      },
+      "constantes-vitales": {
+        "id": "01m84jsqs4k4xvw8h97fxcx7fz",
+        "slug": "constantes-vitales",
+        "name": "قياس العلامات الحيوية",
+        "description": "ضغط الدم، تشبع الأكسجين، نبض القلب، وتيرة التنفس، نسبة السكر في الدم.",
+        "duration_minutes": 20,
+        "price": {
+          "amount": 28000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "علاجات تمريضية"
+        },
+        "professional_category": "ممرض"
+      },
+      "pied-diabetique-stade-1-2": {
+        "id": "01m84jsqwznyy07ap9dapnwycb",
+        "slug": "pied-diabetique-stade-1-2",
+        "name": "علاج القدم السكرية، الدرجتان 1 و2",
+        "description": "علاج جرح القدم السكرية من الدرجة 1 أو 2. المستلزمات غير مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "الضمادات والجروح"
+        },
+        "professional_category": "ممرض"
+      },
+      "sonde-gastrique-avec-consommable": {
+        "id": "01m84jsrh5asb7skmxhedfaa7z",
+        "slug": "sonde-gastrique-avec-consommable",
+        "name": "أنبوب معدي، المستلزمات مشمولة",
+        "description": "وضع أو تغيير أنبوب معدي. المستلزمات والمعدات مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "القساطر والأنابيب"
+        },
+        "professional_category": "ممرض"
+      },
+      "pied-diabetique-stade-3": {
+        "id": "01m84jsrd84htyectarve16txh",
+        "slug": "pied-diabetique-stade-3",
+        "name": "علاج القدم السكرية، الدرجة 3",
+        "description": "علاج جرح القدم السكرية من الدرجة 3. المستلزمات غير مشمولة.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "الضمادات والجروح"
+        },
+        "professional_category": "ممرض"
+      },
+      "sonde-gastrique-silicone": {
+        "id": "01m84jsrhnj9qre8td6qaf03e7",
+        "slug": "sonde-gastrique-silicone",
+        "name": "أنبوب معدي من السيليكون، المستلزمات مشمولة",
+        "description": "وضع أو تغيير أنبوب معدي من السيليكون. المستلزمات والمعدات مشمولة.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 60500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "القساطر والأنابيب"
+        },
+        "professional_category": "ممرض"
+      }
+    }
+  },
+  "en": {
+    "categories": [
+      {
+        "slug": "medecine-a-domicile",
+        "name": "Doctor at home",
+        "icon": null,
+        "services_count": 1
+      },
+      {
+        "slug": "soins-infirmiers",
+        "name": "Nursing care",
+        "icon": null,
+        "services_count": 5
+      },
+      {
+        "slug": "pansements-et-plaies",
+        "name": "Dressings and wounds",
+        "icon": null,
+        "services_count": 6
+      },
+      {
+        "slug": "sondes",
+        "name": "Catheters and tubes",
+        "icon": null,
+        "services_count": 6
+      },
+      {
+        "slug": "sage-femme",
+        "name": "Midwife",
+        "icon": null,
+        "services_count": 1
+      },
+      {
+        "slug": "kinesitherapie",
+        "name": "Physiotherapy",
+        "icon": null,
+        "services_count": 1
+      },
+      {
+        "slug": "hygiene-et-confort",
+        "name": "Hygiene and comfort",
+        "icon": null,
+        "services_count": 1
+      }
+    ],
+    "services": [
+      {
+        "id": "01m84jsqj94cqmts4ncxfa48bk",
+        "slug": "injection-im-sc",
+        "name": "Intramuscular or subcutaneous injection",
+        "description": "Injection given at home by a nurse.",
+        "duration_minutes": 20,
+        "price": {
+          "amount": 34500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Nursing care"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsqtcekxbthzse7deb6nd",
+        "slug": "pansement-chirurgical-propre",
+        "name": "Clean surgical dressing",
+        "description": "Dressing change after surgery. Supplies included.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 34500,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Dressings and wounds"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsrejkchg5pe81j4tyqxq",
+        "slug": "sonde-urinaire-hors-consommable",
+        "name": "Urinary catheter, supplies not included",
+        "description": "Placing or changing a urinary catheter. Supplies and equipment not included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Catheters and tubes"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsrjsspx8ynja1pgr81yg",
+        "slug": "passage-sage-femme",
+        "name": "Midwife visit",
+        "description": "Examination and vital signs check at home by a midwife.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 67000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sage-femme",
+          "name": "Midwife"
+        },
+        "professional_category": "Midwife"
+      },
+      {
+        "id": "01m84jsrkz5zzn86smpjb00ycz",
+        "slug": "seance-de-kinesitherapie",
+        "name": "Physiotherapy session",
+        "description": "Motor or respiratory physiotherapy at home.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 40000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "kinesitherapie",
+          "name": "Physiotherapy"
+        },
+        "professional_category": "Physiotherapist"
+      },
+      {
+        "id": "01m84jsrn420dxsasewwwa39ey",
+        "slug": "passage-d-hygiene",
+        "name": "Hygiene visit",
+        "description": "Intimate washing or bed bath for an elderly or dependent person.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "hygiene-et-confort",
+          "name": "Hygiene and comfort"
+        },
+        "professional_category": "Care assistant"
+      },
+      {
+        "id": "01m84p33q14v39a52gdje199ms",
+        "slug": "consultation-medecin-generaliste",
+        "name": "General practitioner consultation",
+        "description": "Visit from a general practitioner at home: examination, diagnosis and prescription if needed.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 50000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "medecine-a-domicile",
+          "name": "Doctor at home"
+        },
+        "professional_category": "General practitioner"
+      },
+      {
+        "id": "01m84jsqk5p07ebpdv5k98xsyj",
+        "slug": "injection-intraveineuse",
+        "name": "Intravenous injection",
+        "description": "Direct or slow intravenous injection at home. Supplies included.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Nursing care"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsqv4vf5f989eyfwe6ttv",
+        "slug": "pansement-chirurgical-infecte",
+        "name": "Infected surgical dressing",
+        "description": "Care and dressing of an infected surgical wound. Supplies included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Dressings and wounds"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsrf53gg4gwt5shycwcbt",
+        "slug": "sonde-urinaire-avec-consommable",
+        "name": "Urinary catheter, supplies included",
+        "description": "Placing or changing a urinary catheter. Supplies and equipment included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Catheters and tubes"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsqkr1bav7s4rmg45yrm0",
+        "slug": "perfusion-jusqu-a-1h",
+        "name": "Infusion of 30 minutes to 1 hour",
+        "description": "Setting up and monitoring an infusion at home. Supplies included.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Nursing care"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsqvrfa6j9jcsqa8r48mc",
+        "slug": "escarres-stade-1-2",
+        "name": "Pressure sore care, stages 1 and 2",
+        "description": "Care of stage 1 or 2 pressure sores. Supplies not included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Dressings and wounds"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsrg0bq39cxn3p4tdma1n",
+        "slug": "sonde-urinaire-silicone",
+        "name": "Silicone urinary catheter, supplies included",
+        "description": "Placing or changing a silicone urinary catheter. Supplies and equipment included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 60500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Catheters and tubes"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsqrjqrf30wnqwvz5bq2n",
+        "slug": "perfusion-plus-d-1h",
+        "name": "Infusion of more than 1 hour",
+        "description": "Setting up and monitoring a long infusion at home. Supplies included.",
+        "duration_minutes": 120,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Nursing care"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsqwdnxje40055ebdrdzj",
+        "slug": "escarres-stade-3",
+        "name": "Pressure sore care, stage 3",
+        "description": "Care of stage 3 pressure sores. Supplies not included.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Dressings and wounds"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsrgmdp1qbx4q161ppv26",
+        "slug": "sonde-gastrique-hors-consommable",
+        "name": "Gastric tube, supplies not included",
+        "description": "Placing or changing a gastric tube. Supplies and equipment not included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Catheters and tubes"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsqs4k4xvw8h97fxcx7fz",
+        "slug": "constantes-vitales",
+        "name": "Vital signs check",
+        "description": "Blood pressure, oxygen saturation, heart rate, respiratory rate, blood glucose.",
+        "duration_minutes": 20,
+        "price": {
+          "amount": 28000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Nursing care"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsqwznyy07ap9dapnwycb",
+        "slug": "pied-diabetique-stade-1-2",
+        "name": "Diabetic foot care, stages 1 and 2",
+        "description": "Care of a stage 1 or 2 diabetic foot wound. Supplies not included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Dressings and wounds"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsrh5asb7skmxhedfaa7z",
+        "slug": "sonde-gastrique-avec-consommable",
+        "name": "Gastric tube, supplies included",
+        "description": "Placing or changing a gastric tube. Supplies and equipment included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Catheters and tubes"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsrd84htyectarve16txh",
+        "slug": "pied-diabetique-stade-3",
+        "name": "Diabetic foot care, stage 3",
+        "description": "Care of a stage 3 diabetic foot wound. Supplies not included.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Dressings and wounds"
+        },
+        "professional_category": "Nurse"
+      },
+      {
+        "id": "01m84jsrhnj9qre8td6qaf03e7",
+        "slug": "sonde-gastrique-silicone",
+        "name": "Silicone gastric tube, supplies included",
+        "description": "Placing or changing a silicone gastric tube. Supplies and equipment included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 60500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Catheters and tubes"
+        },
+        "professional_category": "Nurse"
+      }
+    ],
+    "surcharges": [
+      {
+        "type": "night",
+        "name": "Evening surcharge (7 pm to 8 am)",
+        "mode": "fixed",
+        "value": 5000,
+        "starts_at": "19:00",
+        "ends_at": "08:00"
+      }
+    ],
+    "details": {
+      "injection-im-sc": {
+        "id": "01m84jsqj94cqmts4ncxfa48bk",
+        "slug": "injection-im-sc",
+        "name": "Intramuscular or subcutaneous injection",
+        "description": "Injection given at home by a nurse.",
+        "duration_minutes": 20,
+        "price": {
+          "amount": 34500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Nursing care"
+        },
+        "professional_category": "Nurse"
+      },
+      "pansement-chirurgical-propre": {
+        "id": "01m84jsqtcekxbthzse7deb6nd",
+        "slug": "pansement-chirurgical-propre",
+        "name": "Clean surgical dressing",
+        "description": "Dressing change after surgery. Supplies included.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 34500,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Dressings and wounds"
+        },
+        "professional_category": "Nurse"
+      },
+      "sonde-urinaire-hors-consommable": {
+        "id": "01m84jsrejkchg5pe81j4tyqxq",
+        "slug": "sonde-urinaire-hors-consommable",
+        "name": "Urinary catheter, supplies not included",
+        "description": "Placing or changing a urinary catheter. Supplies and equipment not included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Catheters and tubes"
+        },
+        "professional_category": "Nurse"
+      },
+      "passage-sage-femme": {
+        "id": "01m84jsrjsspx8ynja1pgr81yg",
+        "slug": "passage-sage-femme",
+        "name": "Midwife visit",
+        "description": "Examination and vital signs check at home by a midwife.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 67000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sage-femme",
+          "name": "Midwife"
+        },
+        "professional_category": "Midwife"
+      },
+      "seance-de-kinesitherapie": {
+        "id": "01m84jsrkz5zzn86smpjb00ycz",
+        "slug": "seance-de-kinesitherapie",
+        "name": "Physiotherapy session",
+        "description": "Motor or respiratory physiotherapy at home.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 40000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "kinesitherapie",
+          "name": "Physiotherapy"
+        },
+        "professional_category": "Physiotherapist"
+      },
+      "passage-d-hygiene": {
+        "id": "01m84jsrn420dxsasewwwa39ey",
+        "slug": "passage-d-hygiene",
+        "name": "Hygiene visit",
+        "description": "Intimate washing or bed bath for an elderly or dependent person.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "hygiene-et-confort",
+          "name": "Hygiene and comfort"
+        },
+        "professional_category": "Care assistant"
+      },
+      "consultation-medecin-generaliste": {
+        "id": "01m84p33q14v39a52gdje199ms",
+        "slug": "consultation-medecin-generaliste",
+        "name": "General practitioner consultation",
+        "description": "Visit from a general practitioner at home: examination, diagnosis and prescription if needed.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 50000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "medecine-a-domicile",
+          "name": "Doctor at home"
+        },
+        "professional_category": "General practitioner"
+      },
+      "injection-intraveineuse": {
+        "id": "01m84jsqk5p07ebpdv5k98xsyj",
+        "slug": "injection-intraveineuse",
+        "name": "Intravenous injection",
+        "description": "Direct or slow intravenous injection at home. Supplies included.",
+        "duration_minutes": 30,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Nursing care"
+        },
+        "professional_category": "Nurse"
+      },
+      "pansement-chirurgical-infecte": {
+        "id": "01m84jsqv4vf5f989eyfwe6ttv",
+        "slug": "pansement-chirurgical-infecte",
+        "name": "Infected surgical dressing",
+        "description": "Care and dressing of an infected surgical wound. Supplies included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Dressings and wounds"
+        },
+        "professional_category": "Nurse"
+      },
+      "sonde-urinaire-avec-consommable": {
+        "id": "01m84jsrf53gg4gwt5shycwcbt",
+        "slug": "sonde-urinaire-avec-consommable",
+        "name": "Urinary catheter, supplies included",
+        "description": "Placing or changing a urinary catheter. Supplies and equipment included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Catheters and tubes"
+        },
+        "professional_category": "Nurse"
+      },
+      "perfusion-jusqu-a-1h": {
+        "id": "01m84jsqkr1bav7s4rmg45yrm0",
+        "slug": "perfusion-jusqu-a-1h",
+        "name": "Infusion of 30 minutes to 1 hour",
+        "description": "Setting up and monitoring an infusion at home. Supplies included.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Nursing care"
+        },
+        "professional_category": "Nurse"
+      },
+      "escarres-stade-1-2": {
+        "id": "01m84jsqvrfa6j9jcsqa8r48mc",
+        "slug": "escarres-stade-1-2",
+        "name": "Pressure sore care, stages 1 and 2",
+        "description": "Care of stage 1 or 2 pressure sores. Supplies not included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Dressings and wounds"
+        },
+        "professional_category": "Nurse"
+      },
+      "sonde-urinaire-silicone": {
+        "id": "01m84jsrg0bq39cxn3p4tdma1n",
+        "slug": "sonde-urinaire-silicone",
+        "name": "Silicone urinary catheter, supplies included",
+        "description": "Placing or changing a silicone urinary catheter. Supplies and equipment included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 60500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Catheters and tubes"
+        },
+        "professional_category": "Nurse"
+      },
+      "perfusion-plus-d-1h": {
+        "id": "01m84jsqrjqrf30wnqwvz5bq2n",
+        "slug": "perfusion-plus-d-1h",
+        "name": "Infusion of more than 1 hour",
+        "description": "Setting up and monitoring a long infusion at home. Supplies included.",
+        "duration_minutes": 120,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Nursing care"
+        },
+        "professional_category": "Nurse"
+      },
+      "escarres-stade-3": {
+        "id": "01m84jsqwdnxje40055ebdrdzj",
+        "slug": "escarres-stade-3",
+        "name": "Pressure sore care, stage 3",
+        "description": "Care of stage 3 pressure sores. Supplies not included.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Dressings and wounds"
+        },
+        "professional_category": "Nurse"
+      },
+      "sonde-gastrique-hors-consommable": {
+        "id": "01m84jsrgmdp1qbx4q161ppv26",
+        "slug": "sonde-gastrique-hors-consommable",
+        "name": "Gastric tube, supplies not included",
+        "description": "Placing or changing a gastric tube. Supplies and equipment not included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 47500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Catheters and tubes"
+        },
+        "professional_category": "Nurse"
+      },
+      "constantes-vitales": {
+        "id": "01m84jsqs4k4xvw8h97fxcx7fz",
+        "slug": "constantes-vitales",
+        "name": "Vital signs check",
+        "description": "Blood pressure, oxygen saturation, heart rate, respiratory rate, blood glucose.",
+        "duration_minutes": 20,
+        "price": {
+          "amount": 28000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "soins-infirmiers",
+          "name": "Nursing care"
+        },
+        "professional_category": "Nurse"
+      },
+      "pied-diabetique-stade-1-2": {
+        "id": "01m84jsqwznyy07ap9dapnwycb",
+        "slug": "pied-diabetique-stade-1-2",
+        "name": "Diabetic foot care, stages 1 and 2",
+        "description": "Care of a stage 1 or 2 diabetic foot wound. Supplies not included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 41000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Dressings and wounds"
+        },
+        "professional_category": "Nurse"
+      },
+      "sonde-gastrique-avec-consommable": {
+        "id": "01m84jsrh5asb7skmxhedfaa7z",
+        "slug": "sonde-gastrique-avec-consommable",
+        "name": "Gastric tube, supplies included",
+        "description": "Placing or changing a gastric tube. Supplies and equipment included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Catheters and tubes"
+        },
+        "professional_category": "Nurse"
+      },
+      "pied-diabetique-stade-3": {
+        "id": "01m84jsrd84htyectarve16txh",
+        "slug": "pied-diabetique-stade-3",
+        "name": "Diabetic foot care, stage 3",
+        "description": "Care of a stage 3 diabetic foot wound. Supplies not included.",
+        "duration_minutes": 60,
+        "price": {
+          "amount": 54000,
+          "currency": "MAD"
+        },
+        "requires_prescription": false,
+        "allows_series": true,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "pansements-et-plaies",
+          "name": "Dressings and wounds"
+        },
+        "professional_category": "Nurse"
+      },
+      "sonde-gastrique-silicone": {
+        "id": "01m84jsrhnj9qre8td6qaf03e7",
+        "slug": "sonde-gastrique-silicone",
+        "name": "Silicone gastric tube, supplies included",
+        "description": "Placing or changing a silicone gastric tube. Supplies and equipment included.",
+        "duration_minutes": 45,
+        "price": {
+          "amount": 60500,
+          "currency": "MAD"
+        },
+        "requires_prescription": true,
+        "allows_series": false,
+        "delivery_mode": "home",
+        "category": {
+          "slug": "sondes",
+          "name": "Catheters and tubes"
+        },
+        "professional_category": "Nurse"
+      }
+    }
+  }
+}

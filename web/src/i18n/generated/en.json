@@ -115,6 +115,8 @@
   "seeService": "See this care service",
   "allServices": "All care services",
   "apiDown": "The service is temporarily unavailable. Try again in a moment.",
+  "demoBookingClosed": "Demonstration site: online booking is not open yet.",
+  "demoBookingHint": "The care services and prices shown are those of our catalogue. To book, please contact us.",
   "errorNetwork": "Unable to connect. Check your network and try again.",
   "errorUnknown": "Something went wrong. Try again.",
   "loading": "Loading…",

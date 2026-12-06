@@ -6,7 +6,7 @@ import { CategoryIcon } from '@/components/icons';
 import { isLocale } from '@/i18n/config';
 import { fill, getDictionary } from '@/i18n/dictionary';
 import { formatDirhams } from '@/lib/format';
-import { fetchPublic } from '@/lib/server-api';
+import { fetchPublic, isDemo } from '@/lib/server-api';
 import type { CareService, Surcharge } from '@/lib/types';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -42,7 +42,17 @@ export default async function BookingPage({ params }: Props) {
     <section className="section">
       <div className="container booking-grid">
         <div className="card wizard-card">
-          <BookingWizard locale={locale} t={t} service={service} evening={evening} />
+          {isDemo() ? (
+            <div role="status">
+              <h1>{t.demoBookingClosed}</h1>
+              <p className="lead">{t.demoBookingHint}</p>
+              <a className="button button-secondary" href={`/${locale}/soins/${service.slug}`}>
+                {service.name}
+              </a>
+            </div>
+          ) : (
+            <BookingWizard locale={locale} t={t} service={service} evening={evening} />
+          )}
         </div>
 
         {/* Rappel du soin choisi, visible pendant tout le parcours. */}
