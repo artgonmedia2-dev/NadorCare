@@ -1,0 +1,60 @@
+# Image de production de l'API Azul Santé (PHP 8.4, FrankenPHP).
+# Construite depuis la racine du dépôt : docker build -f docker/api/Dockerfile.prod -t azulsante-api .
+# Une seule image sert l'API, Horizon, Reverb et le planificateur : seule la commande change.
+#
+# Différences avec l'image de développement : le code est copié dans l'image (pas monté),
+# sans les dépendances de développement, OPcache ne relit jamais les fichiers, la version de
+# PHP n'est pas annoncée, et les caches de Laravel sont construits au démarrage.
+FROM dunglas/frankenphp:1-php8.4-alpine
+
+RUN install-php-extensions pdo_pgsql pgsql redis pcntl intl gd zip bcmath sockets exif opcache
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+RUN { \
+      echo "memory_limit=256M"; \
+      echo "upload_max_filesize=20M"; \
+      echo "post_max_size=25M"; \
+      echo "expose_php=Off"; \
+      echo "display_errors=Off"; \
+      echo "log_errors=On"; \
+      echo "opcache.enable=1"; \
+      echo "opcache.enable_cli=1"; \
+      # Le code ne change pas dans un conteneur : inutile de vérifier les fichiers à chaque requête.
+      echo "opcache.validate_timestamps=0"; \
+      echo "opcache.max_accelerated_files=30000"; \
+      echo "opcache.memory_consumption=256"; \
+      echo "opcache.interned_strings_buffer=32"; \
+      echo "realpath_cache_size=4096K"; \
+      echo "realpath_cache_ttl=600"; \
+    } > /usr/local/etc/php/conf.d/azulsante.ini
+
+WORKDIR /var/www/api
+
+# Les dépendances d'abord : cette couche ne se reconstruit que si elles changent.
+COPY api/composer.json api/composer.lock ./
+RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --prefer-dist --no-progress
+
+COPY api/ ./
+RUN composer dump-autoload --optimize --no-dev --no-scripts \
+    && rm -f .env \
+    && mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+COPY docker/api/entrypoint.prod.sh /usr/local/bin/entrypoint
+RUN chmod +x /usr/local/bin/entrypoint
+
+ENV APP_ENV=production \
+    APP_DEBUG=false \
+    LOG_CHANNEL=stderr \
+    SERVER_NAME=:8000
+
+EXPOSE 8000 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
+    CMD wget -q -O /dev/null http://127.0.0.1:8000/up || exit 1
+
+ENTRYPOINT ["entrypoint"]
+# API : serveur FrankenPHP sur le dossier public. Pour les autres services, remplacer la commande :
+#   php artisan horizon | php artisan reverb:start --host=0.0.0.0 --port=8080 | php artisan schedule:work
+CMD ["frankenphp", "php-server", "--root", "public/", "--listen", ":8000"]

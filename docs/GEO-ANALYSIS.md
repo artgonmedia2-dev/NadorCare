@@ -1,4 +1,4 @@
-# Référencement et moteurs de réponse (GEO) — site public
+# Référencement et moteurs de réponse (GEO) — site public Azul Santé
 
 Analyse du 2026-11-24, sur le code du site (`/web`, Next.js 16). Le site n'est pas encore en ligne
 et n'a pas de nom de domaine : rien n'a pu être mesuré sur Google, ChatGPT ou Perplexity. Les notes
@@ -131,3 +131,78 @@ service de santé.
 - Search Console : couverture du plan du site, versions linguistiques, requêtes « soins à domicile Nador ».
 - Demander à ChatGPT, Perplexity et Gemini « soins infirmiers à domicile à Nador » et noter si
   Nador Care est cité, une fois par mois.
+
+## Revue du 2026-12-06
+
+Refaite sur le site construit et servi en local (`pnpm start`), au commit `561c3dc`. Toujours
+sans domaine : aucune mesure sur Google, ChatGPT, Perplexity ou Claude. La note reste une
+estimation, **environ 60/100**, inchangée : rien de ce qui la limite (autorité, médias, mise en
+ligne) n'a bougé.
+
+### Vérifié aujourd'hui
+
+- **Rendu côté serveur.** Tout le contenu est dans le HTML reçu sans JavaScript : titres, FAQ,
+  tarifs. Pages pré-rendues, 14 Ko compressés pour l'accueil.
+- **Données structurées de l'accueil** : `MedicalBusiness`, `WebSite`, `City`, `Country`. Le
+  téléphone n'y entre que s'il est configuré ; pas d'adresse, pas de `sameAs`.
+- **`/sitemap.xml`** : 72 adresses, chacune avec ses trois versions linguistiques.
+- **Adresses canoniques et `hreflang`** : propres à chaque page, `x-default` en français.
+- **`/llms.txt`** : absent (404). Sans effet sur Google, qui l'ignore ; rien à faire.
+
+### Accès des robots, un par un (`robots.txt` servi)
+
+Recherche et citation :
+
+| Robot | Ce qu'il gouverne | État |
+| --- | --- | --- |
+| `Googlebot` | Recherche Google, AI Overviews, AI Mode | Autorisé (règle générale) |
+| `OAI-SearchBot` | Citation dans ChatGPT Search | Autorisé, nommé |
+| `Claude-SearchBot` | Citation dans la recherche de Claude | Autorisé, nommé |
+| `PerplexityBot` | Recherche Perplexity | Autorisé, nommé |
+| `Applebot` | Siri, Spotlight, Safari | Autorisé (règle générale) |
+
+Entraînement des modèles (sans effet sur la visibilité dans la recherche) :
+
+| Robot | État |
+| --- | --- |
+| `GPTBot` (OpenAI) | Autorisé par défaut |
+| `ClaudeBot` (Anthropic) | Autorisé par défaut |
+| `Google-Extended` (Gemini, Vertex) | Autorisé par défaut |
+| `CCBot` (Common Crawl) | Autorisé par défaut |
+| `Applebot-Extended` (Apple Intelligence) | Autorisé par défaut |
+
+L'entraînement n'a jamais été tranché : c'est une décision du client (licence), pas un réglage
+de visibilité.
+
+### Ce que change le nom « Azul Santé »
+
+Le site, ses titres et ses données structurées portent le nouveau nom dans les trois langues
+(« أزول للصحة » en arabe). Deux conséquences pour les moteurs de réponse :
+
+1. **« Azul » est un mot très partagé** (une compagnie aérienne, des marques, la couleur en
+   espagnol). Un moteur ne reliera « Azul Santé » à l'agence que si le nom apparaît toujours
+   entier, avec « Nador » et « soins à domicile » à côté : sur le site, la fiche Google Business,
+   les réseaux sociaux. Ne jamais abréger en « Azul » dans un titre ou une fiche.
+2. **Le domaine doit porter le nom** (par exemple `azulsante.ma`), et le site a deux noms selon
+   la langue. Ajouter `alternateName` (« أزول للصحة ») aux données structurées pour que les deux
+   écritures désignent la même entité.
+
+### Les 5 changements les plus utiles maintenant
+
+1. **Fixer le domaine et mettre en ligne.** Tant que `NEXT_PUBLIC_SITE_URL` vaut
+   `http://localhost:3000`, canoniques, plan du site et image de partage pointent sur le poste
+   de développement. Puis déclarer le site dans Google Search Console et Bing Webmaster Tools.
+2. **Créer la fiche Google Business Profile** d'Azul Santé à Nador, avec le même nom, le même
+   téléphone et la même adresse que le site. Pour une agence locale de santé, c'est le signal
+   qui pèse le plus.
+3. **Compléter l'entité dans les données structurées** : adresse, téléphone, horaires, zone
+   desservie (Nador, Driouch…), `alternateName`, `sameAs` vers les comptes officiels dès qu'ils
+   existent.
+4. **Nommer qui soigne.** Un responsable médical avec son titre et son numéro d'inscription à
+   l'Ordre, sur une page « Notre équipe ». Sur un sujet de santé, c'est la principale faiblesse
+   du site (autorité : 4 sur 20).
+5. **Dater le contenu.** Une date de mise à jour visible sur les fiches de soins et la grille des
+   tarifs, alimentée par l'API (`updated_at`), reprise dans le plan du site (`lastmod`).
+
+Non mesuré, à faire après la mise en ligne : Lighthouse et données de terrain, requêtes réelles
+dans ChatGPT, Perplexity et Google, mentions de la marque.
