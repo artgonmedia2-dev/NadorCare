@@ -77,6 +77,10 @@ jobs:
           cp .env.example .env
           php artisan key:generate
 
+      - name: Avis de sécurité sur les dépendances
+        # Échoue dès qu'un paquet installé a un avis connu : mettre à jour avec `composer update`.
+        run: composer audit --no-interaction
+
       - name: Formatage (Pint)
         run: composer lint
 
