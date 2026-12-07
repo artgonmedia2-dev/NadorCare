@@ -13,6 +13,10 @@ export function Faq({ t, locale, evening }: { t: Dictionary; locale: Locale; eve
     { question: t.faq2Q, answer: t.faq2A },
     { question: t.faq3Q, answer: t.faq3A },
     { question: t.faq4Q, answer: t.faq4A },
+    // Questions que posent les recherches locales : villes desservies, proches à l'étranger, actes.
+    { question: t.faq6Q, answer: t.faq6A },
+    { question: t.faq7Q, answer: t.faq7A },
+    { question: t.faq8Q, answer: t.faq8A },
   ];
 
   // La réponse sur le tarif du soir vient de la majoration réellement active.

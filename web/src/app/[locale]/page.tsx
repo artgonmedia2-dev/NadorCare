@@ -17,7 +17,12 @@ import type { CareCategory, CareService, Surcharge } from '@/lib/types';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return isLocale(locale) ? pageMetadata(locale, '') : {};
+  if (!isLocale(locale)) {
+    return {};
+  }
+  const t = getDictionary(locale);
+  // Le gabarit « %s — Azul Santé » ne s'applique pas à la page du même segment que le gabarit.
+  return pageMetadata(locale, '', { title: `${t.metaHomeTitle} — ${t.siteName}` });
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -209,7 +214,28 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="section section-tinted" aria-labelledby="titre-faq">
+      <section className="section section-tinted" aria-labelledby="titre-terrain">
+        <div className="container">
+          <h2 id="titre-terrain">{t.fieldTitle}</h2>
+          <p className="lead">{t.fieldIntro}</p>
+          <div className="field-grid">
+            {(
+              [
+                ['terrain-soin-au-lit', t.field3],
+                ['terrain-lit-medicalise', t.field1],
+                ['terrain-confort', t.field2],
+              ] as const
+            ).map(([name, caption]) => (
+              <figure key={name} className="card field-photo">
+                <Picture name={name} sizes="(min-width: 900px) 360px, 100vw" alt={caption} />
+                <figcaption>{caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="titre-faq">
         <div className="container faq-grid">
           <h2 id="titre-faq">{t.faqTitle}</h2>
           <Faq t={t} locale={locale} evening={evening} />

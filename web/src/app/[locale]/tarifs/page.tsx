@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {};
   }
   const t = getDictionary(locale);
-  return pageMetadata(locale, '/tarifs', { title: t.pricesTitle, description: t.pricesIntro });
+  return pageMetadata(locale, '/tarifs', { title: t.metaPricesTitle, description: t.pricesIntro });
 }
 
 /** Tarifs : grille des soins à explorer, garde-malade, questions fréquentes. */

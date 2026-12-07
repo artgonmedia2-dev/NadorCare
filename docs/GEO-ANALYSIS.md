@@ -236,3 +236,35 @@ Reste à faire, dans l'ordre d'effet :
 4. Avis de patients sur la fiche Google, demandés après chaque soin.
 5. Pages Facebook et Instagram au même nom, reliées au site par `sameAs`.
 6. Nommer le responsable médical sur le site (autorité, sujet de santé).
+
+## Mots-clés du marché local — 2026-12-07
+
+**Aucun volume mesuré.** L'outil de mots-clés disponible (Ahrefs) a refusé la requête
+(abonnement insuffisant). La carte ci-dessous est construite sur les formulations logiques du
+marché, à valider dans Google Search Console dès que le site aura quelques semaines de données.
+
+| Groupe | Requêtes visées (fr / ar) | Où elles sont portées |
+| --- | --- | --- |
+| Cœur | soins à domicile Nador · العلاج في المنزل الناظور | Titre et H1 de l'accueil, description |
+| Métiers | infirmier / infirmière à domicile Nador, médecin à domicile Nador, sage-femme, kiné à domicile · ممرض في المنزل، طبيب في المنزل، قابلة، ترويض طبي | Titres de l'accueil et de « Nos soins », catégories, FAQ |
+| Actes | injection, perfusion (« sérum »), pansement, escarres, pied diabétique, sonde urinaire, sonde gastrique, constantes · حقن، سيروم، ضمادات، قسطرة | Titre de chaque fiche (« … à domicile à Nador »), titre des tarifs, FAQ |
+| Prix | tarif / prix infirmier à domicile Nador, prix injection à domicile | Page des tarifs, résumé de chaque fiche (durée et prix) |
+| Villes | les mêmes requêtes avec Beni Ensar, Selouane, Zeghanghane, Al Aroui, Zaio, Driouch, Midar | Section « Où nous intervenons », FAQ, description, `areaServed` |
+| Proches à l'étranger | soins pour mes parents à Nador, infirmier pour ma mère au Maroc | FAQ (« Je vis à l'étranger… »), version anglaise |
+| Horaires | infirmier à domicile dimanche, le soir | Horaires affichés et déclarés, FAQ |
+
+Fait ce jour : titres des quatre types de pages réécrits autour de ces requêtes, trois questions
+ajoutées à la FAQ (villes, proches à l'étranger, actes infirmiers), dans les trois langues.
+
+Volontairement non fait :
+
+- **Pas de liste de mots-clés cachée ni répétée** : Google le traite comme du bourrage et déclasse.
+- **Pas de page par ville** au contenu identique (pages satellites).
+- **Pas de requête pour un soin absent du catalogue.** « Prise de sang à domicile », « garde-malade
+  de nuit » et « vaccination à domicile » sont des recherches plausibles que le site ne peut pas
+  viser tant que l'agence ne propose pas ces soins. À trancher par le client.
+- **Darija en lettres latines** (« infirmier f dar ») et **néerlandais / espagnol** pour la
+  diaspora : pas de version du site ; à envisager si Search Console montre ces requêtes.
+
+La réponse de la FAQ sur les actes infirmiers est un texte fixe : la mettre à jour si le
+catalogue change.

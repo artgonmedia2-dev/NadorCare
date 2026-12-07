@@ -26,3 +26,9 @@ export function contact(): { phone?: string; whatsapp?: string } {
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim().replace(/\D/g, '') || undefined,
   };
 }
+
+/**
+ * Fiche Google Business de l'agence (lien de partage donné par le client le 2026-12-07) :
+ * affichée en pied de page et déclarée dans `sameAs`, pour que Google relie la fiche au site.
+ */
+export const googleProfileUrl = 'https://share.google/3msUd4tD8L9Kx2l4j';

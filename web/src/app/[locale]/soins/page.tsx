@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {};
   }
   const t = getDictionary(locale);
-  return pageMetadata(locale, '/soins', { title: t.homeCatalogue, description: t.metaServicesDescription });
+  return pageMetadata(locale, '/soins', { title: t.metaServicesTitle, description: t.metaServicesDescription });
 }
 
 /** Tous les soins, regroupés par catégorie. */

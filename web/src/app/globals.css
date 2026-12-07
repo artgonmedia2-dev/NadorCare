@@ -1289,3 +1289,27 @@ ul.chips {
   padding: 0;
   margin-block: 1rem;
 }
+
+/* Photos de terrain de l'accueil : trois vignettes, une colonne sur téléphone. */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-block-start: 1.5rem;
+}
+
+.field-photo {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.field-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.field-photo figcaption {
+  padding: 0.875rem 1rem;
+}

@@ -1,4 +1,4 @@
-import { contact, openingHours, servedTowns } from '@/content/agency';
+import { contact, googleProfileUrl, openingHours, servedTowns } from '@/content/agency';
 import type { Metadata, Viewport } from 'next';
 import { Figtree, Noto_Sans, Noto_Sans_Arabic } from 'next/font/google';
 import Link from 'next/link';
@@ -93,6 +93,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           ...openingHours,
         },
         availableLanguage: [...locales],
+        sameAs: [googleProfileUrl],
         paymentAccepted: 'Cash',
         currenciesAccepted: 'MAD',
         ...(phone ? { telephone: phone } : {}),
@@ -192,6 +193,11 @@ export default async function LocaleLayout({ children, params }: Props) {
                 </li>
                 <li>
                   <Link href={`/${locale}/tarifs`}>{t.navPrices}</Link>
+                </li>
+                <li>
+                  <a href={googleProfileUrl} rel="noopener noreferrer" target="_blank">
+                    {t.googleProfile}
+                  </a>
                 </li>
               </ul>
             </nav>

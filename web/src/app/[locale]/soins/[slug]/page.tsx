@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       minutes: service.duration_minutes,
       price: formatDirhams(service.price.amount, locale, t.currencyUnit),
     });
-  return pageMetadata(locale, `/soins/${service.slug}`, { title: service.name, description });
+  return pageMetadata(locale, `/soins/${service.slug}`, { title: fill(t.serviceTitle, { service: service.name }), description });
 }
 
 /** Fiche d'un soin : description et règles à gauche, carte de réservation à droite. */
