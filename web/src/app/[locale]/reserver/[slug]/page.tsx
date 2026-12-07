@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 
 import { BookingWizard } from '@/components/BookingWizard';
 import { CategoryIcon } from '@/components/icons';
+import { contact } from '@/content/agency';
 import { isLocale } from '@/i18n/config';
 import { fill, getDictionary } from '@/i18n/dictionary';
 import { formatDirhams } from '@/lib/format';
@@ -34,6 +35,7 @@ export default async function BookingPage({ params }: Props) {
     notFound();
   }
   // Une téléconsultation ne se réserve pas sur le site : retour à sa fiche, qui l'explique.
+  const { phone, whatsapp } = contact();
   if (service.delivery_mode === 'remote') {
     redirect(`/${locale}/soins/${service.slug}`);
   }
@@ -46,9 +48,25 @@ export default async function BookingPage({ params }: Props) {
             <div role="status">
               <h1>{t.demoBookingClosed}</h1>
               <p className="lead">{t.demoBookingHint}</p>
-              <a className="button button-secondary" href={`/${locale}/soins/${service.slug}`}>
-                {service.name}
-              </a>
+              <div className="hero-actions">
+                {whatsapp && (
+                  <a
+                    className="button button-primary"
+                    href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(fill(t.whatsappMessage, { service: service.name }))}`}
+                    rel="noopener noreferrer"
+                  >
+                    {t.whatsappBook}
+                  </a>
+                )}
+                {phone && (
+                  <a className="button button-secondary" href={`tel:${phone}`}>
+                    {t.callUs}
+                  </a>
+                )}
+                <a className="button button-secondary" href={`/${locale}/soins/${service.slug}`}>
+                  {t.seeServiceSheet}
+                </a>
+              </div>
             </div>
           ) : (
             <BookingWizard locale={locale} t={t} service={service} evening={evening} />

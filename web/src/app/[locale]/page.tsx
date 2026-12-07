@@ -7,6 +7,7 @@ import { Faq } from '@/components/Faq';
 import { QuickBook, type QuickBookGroup } from '@/components/QuickBook';
 import { CategoryIcon, CheckIcon, ClockIcon, InfoIcon } from '@/components/icons';
 import { categoryPictures, Picture } from '@/components/Picture';
+import { servedTowns } from '@/content/agency';
 import { isLocale } from '@/i18n/config';
 import { fill, getDictionary } from '@/i18n/dictionary';
 import { formatDirhams } from '@/lib/format';
@@ -190,6 +191,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <p className="muted">{t.how3Body}</p>
             </li>
           </ol>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="titre-zones">
+        <div className="container">
+          <h2 id="titre-zones">{t.zonesTitle}</h2>
+          <p className="lead">{t.zonesIntro}</p>
+          <ul className="chips" aria-labelledby="titre-zones">
+            {servedTowns.map((town) => (
+              <li key={town.fr} className="chip">
+                {town[locale]}
+              </li>
+            ))}
+          </ul>
+          <p>{t.hoursLine}</p>
         </div>
       </section>
 

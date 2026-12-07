@@ -1,3 +1,4 @@
+import { contact, openingHours, servedTowns } from '@/content/agency';
 import type { Metadata, Viewport } from 'next';
 import { Figtree, Noto_Sans, Noto_Sans_Arabic } from 'next/font/google';
 import Link from 'next/link';
@@ -61,8 +62,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const categories = (await fetchPublic<CareCategory[]>('/catalogue/categories', locale)) ?? [];
 
   // Coordonnées : affichées seulement une fois fixées dans l'environnement.
-  const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim();
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim().replace(/\D/g, '');
+  const { phone, whatsapp } = contact();
 
   const alternateNames = [...new Set(locales.map((other) => getDictionary(other).siteName))].filter(
     (name) => name !== t.siteName,
@@ -82,7 +82,16 @@ export default async function LocaleLayout({ children, params }: Props) {
         url: absoluteUrl(`/${locale}`),
         description: t.metaDescription,
         image: absoluteUrl('/images/hero-1200.webp'),
-        areaServed: { '@type': 'City', name: 'Nador', containedInPlace: { '@type': 'Country', name: 'MA' } },
+        areaServed: servedTowns.map((town) => ({
+          '@type': 'City',
+          name: town[locale],
+          containedInPlace: { '@type': 'Country', name: 'MA' },
+        })),
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          ...openingHours,
+        },
         availableLanguage: [...locales],
         paymentAccepted: 'Cash',
         currenciesAccepted: 'MAD',

@@ -1282,3 +1282,10 @@ fieldset {
 .summary-edit:hover {
   text-decoration: underline;
 }
+
+/* Liste de villes ou de repères en pastilles (accueil : « Où nous intervenons »). */
+ul.chips {
+  list-style: none;
+  padding: 0;
+  margin-block: 1rem;
+}

@@ -206,3 +206,33 @@ Le site, ses titres et ses données structurées portent le nouveau nom dans les
 
 Non mesuré, à faire après la mise en ligne : Lighthouse et données de terrain, requêtes réelles
 dans ChatGPT, Perplexity et Google, mentions de la marque.
+
+## Site vitrine et présence locale — 2026-12-07
+
+Le site est en ligne sur `https://azulsante.com` (Vercel), en mode vitrine : catalogue figé
+(`DEMO_CATALOGUE=1`), pas de réservation en ligne tant que l'API n'est pas hébergée.
+
+Fait ce jour, d'après les réponses du client :
+
+- **Zones desservies** : Nador, Beni Ensar, Selouane, Zeghanghane, Al Aroui, Zaio, Driouch, Midar
+  (`web/src/content/agency.ts`). Affichées sur l'accueil (« Où nous intervenons »), dans la
+  description des pages et dans les données structurées (`areaServed`, une ville par entrée).
+- **Horaires** : tous les jours de 8 h à 22 h, affichés et déclarés (`openingHoursSpecification`).
+- **Prise de rendez-vous** : chaque soin mène à « Réserver par WhatsApp » (message déjà écrit avec
+  le nom du soin) et à un bouton d'appel, dès que les numéros sont renseignés.
+- Pas de page par ville : huit pages au contenu presque identique seraient des « pages
+  satellites », que Google déclasse. Une page par ville ne vaudra que avec un contenu propre
+  (soignants sur place, délais, quartiers).
+
+Reste à faire, dans l'ordre d'effet :
+
+1. Renseigner les numéros (`NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_WHATSAPP_NUMBER`), puis
+   vider `SITE_NOINDEX` : le site devient visible dans Google.
+2. Fiche **Google Business Profile** en « établissement de services de proximité » (sans adresse
+   publique si l'agence ne reçoit pas) : mêmes nom, téléphone, horaires et villes que le site.
+   C'est le premier levier pour « soins à domicile Nador » et la carte Google.
+3. Déclarer `azulsante.com` dans Google Search Console et Bing Webmaster Tools, et y envoyer
+   `/sitemap.xml`.
+4. Avis de patients sur la fiche Google, demandés après chaque soin.
+5. Pages Facebook et Instagram au même nom, reliées au site par `sameAs`.
+6. Nommer le responsable médical sur le site (autorité, sujet de santé).
