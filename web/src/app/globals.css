@@ -1313,3 +1313,29 @@ ul.chips {
 .field-photo figcaption {
   padding: 0.875rem 1rem;
 }
+
+/* Bandeau de consentement aux cookies publicitaires : en bas, au-dessus de la barre de contact. */
+.consent {
+  position: fixed;
+  inset-inline: 1rem;
+  inset-block-end: 5rem;
+  z-index: 60;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px rgb(16 32 29 / 18%);
+}
+
+.consent p {
+  margin: 0 0 0.75rem;
+}
+
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}

@@ -1,3 +1,4 @@
+import { AdsTag } from '@/components/AdsTag';
 import { contact, googleProfileUrl, openingHours, servedTowns } from '@/content/agency';
 import type { Metadata, Viewport } from 'next';
 import { Figtree, Noto_Sans, Noto_Sans_Arabic } from 'next/font/google';
@@ -228,6 +229,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             )}
           </div>
         )}
+        <AdsTag text={t.consentText} accept={t.consentAccept} refuse={t.consentRefuse} />
       </body>
     </html>
   );
