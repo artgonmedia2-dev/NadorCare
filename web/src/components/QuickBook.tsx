@@ -13,7 +13,18 @@ export type QuickBookGroup = { category: string; services: { slug: string; name:
  * L'adresse et le créneau se choisissent dans le parcours de réservation ; ils ne sont plus
  * imités ici par des cases qui n'en sont pas. Sans choix, le bouton mène à la liste des soins.
  */
-export function QuickBook({ locale, t, groups }: { locale: Locale; t: Dictionary; groups: QuickBookGroup[] }) {
+export function QuickBook({
+  locale,
+  t,
+  groups,
+  goLabel,
+}: {
+  locale: Locale;
+  t: Dictionary;
+  groups: QuickBookGroup[];
+  /** Libellé du bouton quand il n'y a pas de créneaux en ligne (site vitrine). */
+  goLabel?: string;
+}) {
   const router = useRouter();
   const [slug, setSlug] = useState('');
 
@@ -42,7 +53,7 @@ export function QuickBook({ locale, t, groups }: { locale: Locale; t: Dictionary
         </select>
       </div>
       <button type="submit" className="button button-primary">
-        {t.quickGo}
+        {goLabel ?? t.quickGo}
       </button>
     </form>
   );

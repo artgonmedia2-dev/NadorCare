@@ -5,14 +5,14 @@ import { notFound } from 'next/navigation';
 import { Carousel } from '@/components/Carousel';
 import { Faq } from '@/components/Faq';
 import { QuickBook, type QuickBookGroup } from '@/components/QuickBook';
-import { CategoryIcon, CheckIcon, ClockIcon, InfoIcon } from '@/components/icons';
+import { CategoryIcon, ChatIcon, CheckIcon, ClockIcon, InfoIcon, PhoneIcon } from '@/components/icons';
 import { categoryPictures, Picture } from '@/components/Picture';
-import { servedTowns } from '@/content/agency';
+import { contact, servedTowns } from '@/content/agency';
 import { isLocale } from '@/i18n/config';
 import { fill, getDictionary } from '@/i18n/dictionary';
 import { formatDirhams } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
-import { fetchPublic } from '@/lib/server-api';
+import { fetchPublic, isDemo } from '@/lib/server-api';
 import type { CareCategory, CareService, Surcharge } from '@/lib/types';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -31,6 +31,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     notFound();
   }
   const t = getDictionary(locale);
+  const { phone, whatsapp } = contact();
   const [categories, services, surcharges] = await Promise.all([
     fetchPublic<CareCategory[]>('/catalogue/categories', locale),
     fetchPublic<CareService[]>('/catalogue/services', locale),
@@ -64,8 +65,38 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="stack" style={{ ['--gap' as string]: '1.5rem' }}>
             <h1 id="titre-accroche">{t.heroTitle}</h1>
             <p className="lead">{t.heroBody}</p>
+            {/* Visiteur pressé : les horaires, puis appeler ou écrire, avant tout autre choix. */}
+            {(phone || whatsapp) && (
+              <div className="hero-urgent">
+                <p className="hero-hours">
+                  <ClockIcon size={18} />
+                  {t.heroAvailability}
+                </p>
+                <div className="hero-actions">
+                  {phone && (
+                    <a className="button button-primary button-large" href={`tel:${phone}`}>
+                      <PhoneIcon />
+                      {t.heroCall}
+                    </a>
+                  )}
+                  {whatsapp && (
+                    <a
+                      className="button button-secondary button-large"
+                      href={`https://wa.me/${whatsapp}`}
+                      rel="noopener noreferrer"
+                    >
+                      <ChatIcon />
+                      {t.heroWhatsapp}
+                    </a>
+                  )}
+                </div>
+                <p className="hero-emergency" role="note">
+                  {t.heroEmergency}
+                </p>
+              </div>
+            )}
             {quickGroups.length > 0 ? (
-              <QuickBook locale={locale} t={t} groups={quickGroups} />
+              <QuickBook locale={locale} t={t} groups={quickGroups} goLabel={isDemo() ? t.quickGoDemo : undefined} />
             ) : (
               <p>
                 <Link className="button button-primary button-large" href={`/${locale}/soins`}>
