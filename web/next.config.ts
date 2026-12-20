@@ -19,7 +19,7 @@ const config: NextConfig = {
           ]
         : []),
       // La racine renvoie vers le français, langue par défaut du projet.
-      { source: '/', destination: '/fr', permanent: false },
+      { source: '/', destination: '/fr', permanent: true },
     ];
   },
   async headers() {
