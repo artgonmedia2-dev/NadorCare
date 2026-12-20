@@ -168,7 +168,7 @@
   "breadcrumbLabel": "Fil d'Ariane",
   "categoriesNav": "Catégories de soins",
   "navPrices": "Tarifs",
-  "pricesTitle": "Tarifs des soins à domicile",
+  "pricesTitle": "Tarifs des soins à domicile à Nador",
   "pricesIntro": "Tarifs indicatifs, déplacement à Nador compris. Le total exact vous est annoncé avant d'envoyer votre demande.",
   "priceSearchLabel": "Rechercher un soin",
   "allCategories": "Tous les soins",
@@ -234,7 +234,7 @@
   "faq7Q": "Je vis à l'étranger : puis-je réserver un soin pour un parent à Nador ?",
   "faq7A": "Oui. Écrivez-nous par WhatsApp depuis l'étranger, indiquez le soin, l'adresse de votre proche et le créneau souhaité : nous fixons le rendez-vous avec vous. Le soin se règle en espèces au soignant, sur place.",
   "faq8Q": "Quels soins infirmiers faites-vous à domicile ?",
-  "faq8A": "Injections intramusculaires, sous-cutanées et intraveineuses, perfusions, pansements, soins d'escarres et du pied diabétique, sondes urinaires et gastriques, prise des constantes. Un médecin généraliste, une sage-femme et un kinésithérapeute se déplacent aussi à domicile.",
+  "faq8A": "Injections (piqûres) intramusculaires, sous-cutanées et intraveineuses, perfusions (sérum), pansements, soins d'escarres et du pied diabétique, sondes urinaires et gastriques, prise des constantes. Un médecin généraliste, une sage-femme et un kinésithérapeute se déplacent aussi à domicile.",
   "serviceFaqTitle": "Questions sur ce soin",
   "serviceFaqPriceQ": "Combien coûte ce soin à domicile ?",
   "serviceFaqPriceA": "Le tarif de jour est de {price}. Le total exact vous est annoncé avant d'envoyer votre demande, et vous le réglez en espèces au soignant.",
@@ -246,5 +246,12 @@
   "priceSearchHint": "Injection, pansement, sonde…",
   "menuOpen": "Ouvrir le menu",
   "menuClose": "Fermer le menu",
-  "mainNav": "Menu principal"
+  "mainNav": "Menu principal",
+  "servicesTitle": "Soins à domicile à Nador et dans sa région",
+  "servicesIntro": "Infirmier, médecin généraliste, sage-femme, kinésithérapeute et aide-soignant : notre équipe se déplace chez vous à Nador, Beni Ensar, Selouane, Zeghanghane, Al Aroui, Zaio, Driouch et Midar, tous les jours de 8 h à 22 h. Choisissez un soin pour voir sa durée et son tarif.",
+  "faq9Q": "Soignez-vous les personnes âgées ou dépendantes à domicile ?",
+  "faq9A": "Oui. Un aide-soignant assure la toilette ou la douche au lit, un infirmier les soins d'escarres, les pansements et les sondes. Une garde-malade de notre équipe peut aussi rester auprès de votre proche, le jour ou la nuit.",
+  "faqPriceQ": "Combien coûte un soin à domicile à Nador ?",
+  "faqPriceA": "Nos soins à domicile commencent à {price} le jour, déplacement à Nador compris. Le tarif de chaque soin est affiché sur la page des tarifs, et le total exact vous est annoncé avant d'envoyer votre demande.",
+  "serviceRelatedTitle": "Autres soins de la même catégorie"
 }

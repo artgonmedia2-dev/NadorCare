@@ -168,7 +168,7 @@
   "breadcrumbLabel": "Breadcrumb",
   "categoriesNav": "Care categories",
   "navPrices": "Prices",
-  "pricesTitle": "Home care prices",
+  "pricesTitle": "Home care prices in Nador",
   "pricesIntro": "Indicative prices, travel within Nador included. The exact total is shown before you send your request.",
   "priceSearchLabel": "Search for a care service",
   "allCategories": "All care services",
@@ -234,7 +234,7 @@
   "faq7Q": "I live abroad: can I book care for a parent in Nador?",
   "faq7A": "Yes. Write to us on WhatsApp from abroad with the care needed, your relative's address and the time you would like: we set the appointment with you. The care is paid in cash to the caregiver, on the spot.",
   "faq8Q": "Which nursing care do you provide at home?",
-  "faq8A": "Intramuscular, subcutaneous and intravenous injections, infusions, wound dressings, pressure sore and diabetic foot care, urinary and gastric catheters, vital signs checks. A general practitioner, a midwife and a physiotherapist also come to your home.",
+  "faq8A": "Intramuscular, subcutaneous and intravenous injections (shots), infusions (IV drip), wound dressings, pressure sore and diabetic foot care, urinary and gastric catheters, vital signs checks. A general practitioner, a midwife and a physiotherapist also come to your home.",
   "serviceFaqTitle": "Questions about this care",
   "serviceFaqPriceQ": "How much does this home care cost?",
   "serviceFaqPriceA": "The daytime price is {price}. The exact total is shown before you send your request, and you pay it in cash to the caregiver.",
@@ -246,5 +246,12 @@
   "priceSearchHint": "Injection, dressing, catheter…",
   "menuOpen": "Open menu",
   "menuClose": "Close menu",
-  "mainNav": "Main menu"
+  "mainNav": "Main menu",
+  "servicesTitle": "Home care in Nador and its region",
+  "servicesIntro": "Nurse, general practitioner, midwife, physiotherapist and care assistant: our team comes to your home in Nador, Beni Ensar, Selouane, Zeghanghane, Al Aroui, Zaio, Driouch and Midar, every day from 8 am to 10 pm. Choose a care service to see its duration and price.",
+  "faq9Q": "Do you care for elderly or dependent people at home?",
+  "faq9A": "Yes. A care assistant helps with washing or a bed bath, and a nurse handles pressure sore care, dressings and catheters. A home carer from our team can also stay with your relative, by day or by night.",
+  "faqPriceQ": "How much does home care cost in Nador?",
+  "faqPriceA": "Our home care starts at {price} in the daytime, travel within Nador included. The price of each care service is shown on the prices page, and the exact total is shown before you send your request.",
+  "serviceRelatedTitle": "Other care in the same category"
 }

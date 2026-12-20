@@ -269,7 +269,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="section" aria-labelledby="titre-faq">
         <div className="container faq-grid">
           <h2 id="titre-faq">{t.faqTitle}</h2>
-          <Faq t={t} locale={locale} evening={evening} />
+          <Faq t={t} locale={locale} evening={evening} services={services} />
         </div>
       </section>
 

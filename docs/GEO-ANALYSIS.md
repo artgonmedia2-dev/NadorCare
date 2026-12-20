@@ -268,3 +268,34 @@ Volontairement non fait :
 
 La réponse de la FAQ sur les actes infirmiers est un texte fixe : la mettre à jour si le
 catalogue change.
+
+## Renfort sémantique et technique — 2026-12-20
+
+Revue du site entier avec `/seo`. Aucun volume de recherche mesuré (pas d'outil de mots-clés
+payant) : les choix suivent la carte de mots-clés ci-dessus et les règles de Google.
+
+Constats et corrections :
+
+| Constat | Correction |
+| --- | --- |
+| `www.azulsante.com` servait le site en double du domaine nu | Redirection permanente (308) de `www` vers le domaine de `NEXT_PUBLIC_SITE_URL` (`next.config.ts`) |
+| Les 21 fiches de soins ne déclaraient que Nador (`areaServed`) et ne nommaient aucune autre ville | Les huit villes dans les données structurées, et la question « Dans quelles villes intervenez-vous ? » sur chaque fiche |
+| Description de recherche des fiches trop courte (« Injection réalisée à domicile par un infirmier. ») | Le résumé tiré du catalogue : soin, lieu, durée, tarif de jour |
+| Aucune fiche ne menait aux fiches voisines | « Autres soins de la même catégorie » sous chaque fiche |
+| Titre de la liste des soins sans mot-clé (« Nos soins ») | « Soins à domicile à Nador et dans sa région », avec un chapeau qui nomme les métiers, les villes et les horaires |
+| Titre des tarifs sans lieu | « Tarifs des soins à domicile à Nador » |
+| Mots courants absents : piqûre, sérum, personne âgée, garde-malade, prix | FAQ : « piqûres » et « sérum » dans la réponse sur les actes, question sur les personnes âgées ou dépendantes, question sur le prix (prix de départ lu dans le catalogue, aucun montant écrit) |
+| Plan du site sans version par défaut | `x-default` (français) sur chaque adresse |
+
+Toujours écarté, pour les mêmes raisons qu'au 2026-12-07 : pages par ville au contenu identique,
+listes de mots-clés, soins absents du catalogue (prise de sang, vaccination), `llms.txt`
+(sans effet sur Google), balisage `FAQPage` (résultats enrichis retirés par Google en mai 2026).
+
+Ce qui pèsera le plus ensuite, et que le code ne peut pas faire :
+
+1. Avis de patients sur la fiche Google, demandés après chaque soin.
+2. Nom et titre du responsable médical sur le site (confiance, sujet de santé).
+3. Pages Facebook et Instagram au même nom, puis `sameAs`.
+4. Une page par ville seulement avec un contenu propre (soignants sur place, délais, quartiers).
+5. Relire Search Console après quatre semaines : requêtes réelles, darija en lettres latines,
+   néerlandais ou espagnol de la diaspora.

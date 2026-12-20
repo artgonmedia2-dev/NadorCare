@@ -131,7 +131,7 @@ export default async function PricesPage({ params }: Props) {
       <section className="section" aria-labelledby="titre-faq">
         <div className="container narrow-wide stack" style={{ ['--gap' as string]: '1.25rem' }}>
           <h2 id="titre-faq">{t.faqTitle}</h2>
-          <Faq t={t} locale={locale} evening={evening} />
+          <Faq t={t} locale={locale} evening={evening} services={services} />
         </div>
       </section>
     </>

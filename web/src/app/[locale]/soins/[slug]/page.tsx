@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 
 import { CashIcon, CategoryIcon, ClockIcon, InfoIcon, WarningIcon } from '@/components/icons';
 import { JsonLd } from '@/components/JsonLd';
+import { ServiceRow } from '@/components/ServiceCard';
+import { servedTowns } from '@/content/agency';
 import { isLocale } from '@/i18n/config';
 import { fill, getDictionary, isolateLtr } from '@/i18n/dictionary';
 import { formatDirhams } from '@/lib/format';
@@ -23,14 +25,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {};
   }
   const t = getDictionary(locale);
-  // Sans description dans le catalogue, le résumé tiré des données en tient lieu.
-  const description =
-    service.description ??
-    fill(t.serviceSummary, {
-      service: service.name,
-      minutes: service.duration_minutes,
-      price: formatDirhams(service.price.amount, locale, t.currencyUnit),
-    });
+  // Le résumé tiré des données (lieu, durée, tarif) dit plus que la description du catalogue,
+  // trop courte pour un extrait de recherche. Une téléconsultation garde sa description.
+  const summary = fill(t.serviceSummary, {
+    service: service.name,
+    minutes: service.duration_minutes,
+    price: formatDirhams(service.price.amount, locale, t.currencyUnit),
+  });
+  const description = service.delivery_mode === 'home' ? summary : (service.description ?? summary);
   return pageMetadata(locale, `/soins/${service.slug}`, { title: fill(t.serviceTitle, { service: service.name }), description });
 }
 
@@ -45,6 +47,11 @@ export default async function ServicePage({ params }: Props) {
   if (!service) {
     notFound();
   }
+  // Soins voisins : des liens entre fiches d'une même catégorie, pour le lecteur comme pour les moteurs.
+  const related = ((await fetchPublic<CareService[]>('/catalogue/services', locale)) ?? []).filter(
+    (other) =>
+      other.category.slug === service.category.slug && other.slug !== service.slug && other.delivery_mode === 'home',
+  );
 
   const price = formatDirhams(service.price.amount, locale, t.currencyUnit);
   const pageUrl = absoluteUrl(`/${locale}/soins/${service.slug}`);
@@ -60,6 +67,8 @@ export default async function ServicePage({ params }: Props) {
       question: t.faq2Q,
       answer: service.requires_prescription ? t.servicePrescriptionYes : t.servicePrescriptionNo,
     },
+    // Un soin à domicile se fait dans toutes les villes desservies : la réponse de l'accueil vaut ici.
+    ...(isHome ? [{ question: t.faq6Q, answer: t.faq6A }] : []),
   ];
 
   const structured = {
@@ -73,7 +82,7 @@ export default async function ServicePage({ params }: Props) {
         serviceType: service.category.name,
         url: pageUrl,
         provider: { '@id': organizationId() },
-        areaServed: { '@type': 'City', name: 'Nador' },
+        areaServed: servedTowns.map((town) => ({ '@type': 'City', name: town[locale] })),
         offers: {
           '@type': 'Offer',
           price: dirhams(service.price.amount),
@@ -198,6 +207,17 @@ export default async function ServicePage({ params }: Props) {
           ))}
         </div>
       </div>
+
+      {related.length > 0 && (
+        <div className="container service-faq stack" style={{ ['--gap' as string]: '1rem' }}>
+          <h2>{t.serviceRelatedTitle}</h2>
+          <ul className="price-list">
+            {related.map((other) => (
+              <ServiceRow key={other.slug} service={other} locale={locale} t={t} />
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

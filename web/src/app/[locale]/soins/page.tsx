@@ -47,8 +47,8 @@ export default async function ServicesPage({ params }: Props) {
     <>
       <section className="page-head">
         <div className="container stack" style={{ ['--gap' as string]: '1rem' }}>
-          <h1>{t.homeCatalogue}</h1>
-          <p className="lead">{t.homePatientIntro}</p>
+          <h1>{t.servicesTitle}</h1>
+          <p className="lead">{t.servicesIntro}</p>
           {groups !== null && groups.length > 1 && (
             <nav className="chips" aria-label={t.categoriesNav}>
               {groups.map(({ category }) => (

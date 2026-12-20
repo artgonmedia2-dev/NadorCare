@@ -1,10 +1,26 @@
 import type { NextConfig } from 'next';
 
+// Une seule adresse pour les moteurs : `www` renvoie vers le domaine nu déclaré dans NEXT_PUBLIC_SITE_URL.
+const site = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, '');
+const host = site ? new URL(site).host : '';
+
 const config: NextConfig = {
   poweredByHeader: false,
-  // La racine renvoie vers le français, langue par défaut du projet.
   async redirects() {
-    return [{ source: '/', destination: '/fr', permanent: false }];
+    return [
+      ...(host && !host.startsWith('localhost') && !host.startsWith('www.')
+        ? [
+            {
+              source: '/:path*',
+              has: [{ type: 'host' as const, value: `www.${host}` }],
+              destination: `${site}/:path*`,
+              permanent: true,
+            },
+          ]
+        : []),
+      // La racine renvoie vers le français, langue par défaut du projet.
+      { source: '/', destination: '/fr', permanent: false },
+    ];
   },
   async headers() {
     return [

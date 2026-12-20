@@ -27,7 +27,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     locales.map((locale) => ({
       url: absoluteUrl(`/${locale}${path}`),
       alternates: {
-        languages: Object.fromEntries(locales.map((code) => [code, absoluteUrl(`/${code}${path}`)])),
+        languages: {
+          ...Object.fromEntries(locales.map((code) => [code, absoluteUrl(`/${code}${path}`)])),
+          'x-default': absoluteUrl(`/${defaultLocale}${path}`),
+        },
       },
     })),
   );
