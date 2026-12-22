@@ -86,6 +86,8 @@ return [
 
         'pgsql' => [
             'driver' => 'pgsql',
+            // Le texte d'une erreur SQL cite la requête sans ses valeurs (loi 09-08).
+            'mask_bindings_in_exception_messages' => true,
             'url' => env('DB_URL'),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '5432'),

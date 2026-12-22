@@ -15,6 +15,10 @@ use Laravel\Sanctum\Http\Middleware\CheckForAnyAbility;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
+// Les traces d'erreur ne recopient jamais les valeurs reçues par les fonctions : elles contiendraient
+// numéros, codes de connexion et données de santé (loi 09-08), quelle que soit la configuration de PHP.
+ini_set('zend.exception_ignore_args', '1');
+
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
