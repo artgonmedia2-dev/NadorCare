@@ -103,12 +103,14 @@ class NcHeroCard extends StatelessWidget {
                             children: <Widget>[
                               const Icon(Icons.check_circle, size: 18, color: onHero),
                               const SizedBox(width: NcSpacing.xs + 2),
-                              Text(
-                                point,
-                                style: textTheme.bodyMedium?.copyWith(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color: onHero,
+                              Flexible(
+                                child: Text(
+                                  point,
+                                  style: textTheme.bodyMedium?.copyWith(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: onHero,
+                                  ),
                                 ),
                               ),
                             ],

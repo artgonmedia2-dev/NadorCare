@@ -17,9 +17,10 @@ class ProfilesController extends AsyncNotifier<List<PatientProfile>> {
     state = await AsyncValue.guard(_api.listProfiles);
   }
 
-  Future<void> create(PatientProfileDraft draft) async {
+  Future<PatientProfile> create(PatientProfileDraft draft) async {
     final created = await _api.createProfile(draft);
     state = AsyncData<List<PatientProfile>>(<PatientProfile>[...?state.value, created]);
+    return created;
   }
 
   Future<void> save(String id, PatientProfileDraft draft) async {

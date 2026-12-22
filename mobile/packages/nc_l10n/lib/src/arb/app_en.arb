@@ -463,5 +463,8 @@
   "onboardingPro2Body": "Each assigned mission waits for your answer: confirm it, or report that you are unavailable and say why.",
   "onboardingPro3Title": "From departure to report",
   "onboardingPro3Body": "Mark when you leave and arrive, write the report, then follow your month's activity on the home screen.",
-  "activityWeeksEmpty": "No missions completed in the last eight weeks."
+  "activityWeeksEmpty": "No missions completed in the last eight weeks.",
+  "missionDirections": "Directions",
+  "callNumber": "Call {number}",
+  "openExternalFailed": "No app on this phone can open this link."
 }

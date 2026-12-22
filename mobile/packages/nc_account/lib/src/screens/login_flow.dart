@@ -8,6 +8,7 @@ import 'package:nc_design_system/nc_design_system.dart';
 import 'package:nc_l10n/nc_l10n.dart';
 
 import '../auth/auth_controller.dart';
+import '../external_links.dart';
 import '../failure_message.dart';
 import '../providers.dart';
 
@@ -137,6 +138,9 @@ class _LoginFlowState extends ConsumerState<LoginFlow> {
   }
 
   Future<void> _verify({required bool acceptTerms}) async {
+    if (_busy) {
+      return;
+    }
     final code = _codeController.text.trim();
 
     if (code.length != _codeLength) {
@@ -238,7 +242,7 @@ class _LoginFlowState extends ConsumerState<LoginFlow> {
         const SizedBox(height: NcSpacing.sm),
         Text(l10n.phoneHelper, style: Theme.of(context).textTheme.bodyMedium),
         const SizedBox(height: NcSpacing.lg),
-        NcNotice(message: l10n.emergencyNotice, kind: NcNoticeKind.warning),
+        const EmergencyNotice(),
       ],
     );
   }
@@ -249,7 +253,7 @@ class _LoginFlowState extends ConsumerState<LoginFlow> {
     return NcPage(
       title: l10n.otpTitle,
       // Le numéro est isolé pour s'afficher de gauche à droite dans une phrase en arabe.
-      subtitle: l10n.otpSubtitle(_isolateLtr(_phoneController.text.trim())),
+      subtitle: l10n.otpSubtitle(_isolateLtr(formatPhone(_phoneController.text.trim()))),
       actions: <Widget>[
         NcPrimaryButton(label: l10n.verify, isLoading: _busy, onPressed: () => _verify(acceptTerms: false)),
         TextButton(
@@ -279,6 +283,12 @@ class _LoginFlowState extends ConsumerState<LoginFlow> {
             ],
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(letterSpacing: 12),
             decoration: InputDecoration(errorText: _fieldError),
+            // Le code est complet : inutile de demander un geste de plus.
+            onChanged: (code) {
+              if (code.length == _codeLength) {
+                _verify(acceptTerms: false);
+              }
+            },
             onSubmitted: (_) => _verify(acceptTerms: false),
           ),
         ),

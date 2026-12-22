@@ -70,6 +70,8 @@ Mission buildMission(
       patientName: 'Aïcha Benali',
       addressLine: '12 rue Al Massira',
       city: 'Nador',
+      latitude: 35.17,
+      longitude: -2.93,
       accessNotes: 'Porte verte, 2e étage',
       careNotes: detailed ? 'Allergie à la pénicilline' : null,
       patientNote: detailed ? 'Sonner deux fois' : null,
@@ -269,6 +271,8 @@ class FakeProApi implements ProApi {
       patientName: source.patientName,
       addressLine: source.addressLine,
       city: source.city,
+      latitude: source.latitude,
+      longitude: source.longitude,
       accessNotes: source.accessNotes,
       careNotes: 'Allergie à la pénicilline',
       patientNote: 'Sonner deux fois',
@@ -442,6 +446,7 @@ Future<void> pumpProApp(
   FakeLocationService? location,
   FakeSignatureEncoder? encoder,
   String language = 'fr',
+  List<Uri>? opened,
 }) async {
   tester.view.physicalSize = const Size(800, 4200);
   tester.view.devicePixelRatio = 1;
@@ -460,6 +465,10 @@ Future<void> pumpProApp(
         documentPickerProvider.overrideWithValue(picker ?? FakeDocumentPicker()),
         locationServiceProvider.overrideWithValue(location ?? FakeLocationService()),
         signatureEncoderProvider.overrideWithValue(encoder ?? FakeSignatureEncoder()),
+        uriOpenerProvider.overrideWithValue((uri) async {
+          opened?.add(uri);
+          return opened != null;
+        }),
       ],
       child: NadorCareApp(homeBuilder: (context) => const ProHomeScreen(), extraRoutes: proAppRoutes),
     ),
@@ -817,6 +826,35 @@ void main() {
       expect(api.callStarted, isFalse);
       expect(find.text('La salle de téléconsultation n est pas ouverte pour le moment.'), findsOneWidget);
       expect(byName('mission-start-call'), findsOneWidget);
+    });
+
+    testWidgets('l itinéraire part vers la carte avec la seule position, sans le nom du patient', (tester) async {
+      final opened = <Uri>[];
+      final api = FakeProApi(status: VerificationStatus.verified)..activeMissions.add(buildMission('M1'));
+      await pumpProApp(tester, api: api, opened: opened);
+      await tapAndSettle(tester, byName('mission-M1'));
+      await tapAndSettle(tester, byName('mission-directions'));
+
+      expect(opened.single.queryParameters, <String, String>{'api': '1', 'destination': '35.17,-2.93'});
+    });
+
+    testWidgets('quitter un compte rendu non enregistré demande une confirmation', (tester) async {
+      final api = FakeProApi(status: VerificationStatus.verified)
+        ..activeMissions.add(buildMission('M1', status: 'in_progress'));
+      await pumpProApp(tester, api: api);
+      await tapAndSettle(tester, byName('mission-M1'));
+      await tapAndSettle(tester, byName('mission-report'));
+
+      await tester.enterText(byName('report-observations'), 'Plaie propre.');
+      await tester.pumpAndSettle();
+      await tapAndSettle(tester, find.byType(BackButton));
+      expect(find.text(fr.unsavedTitle), findsOneWidget);
+      await tapAndSettle(tester, byName('unsaved-stay'));
+
+      await tapAndSettle(tester, byName('report-save'));
+      await tapAndSettle(tester, find.byType(BackButton));
+      expect(find.text(fr.unsavedTitle), findsNothing);
+      expect(find.text(fr.reportTitle), findsNothing);
     });
 
     testWidgets('à l arrivée, le compte rendu s ouvre et la position n est plus envoyée', (tester) async {

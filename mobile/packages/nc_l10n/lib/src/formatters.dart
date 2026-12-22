@@ -13,6 +13,10 @@ void useLatinDigitsInArabic() => DateFormat.useNativeDigitsByDefaultFor('ar', fa
 
 /// Numéro marocain espacé : « +212 6 12 34 56 78 ». Tout autre numéro est rendu tel quel.
 String formatPhone(String phone) {
+  // Numéro local tel qu'il a été saisi : 06 12 34 56 78.
+  if (RegExp(r'^0\d{9}$').hasMatch(phone)) {
+    return <String>[for (var i = 0; i < 10; i += 2) phone.substring(i, i + 2)].join(' ');
+  }
   final match = RegExp(r'^\+212(\d)(\d{2})(\d{2})(\d{2})(\d{2})$').firstMatch(phone);
   return match == null ? phone : '+212 ${match.groups(<int>[1, 2, 3, 4, 5]).join(' ')}';
 }

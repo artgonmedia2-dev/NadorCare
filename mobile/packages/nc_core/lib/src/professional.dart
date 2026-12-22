@@ -195,6 +195,8 @@ class Mission {
     required this.hasPrescription,
     this.addressLine,
     this.city,
+    this.latitude,
+    this.longitude,
     this.accessNotes,
     this.careNotes,
     this.patientNote,
@@ -220,6 +222,8 @@ class Mission {
       careNotes: patient['care_notes'] as String?,
       addressLine: address['line'] as String?,
       city: address['city'] as String?,
+      latitude: (address['latitude'] as num?)?.toDouble(),
+      longitude: (address['longitude'] as num?)?.toDouble(),
       accessNotes: address['access_notes'] as String?,
       amountToCollect: (json['amount_to_collect'] as num?)?.toInt() ?? 0,
       hasPrescription: (json['has_prescription'] as bool?) ?? false,
@@ -245,6 +249,10 @@ class Mission {
   final String patientName;
   final String? addressLine;
   final String? city;
+
+  /// Position du domicile, pour l'itinéraire.
+  final double? latitude;
+  final double? longitude;
   final String? accessNotes;
 
   /// Informations utiles au soin (allergies, mobilité…).

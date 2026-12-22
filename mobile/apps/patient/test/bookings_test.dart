@@ -102,6 +102,28 @@ class FakePatientsApi implements PatientsApi {
   @override
   Future<List<PatientAddress>> listAddresses() async => addresses;
 
+  bool coverNewAddresses = true;
+
+  @override
+  Future<PatientProfile> createProfile(PatientProfileDraft draft) async => PatientProfile(
+        id: 'P-new',
+        firstName: draft.firstName,
+        lastName: draft.lastName,
+        relationship: draft.relationship,
+        hasCareNotes: false,
+      );
+
+  @override
+  Future<PatientAddress> createAddress(PatientAddressDraft draft) async => PatientAddress(
+        id: 'A-new',
+        label: draft.label,
+        line: draft.line,
+        city: 'Nador',
+        latitude: draft.latitude,
+        longitude: draft.longitude,
+        isCovered: coverNewAddresses,
+      );
+
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
@@ -239,6 +261,11 @@ class FakePrescriptionPicker implements PrescriptionPicker {
   }
 }
 
+class _FakeLocationService implements LocationService {
+  @override
+  Future<GeoPoint> currentPosition() async => (latitude: 35.17, longitude: -2.93);
+}
+
 class _SignedInAuthApi implements AuthApi {
   @override
   Future<AppUser> me() async => _user;
@@ -278,6 +305,7 @@ class Env {
           catalogueApiProvider.overrideWithValue(FakeCatalogueApi()),
           patientsApiProvider.overrideWithValue(patients),
           bookingsApiProvider.overrideWithValue(bookings),
+          locationServiceProvider.overrideWithValue(_FakeLocationService()),
           prescriptionPickerProvider.overrideWithValue(picker),
         ],
         child: NadorCareApp(homeBuilder: (context) => const PatientHomeScreen(), extraRoutes: patientAppRoutes),
@@ -424,6 +452,41 @@ void main() {
     await tapAndSettle(tester, find.text(fr.profileAdd));
     expect(find.text(fr.profileNewTitle), findsOneWidget);
   });
+
+  for (final covered in <bool>[true, false]) {
+    testWidgets('le patient et l adresse ajoutés en réservant sont choisis d office (desservie : $covered)', (tester) async {
+      // D'autres patients et adresses existent : c'est bien le nouveau qui est retenu.
+      final env = Env(patients: FakePatientsApi()..coverNewAddresses = covered);
+      await env.pump(tester);
+      await openService(tester, 'pansement');
+      await tapAndSettle(tester, find.text(fr.bookService));
+
+      await tapAndSettle(tester, find.text(fr.profileAdd));
+      await tapAndSettle(tester, byName('relationship-PatientRelationship.child'));
+      await tester.enterText(byName('first-name-field'), 'Inès');
+      await tester.enterText(byName('last-name-field'), 'Benali');
+      await tapAndSettle(tester, find.text(fr.save));
+      expect(find.text(fr.bookingStepAddressTitle), findsOneWidget);
+
+      await tapAndSettle(tester, find.text(fr.addressAdd));
+      await tester.enterText(byName('address-label-field'), 'École');
+      await tester.enterText(byName('address-line-field'), '3 rue Taouima');
+      await tapAndSettle(tester, find.text(fr.locationUse));
+      await tapAndSettle(tester, find.text(fr.save));
+
+      if (!covered) {
+        expect(find.text(fr.bookingStepAddressTitle), findsOneWidget);
+        expect(find.text(fr.addressNotCovered), findsWidgets);
+        return;
+      }
+
+      await tapAndSettle(tester, find.text('09:30'));
+      await tapAndSettle(tester, find.text(fr.continueButton));
+      await tapAndSettle(tester, find.text(fr.bookingConfirm));
+      expect(env.bookings.created.single.patientProfileId, 'P-new');
+      expect(env.bookings.created.single.addressId, 'A-new');
+    });
+  }
 
   testWidgets('« dès que possible » est proposé quand le service est ouvert', (tester) async {
     final env = Env()..bookings.immediateAvailable = true;

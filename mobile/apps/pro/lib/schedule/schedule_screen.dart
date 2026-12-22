@@ -80,6 +80,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
   Future<void> _save() async {
     if (_days.values.any((day) => day.start.compareTo(day.end) >= 0)) {
       setState(() => _error = context.l10n.scheduleInvalid);
+      ncRevealFirstError(context);
       return;
     }
 
@@ -104,6 +105,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     } on ApiFailure catch (failure) {
       if (mounted) {
         setState(() => _error = failureMessage(context, failure));
+        ncRevealFirstError(context);
       }
     } finally {
       if (mounted) {

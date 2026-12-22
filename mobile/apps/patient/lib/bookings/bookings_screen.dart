@@ -208,6 +208,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     } on ApiFailure catch (failure) {
       if (mounted) {
         setState(() => _error = failureMessage(context, failure));
+        ncRevealFirstError(context);
       }
     } finally {
       if (mounted) {

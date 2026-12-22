@@ -1580,4 +1580,15 @@ class NcLocalizationsEn extends NcLocalizations {
   @override
   String get activityWeeksEmpty =>
       'No missions completed in the last eight weeks.';
+
+  @override
+  String get missionDirections => 'Directions';
+
+  @override
+  String callNumber(String number) {
+    return 'Call $number';
+  }
+
+  @override
+  String get openExternalFailed => 'No app on this phone can open this link.';
 }

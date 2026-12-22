@@ -505,5 +505,9 @@
   "onboardingPro2Body": "Chaque mission affectée attend votre réponse : confirmez-la, ou signalez votre indisponibilité avec un motif.",
   "onboardingPro3Title": "Du départ au compte rendu",
   "onboardingPro3Body": "Indiquez votre départ et votre arrivée, rédigez le compte rendu, puis suivez votre activité du mois sur l'accueil.",
-  "activityWeeksEmpty": "Aucune mission réalisée ces huit dernières semaines."
+  "activityWeeksEmpty": "Aucune mission réalisée ces huit dernières semaines.",
+  "missionDirections": "Itinéraire",
+  "callNumber": "Appeler le {number}",
+  "@callNumber": {"placeholders": {"number": {"type": "String"}}},
+  "openExternalFailed": "Aucune application ne peut ouvrir ce lien sur ce téléphone."
 }

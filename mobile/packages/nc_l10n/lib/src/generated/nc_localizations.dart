@@ -2883,6 +2883,24 @@ abstract class NcLocalizations {
   /// In fr, this message translates to:
   /// **'Aucune mission réalisée ces huit dernières semaines.'**
   String get activityWeeksEmpty;
+
+  /// No description provided for @missionDirections.
+  ///
+  /// In fr, this message translates to:
+  /// **'Itinéraire'**
+  String get missionDirections;
+
+  /// No description provided for @callNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler le {number}'**
+  String callNumber(String number);
+
+  /// No description provided for @openExternalFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune application ne peut ouvrir ce lien sur ce téléphone.'**
+  String get openExternalFailed;
 }
 
 class _NcLocalizationsDelegate extends LocalizationsDelegate<NcLocalizations> {

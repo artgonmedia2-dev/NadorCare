@@ -36,7 +36,12 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
   bool _cashCollected = false;
   String? _error;
   String? _observationsError;
-  String? _info;
+
+  /// Dernier contenu enregistré : s'il a changé, quitter demande une confirmation.
+  Object? _saved;
+
+  Object _snapshot() =>
+      (_vitals.values.map((field) => field.text).join('|'), _observations.text, _acts, _consumables);
 
   @override
   void initState() {
@@ -77,6 +82,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
         _acts = List<ReportLine>.of(intervention.acts);
         _consumables = List<ReportLine>.of(intervention.consumables);
         _mission = missions.where((mission) => mission.id == widget.missionId).firstOrNull;
+        _saved = _snapshot();
       });
     } on ApiFailure catch (failure) {
       if (mounted) {
@@ -111,6 +117,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
     });
 
     if (errors.isNotEmpty) {
+      ncRevealFirstError(context);
       return null;
     }
 
@@ -123,25 +130,22 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
   }
 
   /// Exécute un appel au serveur qui renvoie l'intervention à jour.
-  Future<bool> _run(Future<Intervention> Function() call, {String? info}) async {
+  Future<bool> _run(Future<Intervention> Function() call) async {
     setState(() {
       _busy = true;
       _error = null;
-      _info = null;
     });
 
     try {
       final intervention = await call();
       if (mounted) {
-        setState(() {
-          _intervention = intervention;
-          _info = info;
-        });
+        setState(() => _intervention = intervention);
       }
       return true;
     } on ApiFailure catch (failure) {
       if (mounted) {
         setState(() => _error = failureMessage(context, failure));
+        ncRevealFirstError(context);
       }
       return false;
     } finally {
@@ -156,7 +160,12 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
     if (draft == null) {
       return;
     }
-    await _run(() => ref.read(proApiProvider).saveReport(widget.missionId, draft), info: context.l10n.reportSaved);
+    final content = _snapshot();
+    final saved = await _run(() => ref.read(proApiProvider).saveReport(widget.missionId, draft));
+    if (saved && mounted) {
+      setState(() => _saved = content);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.reportSaved)));
+    }
   }
 
   Future<void> _addPhoto() async {
@@ -212,6 +221,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
           : null;
     });
     if (missingObservations || _error != null) {
+      ncRevealFirstError(context);
       return;
     }
 
@@ -268,7 +278,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
 
     final amount = _mission?.amountToCollect ?? 0;
 
-    return NcPage(
+    final page = NcPage(
       appBar: AppBar(),
       title: l10n.reportTitle,
       header: NcDetailHeader(
@@ -293,10 +303,6 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
       children: <Widget>[
         if (_error != null) ...<Widget>[
           NcNotice(key: const ValueKey<String>('report-error'), message: _error!, kind: NcNoticeKind.error),
-          const SizedBox(height: NcSpacing.md),
-        ],
-        if (_info != null) ...<Widget>[
-          NcNotice(message: _info!),
           const SizedBox(height: NcSpacing.md),
         ],
         NcSectionTitle(l10n.reportVitalsTitle),
@@ -420,6 +426,12 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
           ),
         ],
       ],
+    );
+
+    return UnsavedFieldsGuard(
+      fields: <Listenable>[..._vitals.values, _observations],
+      isDirty: () => _saved != _snapshot(),
+      child: page,
     );
   }
 

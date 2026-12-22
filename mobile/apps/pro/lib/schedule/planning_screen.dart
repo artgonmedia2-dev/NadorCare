@@ -42,6 +42,7 @@ class _PlanningScreenState extends ConsumerState<PlanningScreen> {
     } on ApiFailure catch (failure) {
       if (mounted) {
         setState(() => _error = failureMessage(context, failure));
+        ncRevealFirstError(context);
       }
     } finally {
       // La liste est relue dans tous les cas : la coordination a pu répondre entre-temps.

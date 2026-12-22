@@ -22,8 +22,8 @@ Future<void> enterPhoneAndCode(WidgetTester tester, {String phone = '0612345678'
   await tester.enterText(phoneField, phone);
   await tester.tap(find.text(fr.sendCode));
   await tester.pumpAndSettle();
+  // Le sixième chiffre envoie le code : pas de bouton à toucher.
   await tester.enterText(codeField, code);
-  await tester.tap(find.text(fr.verify));
   await tester.pumpAndSettle();
 }
 
@@ -214,6 +214,8 @@ void main() {
     await env.pumpApp(tester);
 
     await enterPhoneAndCode(tester, code: '123');
+    await tester.tap(find.text(fr.verify));
+    await tester.pumpAndSettle();
 
     expect(find.text(fr.otpIncomplete), findsOneWidget);
     expect(env.api.verifications, isEmpty);

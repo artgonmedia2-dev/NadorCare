@@ -36,6 +36,12 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
   String? _error;
   Map<String, String?> _fieldErrors = const <String, String?>{};
 
+  /// Contenu à l'ouverture : s'il a changé, quitter demande une confirmation.
+  late Object _saved = _snapshot();
+
+  Object _snapshot() =>
+      (_firstName.text, _lastName.text, _phone.text, _careNotes.text, _relationship, _birthDate, _sex);
+
   bool get _isEdit => widget.profileId != null;
 
   @override
@@ -76,6 +82,7 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
         _birthDate = profile.birthDate;
         _sex = profile.sex;
         _loading = false;
+        _saved = _snapshot();
       });
     } on ApiFailure catch (failure) {
       if (mounted) {
@@ -94,6 +101,8 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
       initialDate: _birthDate ?? DateTime(now.year - 40),
       firstDate: DateTime(1901),
       lastDate: now,
+      // L'année d'abord : partir du mois en cours obligerait à remonter des dizaines d'années.
+      initialDatePickerMode: DatePickerMode.year,
     );
     if (picked != null && mounted) {
       setState(() => _birthDate = picked);
@@ -113,6 +122,7 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
         _fieldErrors = errors;
         _error = null;
       });
+      ncRevealFirstError(context);
       return;
     }
 
@@ -136,11 +146,16 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
       final controller = ref.read(profilesControllerProvider.notifier);
       if (_isEdit) {
         await controller.save(widget.profileId!, draft);
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.changesSaved)));
+          context.pop();
+        }
       } else {
-        await controller.create(draft);
-      }
-      if (mounted) {
-        context.pop();
+        final created = await controller.create(draft);
+        if (mounted) {
+          // La réservation, si elle attend ce patient, le choisit aussitôt.
+          context.pop(created.id);
+        }
       }
     } on ApiFailure catch (failure) {
       if (mounted) {
@@ -150,6 +165,7 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
           };
           _error = failure.fieldErrors.isEmpty ? failureMessage(context, failure) : null;
         });
+        ncRevealFirstError(context);
       }
     } finally {
       if (mounted) {
@@ -190,6 +206,7 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
     } on ApiFailure catch (failure) {
       if (mounted) {
         setState(() => _error = failureMessage(context, failure));
+        ncRevealFirstError(context);
       }
     } finally {
       if (mounted) {
@@ -201,7 +218,6 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final textTheme = Theme.of(context).textTheme;
     final title = _isEdit ? l10n.profileEditTitle : l10n.profileNewTitle;
 
     if (_loading || _loadError != null) {
@@ -222,7 +238,7 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
 
     final birthDate = _birthDate;
 
-    return NcPage(
+    final page = NcPage(
       appBar: AppBar(),
       title: title,
       actions: <Widget>[
@@ -261,10 +277,7 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
           ],
         ),
         if (_fieldErrors['relationship'] != null)
-          Text(
-            _fieldErrors['relationship']!,
-            style: textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error),
-          ),
+          NcFieldError(_fieldErrors['relationship']!),
         const SizedBox(height: NcSpacing.md),
         NcLabeledField(
           label: l10n.firstNameLabel,
@@ -300,19 +313,16 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
           onPressed: _pickBirthDate,
         ),
         if (_fieldErrors['birth_date'] != null)
-          Text(
-            _fieldErrors['birth_date']!,
-            style: textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error),
-          ),
+          NcFieldError(_fieldErrors['birth_date']!),
         const SizedBox(height: NcSpacing.lg),
         NcSectionTitle(l10n.sexLabel),
-        NcChoiceList<String>(
+        NcSegmented<String?>(
           keyPrefix: 'sex',
           selected: _sex,
           onSelected: (value) => setState(() => _sex = value),
-          choices: <NcChoice<String>>[
-            NcChoice<String>(value: 'female', label: l10n.sexFemale),
-            NcChoice<String>(value: 'male', label: l10n.sexMale),
+          segments: <NcChip<String?>>[
+            NcChip<String?>(value: 'female', label: l10n.sexFemale),
+            NcChip<String?>(value: 'male', label: l10n.sexMale),
           ],
         ),
         const SizedBox(height: NcSpacing.md),
@@ -342,6 +352,12 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
         const SizedBox(height: NcSpacing.sm),
         NcNotice(message: l10n.careNotesPrivacy),
       ],
+    );
+
+    return UnsavedFieldsGuard(
+      fields: <Listenable>[_firstName, _lastName, _phone, _careNotes],
+      isDirty: () => _saved != _snapshot(),
+      child: page,
     );
   }
 }

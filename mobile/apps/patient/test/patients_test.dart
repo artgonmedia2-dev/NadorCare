@@ -164,8 +164,10 @@ Future<void> pumpPatientApp(
   required FakePatientsApi api,
   FakeLocationService? location,
   String language = 'fr',
+  Size size = const Size(800, 4200),
+  List<Uri>? opened,
 }) async {
-  tester.view.physicalSize = const Size(800, 4200);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 
@@ -180,6 +182,10 @@ Future<void> pumpPatientApp(
         authApiProvider.overrideWithValue(_SignedInAuthApi()),
         patientsApiProvider.overrideWithValue(api),
         locationServiceProvider.overrideWithValue(location ?? FakeLocationService()),
+        uriOpenerProvider.overrideWithValue((uri) async {
+          opened?.add(uri);
+          return opened != null;
+        }),
       ],
       child: NadorCareApp(homeBuilder: (context) => const PatientHomeScreen(), extraRoutes: patientRoutes),
     ),
@@ -232,6 +238,40 @@ void main() {
 
       expect(find.text(fr.fieldRequired), findsNWidgets(3));
       expect(api.profiles, isEmpty);
+    });
+
+    testWidgets('une erreur plus haut que l écran est amenée sous les yeux', (tester) async {
+      await pumpPatientApp(tester, api: FakePatientsApi(), size: const Size(400, 800));
+      await tester.ensureVisible(byName('home-profiles'));
+      await tester.pumpAndSettle();
+      await tapAndSettle(tester, byName('home-profiles'));
+      await tapAndSettle(tester, find.text(fr.profileAdd));
+      await tapAndSettle(tester, byName('relationship-PatientRelationship.parent'));
+      await tester.ensureVisible(byName('care-notes-field'));
+      await tester.pumpAndSettle();
+      expect(byName('first-name-field').hitTestable(), findsNothing);
+
+      await tapAndSettle(tester, find.text(fr.save));
+
+      expect(byName('first-name-field').hitTestable(), findsOneWidget);
+      expect(find.text(fr.fieldRequired).hitTestable(), findsWidgets);
+    });
+
+    testWidgets('quitter une fiche commencée demande une confirmation, une fiche vide non', (tester) async {
+      await pumpPatientApp(tester, api: FakePatientsApi());
+      await tapAndSettle(tester, byName('home-profiles'));
+      await tapAndSettle(tester, find.text(fr.profileAdd));
+      await tapAndSettle(tester, find.byType(BackButton));
+      expect(find.text(fr.unsavedTitle), findsNothing);
+      expect(find.text(fr.profilesEmpty), findsOneWidget);
+
+      await tapAndSettle(tester, find.text(fr.profileAdd));
+      await tester.enterText(byName('first-name-field'), 'Aïcha');
+      await tester.pumpAndSettle();
+      await tapAndSettle(tester, find.byType(BackButton));
+      expect(find.text(fr.unsavedTitle), findsOneWidget);
+      await tapAndSettle(tester, byName('unsaved-stay'));
+      expect(find.text('Aïcha'), findsOneWidget);
     });
 
     testWidgets('la modification charge la fiche détaillée, seule à contenir les notes de soin', (tester) async {
@@ -473,6 +513,20 @@ void main() {
       expect(find.text('Un soin est prévu ou en cours à cette adresse.'), findsOneWidget);
       expect(api.addresses, hasLength(1));
     });
+  });
+
+  testWidgets('les numéros d urgence ouvrent le téléphone, et un échec est annoncé', (tester) async {
+    final opened = <Uri>[];
+    await pumpPatientApp(tester, api: FakePatientsApi(), opened: opened);
+    await tapAndSettle(tester, byName('call-141'));
+    await tapAndSettle(tester, byName('call-15'));
+    expect(opened.map((uri) => '$uri'), <String>['tel:141', 'tel:15']);
+    expect(find.text(fr.openExternalFailed), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    await pumpPatientApp(tester, api: FakePatientsApi());
+    await tapAndSettle(tester, byName('call-141'));
+    expect(find.text(fr.openExternalFailed), findsOneWidget);
   });
 
   group('compte', () {

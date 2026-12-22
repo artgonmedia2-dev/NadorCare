@@ -17,6 +17,7 @@ export 'src/nc_labeled_field.dart';
 export 'src/nc_logo.dart';
 export 'src/nc_notice.dart';
 export 'src/nc_page.dart';
+export 'src/nc_reveal.dart';
 export 'src/nc_spacing.dart';
 export 'src/nc_surface.dart';
 export 'src/nc_tab_scaffold.dart';

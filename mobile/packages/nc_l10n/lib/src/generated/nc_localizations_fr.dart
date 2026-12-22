@@ -1600,4 +1600,16 @@ class NcLocalizationsFr extends NcLocalizations {
   @override
   String get activityWeeksEmpty =>
       'Aucune mission réalisée ces huit dernières semaines.';
+
+  @override
+  String get missionDirections => 'Itinéraire';
+
+  @override
+  String callNumber(String number) {
+    return 'Appeler le $number';
+  }
+
+  @override
+  String get openExternalFailed =>
+      'Aucune application ne peut ouvrir ce lien sur ce téléphone.';
 }

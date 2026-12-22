@@ -52,6 +52,7 @@ class _FileScreenState extends ConsumerState<FileScreen> {
 
     if (type == _insurance && expiry == null) {
       setState(() => _error = context.l10n.docExpiryRequired);
+      ncRevealFirstError(context);
       return;
     }
 
@@ -73,6 +74,7 @@ class _FileScreenState extends ConsumerState<FileScreen> {
     } on ApiFailure catch (failure) {
       if (mounted) {
         setState(() => _error = failure.firstErrorFor('file') ?? failureMessage(context, failure));
+        ncRevealFirstError(context);
       }
     } finally {
       if (mounted) {
@@ -95,6 +97,7 @@ class _FileScreenState extends ConsumerState<FileScreen> {
     } on ApiFailure catch (failure) {
       if (mounted) {
         setState(() => _error = failureMessage(context, failure));
+        ncRevealFirstError(context);
       }
     } finally {
       if (mounted) {

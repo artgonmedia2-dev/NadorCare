@@ -87,6 +87,7 @@ class _UnavailabilityScreenState extends ConsumerState<UnavailabilityScreen> {
     } on ApiFailure catch (failure) {
       if (mounted) {
         setState(() => _error = failureMessage(context, failure));
+        ncRevealFirstError(context);
       }
     } finally {
       if (mounted) {

@@ -153,7 +153,7 @@ class _HomeTab extends ConsumerWidget {
           ],
         ),
         ..._categories(context, ref),
-        NcNotice(message: l10n.emergencyNotice, kind: NcNoticeKind.warning),
+        const EmergencyNotice(),
       ],
     );
   }
@@ -308,7 +308,7 @@ class _AccountTab extends ConsumerWidget {
           onTap: () => context.push(NcRoutes.settings),
         ),
         const SizedBox(height: NcSpacing.md),
-        NcNotice(message: l10n.emergencyNotice, kind: NcNoticeKind.warning),
+        const EmergencyNotice(),
       ],
     );
   }

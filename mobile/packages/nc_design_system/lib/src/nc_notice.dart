@@ -8,10 +8,13 @@ enum NcNoticeKind { info, error, warning }
 
 /// Message encadré : erreur d'un formulaire, information, avertissement.
 class NcNotice extends StatelessWidget {
-  const NcNotice({required this.message, this.kind = NcNoticeKind.info, super.key});
+  const NcNotice({required this.message, this.kind = NcNoticeKind.info, this.action, super.key});
 
   final String message;
   final NcNoticeKind kind;
+
+  /// Ce que l'on peut faire tout de suite, sous le message.
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +35,13 @@ class NcNotice extends StatelessWidget {
             Icon(icon, color: foreground),
             const SizedBox(width: NcSpacing.sm),
             Expanded(
-              child: Text(message, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: foreground)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(message, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: foreground)),
+                  if (action != null) ...<Widget>[const SizedBox(height: NcSpacing.sm), action!],
+                ],
+              ),
             ),
           ],
         ),

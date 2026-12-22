@@ -49,6 +49,7 @@ class _MissionDetailScreenState extends ConsumerState<MissionDetailScreen> {
     } on ApiFailure catch (failure) {
       if (mounted) {
         setState(() => _error = failureMessage(context, failure));
+        ncRevealFirstError(context);
       }
     } finally {
       if (mounted) {
@@ -81,6 +82,7 @@ class _MissionDetailScreenState extends ConsumerState<MissionDetailScreen> {
     } on ApiFailure catch (failure) {
       if (mounted) {
         setState(() => _error = failureMessage(context, failure));
+        ncRevealFirstError(context);
       }
       return false;
     } finally {
@@ -251,6 +253,16 @@ class _MissionDetailScreenState extends ConsumerState<MissionDetailScreen> {
                       label: l10n.missionAccessNotes,
                       value: mission.accessNotes!,
                     ),
+                  if (!mission.isRemote && mission.latitude != null && mission.longitude != null) ...<Widget>[
+                    const SizedBox(height: NcSpacing.sm),
+                    NcSecondaryButton(
+                      key: const ValueKey<String>('mission-directions'),
+                      label: l10n.missionDirections,
+                      icon: Icons.directions_outlined,
+                      onPressed: () =>
+                          openExternal(context, ref, directionsUri(mission.latitude!, mission.longitude!)),
+                    ),
+                  ],
               ],
             ),
             if ((mission.careNotes ?? '').isNotEmpty ||
@@ -348,6 +360,7 @@ class _DeclineDialogState extends State<_DeclineDialog> {
     });
 
     if (reason == null || _noteError != null) {
+      ncRevealFirstError(context);
       return;
     }
 
@@ -381,10 +394,7 @@ class _DeclineDialogState extends State<_DeclineDialog> {
               }),
             ),
             if (_reasonError != null)
-              Text(
-                _reasonError!,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error),
-              ),
+              NcFieldError(_reasonError!),
             const SizedBox(height: NcSpacing.sm),
             NcLabeledField(
               label: l10n.declineNoteLabel,

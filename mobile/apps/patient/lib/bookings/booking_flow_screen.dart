@@ -57,6 +57,32 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
         _error = null;
       });
 
+  /// Affiche une erreur et l'amène à l'écran : le bouton est en bas, le message en haut.
+  void _fail(String message) {
+    setState(() => _error = message);
+    ncRevealFirstError(context);
+  }
+
+  /// La personne tout juste ajoutée est celle du soin : on passe à l'adresse.
+  Future<void> _addProfile() async {
+    final id = await context.push<String>(routeProfileNew);
+    if (id != null && mounted) {
+      _profileId = id;
+      _go(_Step.address);
+    }
+  }
+
+  /// L'adresse tout juste ajoutée est celle du soin : on passe au créneau, si elle est desservie.
+  Future<void> _addAddress() async {
+    final id = await context.push<String>(routeAddressNew);
+    if (id == null || !mounted) {
+      return;
+    }
+    final addresses = ref.read(addressesControllerProvider).value ?? const <PatientAddress>[];
+    _addressId = id;
+    _go(addresses.any((address) => address.id == id && address.isCovered) ? _Step.slot : _Step.address);
+  }
+
   void _back() {
     switch (_step) {
       case _Step.patient || _Step.done:
@@ -140,7 +166,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
             label: l10n.continueButton,
             onPressed: () {
               if (chosenProfile == null) {
-                setState(() => _error = l10n.bookingChoosePatient);
+                _fail(l10n.bookingChoosePatient);
               } else {
                 _profileId = chosenProfile;
                 _go(_Step.address);
@@ -151,13 +177,13 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
           NcPrimaryButton(
             label: l10n.profileAdd,
             icon: Icons.person_add_alt,
-            onPressed: () => context.push(routeProfileNew),
+            onPressed: _addProfile,
           )
         else
           NcSecondaryButton(
             label: l10n.profileAdd,
             icon: Icons.person_add_alt,
-            onPressed: () => context.push(routeProfileNew),
+            onPressed: _addProfile,
           ),
       ],
       children: <Widget>[
@@ -211,9 +237,9 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
             onPressed: () {
               final chosen = list.where((address) => address.id == chosenAddress).firstOrNull;
               if (chosen == null) {
-                setState(() => _error = l10n.bookingChooseAddress);
+                _fail(l10n.bookingChooseAddress);
               } else if (!chosen.isCovered) {
-                setState(() => _error = l10n.bookingAddressNotCovered);
+                _fail(l10n.bookingAddressNotCovered);
               } else {
                 _addressId = chosen.id;
                 _go(_Step.slot);
@@ -224,13 +250,13 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
           NcPrimaryButton(
             label: l10n.addressAdd,
             icon: Icons.add_location_alt_outlined,
-            onPressed: () => context.push(routeAddressNew),
+            onPressed: _addAddress,
           )
         else
           NcSecondaryButton(
             label: l10n.addressAdd,
             icon: Icons.add_location_alt_outlined,
-            onPressed: () => context.push(routeAddressNew),
+            onPressed: _addAddress,
           ),
       ],
       children: <Widget>[
@@ -414,7 +440,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
           label: l10n.continueButton,
           onPressed: () {
             if (_slotChoice == null) {
-              setState(() => _error = l10n.slotChoose);
+              _fail(l10n.slotChoose);
             } else {
               _go(_Step.summary);
             }
@@ -486,7 +512,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
       }
     } on ApiFailure catch (failure) {
       if (mounted) {
-        setState(() => _error = failure.firstErrorFor('file') ?? failureMessage(context, failure));
+        _fail(failure.firstErrorFor('file') ?? failureMessage(context, failure));
       }
     } finally {
       if (mounted) {
@@ -499,7 +525,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     final l10n = context.l10n;
 
     if (service.requiresPrescription && _prescriptionFileId == null) {
-      setState(() => _error = l10n.prescriptionMissing);
+      _fail(l10n.prescriptionMissing);
       return;
     }
 
@@ -530,7 +556,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
       }
     } on ApiFailure catch (failure) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, failure));
+        _fail(failureMessage(context, failure));
       }
     } finally {
       if (mounted) {
@@ -667,7 +693,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
       children: <Widget>[
         NcNotice(message: l10n.statusPending),
         const SizedBox(height: NcSpacing.md),
-        NcNotice(message: l10n.emergencyNotice, kind: NcNoticeKind.warning),
+        const EmergencyNotice(),
       ],
     );
   }

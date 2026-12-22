@@ -1585,4 +1585,16 @@ class NcLocalizationsAr extends NcLocalizations {
   @override
   String get activityWeeksEmpty =>
       'لم تُنجَز أي مهمة خلال الأسابيع الثمانية الأخيرة.';
+
+  @override
+  String get missionDirections => 'الطريق إلى المريض';
+
+  @override
+  String callNumber(String number) {
+    return 'الاتصال بالرقم $number';
+  }
+
+  @override
+  String get openExternalFailed =>
+      'لا يوجد تطبيق يمكنه فتح هذا الرابط على هذا الهاتف.';
 }

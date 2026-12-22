@@ -45,11 +45,14 @@ class NcPage extends StatelessWidget {
     final textTheme = theme.textTheme;
     final surface = theme.scaffoldBackgroundColor;
 
-    final Widget list = ListView(
+    // Tout est construit, même hors de l'écran : `ncRevealFirstError` doit trouver une erreur plus haut.
+    final Widget list = SingleChildScrollView(
       // Toujours défilant, pour que le geste de rechargement marche sur un écran court.
       physics: onRefresh == null ? null : const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsetsDirectional.fromSTEB(NcSpacing.lg, NcSpacing.lg, NcSpacing.lg, NcSpacing.lg),
-      children: <Widget>[
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
         if (header != null)
           header!
         else ...<Widget>[
@@ -62,13 +65,26 @@ class NcPage extends StatelessWidget {
           const SizedBox(height: NcSpacing.lg),
         ],
         ...children,
-      ],
+        ],
+      ),
     );
 
     // Les écrans sans barre de titre règlent eux-mêmes les barres du système.
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: NcTheme.overlayStyle(theme.colorScheme),
-      child: Scaffold(
+      // Un message bref se pose au-dessus des boutons : il ne doit pas les masquer.
+      child: Theme(
+        data: theme.copyWith(
+          snackBarTheme: theme.snackBarTheme.copyWith(
+            insetPadding: EdgeInsets.fromLTRB(
+              NcSpacing.md,
+              NcSpacing.xs,
+              NcSpacing.md,
+              NcSpacing.md + (actions.isEmpty ? 0 : NcSpacing.sm + actions.length * (NcSpacing.touchTarget + NcSpacing.sm)),
+            ),
+          ),
+        ),
+        child: Scaffold(
         appBar: appBar,
         body: SafeArea(
           child: Center(
@@ -127,6 +143,7 @@ class NcPage extends StatelessWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

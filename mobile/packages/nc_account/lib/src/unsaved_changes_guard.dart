@@ -1,6 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:nc_l10n/nc_l10n.dart';
 
+/// [UnsavedChangesGuard] pour un formulaire : se remet à jour à chaque frappe dans [fields].
+class UnsavedFieldsGuard extends StatelessWidget {
+  const UnsavedFieldsGuard({required this.fields, required this.isDirty, required this.child, super.key});
+
+  final List<Listenable> fields;
+  final bool Function() isDirty;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: Listenable.merge(fields),
+      builder: (context, child) => UnsavedChangesGuard(dirty: isDirty(), child: child!),
+      child: child,
+    );
+  }
+}
+
 /// Empêche de quitter un écran en perdant des modifications sans le savoir.
 ///
 /// Tant que [dirty] est vrai, le retour (bouton, geste ou touche du téléphone) ouvre une

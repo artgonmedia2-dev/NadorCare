@@ -33,6 +33,11 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
   String? _locationError;
   Map<String, String?> _fieldErrors = const <String, String?>{};
 
+  /// Contenu à l'ouverture : s'il a changé, quitter demande une confirmation.
+  late final Object _saved = _snapshot();
+
+  Object _snapshot() => (_label.text, _line.text, _accessNotes.text, _position);
+
   bool get _isEdit => widget.addressId != null;
 
   @override
@@ -107,6 +112,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
         _locationError = position == null ? l10n.locationMissing : null;
         _error = null;
       });
+      ncRevealFirstError(context);
       return;
     }
 
@@ -128,11 +134,16 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
       final controller = ref.read(addressesControllerProvider.notifier);
       if (_isEdit) {
         await controller.save(widget.addressId!, draft);
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.changesSaved)));
+          context.pop();
+        }
       } else {
-        await controller.create(draft);
-      }
-      if (mounted) {
-        context.pop();
+        final created = await controller.create(draft);
+        if (mounted) {
+          // La réservation, si elle attend cette adresse, la choisit aussitôt.
+          context.pop(created.id);
+        }
       }
     } on ApiFailure catch (failure) {
       if (mounted) {
@@ -142,6 +153,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
           };
           _error = failure.fieldErrors.isEmpty ? failureMessage(context, failure) : null;
         });
+        ncRevealFirstError(context);
       }
     } finally {
       if (mounted) {
@@ -181,6 +193,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
     } on ApiFailure catch (failure) {
       if (mounted) {
         setState(() => _error = failureMessage(context, failure));
+        ncRevealFirstError(context);
       }
     } finally {
       if (mounted) {
@@ -194,7 +207,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
     final l10n = context.l10n;
     final textTheme = Theme.of(context).textTheme;
 
-    return NcPage(
+    final page = NcPage(
       appBar: AppBar(),
       title: _isEdit ? l10n.addressEditTitle : l10n.addressNewTitle,
       actions: <Widget>[
@@ -274,6 +287,12 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
         else
           NcSecondaryButton(label: l10n.locationUse, icon: Icons.my_location, onPressed: _locate),
       ],
+    );
+
+    return UnsavedFieldsGuard(
+      fields: <Listenable>[_label, _line, _accessNotes],
+      isDirty: () => _saved != _snapshot(),
+      child: page,
     );
   }
 }
