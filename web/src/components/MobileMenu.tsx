@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 import type { Locale } from '@/i18n/config';
+import { formatPhone } from '@/lib/format';
 
 import { ArrowIcon, PhoneIcon } from './icons';
 import { LanguageSwitch } from './LanguageSwitch';
@@ -87,7 +88,7 @@ export function MobileMenu({ locale, links, phone, texts }: Props) {
             {phone && (
               <li>
                 <a className="mobile-menu-link ltr" href={`tel:${phone}`}>
-                  {phone}
+                  {formatPhone(phone)}
                   <PhoneIcon />
                 </a>
               </li>

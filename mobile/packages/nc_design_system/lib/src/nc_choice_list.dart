@@ -94,7 +94,7 @@ class NcChoiceList<T> extends StatelessWidget {
                                 ),
                                 if (choice.subtitle != null)
                                   Text(
-                                    choice.subtitle!,
+                                    ncIsolateLines(context, choice.subtitle!),
                                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: NcColors.textMuted),
                                   ),
                                 if (choice.warning != null)
@@ -196,7 +196,7 @@ class NcListCard extends StatelessWidget {
                         Text(title, style: textTheme.titleMedium),
                         if (subtitle != null) ...<Widget>[
                           const SizedBox(height: NcSpacing.xs),
-                          Text(subtitle!, style: textTheme.bodyMedium),
+                          Text(ncIsolateLines(context, subtitle!), style: textTheme.bodyMedium),
                         ],
                         if (badge != null) ...<Widget>[const SizedBox(height: NcSpacing.sm), badge!],
                       ],

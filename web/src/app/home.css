@@ -66,6 +66,21 @@
   box-shadow: none;
 }
 
+/* Grand écran : la photo tient tête au texte au lieu de flotter au milieu. */
+@media (min-width: 900px) {
+  .hero-media {
+    aspect-ratio: 1;
+  }
+
+  .hero-urgent .hero-actions a {
+    padding-inline: 1rem;
+  }
+
+  .hero-urgent {
+    max-width: 36rem;
+  }
+}
+
 .hero-proofs {
   list-style: none;
   margin: 0;
@@ -292,8 +307,16 @@
   gap: 1rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
+}
+
+/* Avec les deux boutons, la barre de défilement du système n'a plus d'utilité. */
+@media (hover: hover) and (min-width: 720px) {
+  .carousel-track {
+    scrollbar-width: none;
+  }
 }
 
 .carousel-track > li {

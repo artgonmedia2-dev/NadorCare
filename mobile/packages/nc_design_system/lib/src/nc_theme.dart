@@ -21,6 +21,26 @@ abstract final class NcTheme {
   /// Titres et boutons en Figtree, comme sur le site.
   static TextStyle? _heading(TextStyle? style) => style?.copyWith(fontFamily: headingFont);
 
+  /// Material espace les lettres des petits textes ; en arabe, cela défait les liaisons entre lettres.
+  static const TextStyle _untracked = TextStyle(letterSpacing: 0);
+  static const TextTheme _noTracking = TextTheme(
+    displayLarge: _untracked,
+    displayMedium: _untracked,
+    displaySmall: _untracked,
+    headlineLarge: _untracked,
+    headlineMedium: _untracked,
+    headlineSmall: _untracked,
+    titleLarge: _untracked,
+    titleMedium: _untracked,
+    titleSmall: _untracked,
+    bodyLarge: _untracked,
+    bodyMedium: _untracked,
+    bodySmall: _untracked,
+    labelLarge: _untracked,
+    labelMedium: _untracked,
+    labelSmall: _untracked,
+  );
+
   /// Barres du système assorties à l'écran : fond clair, icônes sombres, en haut comme en bas.
   static SystemUiOverlayStyle overlayStyle(ColorScheme scheme) => SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
@@ -90,7 +110,6 @@ abstract final class NcTheme {
               fontSize: 26,
               fontWeight: FontWeight.w800,
               height: 1.15,
-              letterSpacing: -0.4,
             ),
             headlineSmall: _heading(base.textTheme.headlineSmall),
             titleLarge: _heading(base.textTheme.titleLarge)?.copyWith(fontWeight: FontWeight.w700),
@@ -98,6 +117,7 @@ abstract final class NcTheme {
             bodyLarge: base.textTheme.bodyLarge?.copyWith(fontSize: 18, height: 1.45),
             bodyMedium: base.textTheme.bodyMedium?.copyWith(fontSize: 16, height: 1.45),
           )
+          .merge(_noTracking)
           .apply(bodyColor: NcColors.text, displayColor: NcColors.text),
       appBarTheme: AppBarTheme(
         backgroundColor: scheme.surface,

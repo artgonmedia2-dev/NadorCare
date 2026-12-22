@@ -223,7 +223,7 @@ class NcAmountRow extends StatelessWidget {
                 child: Text(
                   value,
                   textAlign: TextAlign.end,
-                  style: textTheme.bodyMedium?.copyWith(color: NcColors.textMuted, fontStyle: FontStyle.italic),
+                  style: textTheme.bodyMedium?.copyWith(color: NcColors.textMuted),
                 ),
               )
             else

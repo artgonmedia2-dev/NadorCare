@@ -494,7 +494,7 @@ void main() {
       final header = tester.widget<NcProfileHeader>(byName('profile-header'));
       expect(header.name, 'Karim');
       expect(header.caption, fr.profilePatientCaption);
-      expect(tester.widget<Text>(find.text('+212612345678')).textDirection, TextDirection.ltr);
+      expect(tester.widget<Text>(find.text('+212 6 12 34 56 78')).textDirection, TextDirection.ltr);
       expect(find.text(fr.profileProfilesCount(1)), findsOneWidget);
       expect(find.text(fr.profileAddressesCount(0)), findsOneWidget);
       expect(find.text(fr.emergencyNotice), findsOneWidget);

@@ -137,7 +137,8 @@ class FakeBookingsApi implements BookingsApi {
       id: id,
       reference: 'NC-2026-000042',
       status: status,
-      scheduledDate: DateTime(2026, 12, 8),
+      // Relative : une date fixe finit par passer, et la fiche annonce alors « Horaire dépassé ».
+      scheduledDate: DateTime.now().add(const Duration(days: 30)),
       scheduledTime: '09:30',
       serviceName: 'Pansement',
       patientName: 'Aïcha Benali',

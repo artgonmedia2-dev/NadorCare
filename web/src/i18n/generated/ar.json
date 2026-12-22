@@ -80,7 +80,7 @@
   "servicePriceNote": "قد يرتفع السعر ليلا وفي أيام العطل وحسب المسافة.",
   "serviceProvidedBy": "يقوم به: {profession}",
   "stepProgress": "الخطوة {current} من {total}",
-  "dateAtTime": "{date} على الساعة {time}",
+  "dateAtTime": "{date} على الساعة {time}",
   "homeCatalogue": "علاجاتنا",
   "catalogueEmpty": "لا يوجد أي علاج متوفر حاليا.",
   "logout": "تسجيل الخروج",

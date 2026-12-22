@@ -21,6 +21,18 @@ const List<BoxShadow> ncCardShadow = <BoxShadow>[
   NcBadgeTone.brand => (NcColors.primarySoft, NcColors.primaryStrong),
 };
 
+/// En arabe, isole chaque ligne pour qu'elle garde son propre sens : sans cela, une adresse
+/// saisie en lettres latines (« 12 rue Al Massira ») s'affiche « rue Al Massira 12 ».
+String ncIsolateLines(BuildContext context, String text) {
+  if (Directionality.of(context) == TextDirection.ltr) {
+    return text;
+  }
+  // U+2068 (isolat selon la première lettre) et U+2069 (fin d'isolat).
+  final open = String.fromCharCode(0x2068);
+  final close = String.fromCharCode(0x2069);
+  return text.split('\n').map((line) => '$open$line$close').join('\n');
+}
+
 /// Carte : regroupe ce qui va ensemble (un justificatif, un jour de l'agenda, un réglage).
 ///
 /// Elle porte un `Material`, pour que les lignes tactiles posées dedans gardent leur retour
@@ -243,20 +255,16 @@ class NcInfoRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Container(
-            width: 40,
-            height: 40,
-            decoration: const BoxDecoration(color: NcColors.primarySoft, shape: BoxShape.circle),
-            child: Icon(icon, color: NcColors.primaryStrong, size: 22),
-          ),
-          const SizedBox(width: NcSpacing.md),
+          // Même colonne que l'icône du titre de NcSection : libellés et titre s'alignent.
+          SizedBox(width: 32, height: 24, child: Icon(icon, color: NcColors.primaryStrong, size: 22)),
+          const SizedBox(width: NcSpacing.sm + 2),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                 const SizedBox(height: 2),
-                Text(value, style: theme.textTheme.titleMedium),
+                Text(ncIsolateLines(context, value), style: theme.textTheme.titleMedium),
               ],
             ),
           ),

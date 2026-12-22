@@ -46,7 +46,7 @@ class ProfileScreen extends ConsumerWidget {
             key: const ValueKey<String>('profile-header'),
             name: user?.name,
             caption: file.categoryName,
-            phone: user?.phone,
+            phone: user == null ? null : formatPhone(user.phone),
             deep: true,
             tags: <NcProfileTag>[NcProfileTag(label: l10n.profileVerified, icon: Icons.verified_user_outlined)],
           ),
@@ -84,7 +84,6 @@ class ProfileScreen extends ConsumerWidget {
         NcFeedRow(
           key: const ValueKey<String>('profile-planning'),
           icon: Icons.calendar_month_outlined,
-          tone: NcBadgeTone.info,
           title: l10n.proPlanningTitle,
           subtitle: '${l10n.proScheduleCount(workingDays)} · ${l10n.proZonesCount(file.zones.length)}',
           trailing: chevron,

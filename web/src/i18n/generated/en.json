@@ -80,7 +80,7 @@
   "servicePriceNote": "The price may be higher at night, on public holidays and depending on distance.",
   "serviceProvidedBy": "Provided by: {profession}",
   "stepProgress": "Step {current} of {total}",
-  "dateAtTime": "{date} at {time}",
+  "dateAtTime": "{date} at {time}",
   "homeCatalogue": "Our care services",
   "catalogueEmpty": "No care service is available for now.",
   "logout": "Sign out",

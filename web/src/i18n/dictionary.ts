@@ -1,3 +1,5 @@
+import { phoneBookingTexts } from '@/content/phone-booking-texts';
+
 import type { Locale } from './config';
 import ar from './generated/ar.json';
 import en from './generated/en.json';
@@ -9,7 +11,8 @@ export type TextKey = keyof Dictionary;
 const dictionaries: Record<Locale, Dictionary> = { fr, ar, en };
 
 export function getDictionary(locale: Locale): Dictionary {
-  return dictionaries[locale];
+  // Site vitrine : la réservation passe par WhatsApp ou le téléphone, les textes le disent.
+  return process.env.DEMO_CATALOGUE === '1' ? { ...dictionaries[locale], ...phoneBookingTexts[locale] } : dictionaries[locale];
 }
 
 /** Remplace les `{nom}` d'un texte par leurs valeurs. */

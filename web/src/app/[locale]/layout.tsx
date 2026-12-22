@@ -7,12 +7,14 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 import { BrandMark, ChatIcon, PhoneIcon, WarningIcon } from '@/components/icons';
+import { ContactBar } from '@/components/ContactBar';
 import { HeaderCta } from '@/components/HeaderCta';
 import { JsonLd } from '@/components/JsonLd';
 import { MobileMenu } from '@/components/MobileMenu';
 import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { direction, isLocale, locales } from '@/i18n/config';
 import { getDictionary } from '@/i18n/dictionary';
+import { formatPhone } from '@/lib/format';
 import { absoluteUrl, organizationId, siteUrl, websiteId } from '@/lib/seo';
 import { fetchPublic } from '@/lib/server-api';
 import type { CareCategory } from '@/lib/types';
@@ -139,7 +141,7 @@ export default async function LocaleLayout({ children, params }: Props) {
               {phone && (
                 <a className="nav-link ltr" href={`tel:${phone}`}>
                   <PhoneIcon />
-                  {phone}
+                  {formatPhone(phone)}
                 </a>
               )}
               <LanguageSwitch current={locale} label={t.languageLabel} />
@@ -214,7 +216,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         </footer>
 
         {(phone || whatsapp) && (
-          <div className="contact-bar">
+          <ContactBar>
             {whatsapp && (
               <a className="button button-primary" href={`https://wa.me/${whatsapp}`} rel="noopener noreferrer">
                 <ChatIcon />
@@ -227,7 +229,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                 {t.callUs}
               </a>
             )}
-          </div>
+          </ContactBar>
         )}
         <AdsTag text={t.consentText} accept={t.consentAccept} refuse={t.consentRefuse} />
       </body>

@@ -276,7 +276,7 @@ class _AccountTab extends ConsumerWidget {
             key: const ValueKey<String>('profile-header'),
             name: user?.name,
             caption: l10n.profilePatientCaption,
-            phone: user?.phone,
+            phone: user == null ? null : formatPhone(user.phone),
           ),
         ],
       ),
@@ -293,7 +293,6 @@ class _AccountTab extends ConsumerWidget {
         NcFeedRow(
           key: const ValueKey<String>('account-addresses'),
           icon: Icons.home_outlined,
-          tone: NcBadgeTone.info,
           title: l10n.homeAddresses,
           subtitle: addresses == null ? l10n.homeAddressesSubtitle : l10n.profileAddressesCount(addresses.length),
           trailing: chevron,

@@ -11,6 +11,30 @@ img {
   gap: 0.75rem;
 }
 
+/* Un titre de section et son introduction. */
+.section h2 + .lead {
+  margin-top: 0.75rem;
+}
+
+/* Réservation par WhatsApp ou téléphone (site vitrine). */
+.booking-contact {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.booking-contact .hero-actions {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 619px) {
+  .booking-contact .hero-actions a {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
 .hero-media {
   border-radius: var(--radius-large);
   overflow: hidden;

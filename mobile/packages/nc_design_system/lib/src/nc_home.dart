@@ -79,14 +79,7 @@ class NcAvatar extends StatelessWidget {
         width: size,
         height: size,
         alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: <Color>[NcColors.primary, NcColors.primaryDeep],
-          ),
-        ),
+        decoration: const BoxDecoration(shape: BoxShape.circle, color: NcColors.primaryStrong),
         child: initial.isEmpty
             ? Icon(Icons.person_outline, color: NcColors.card, size: size * 0.5)
             : Text(
@@ -299,7 +292,7 @@ class NcFeedRow extends StatelessWidget {
                         children: <Widget>[
                           Text(title, style: textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w700, fontSize: 16)),
                           if (subtitle != null)
-                            Text(subtitle!, style: textTheme.bodyMedium?.copyWith(color: NcColors.textMuted, fontSize: 14)),
+                            Text(ncIsolateLines(context, subtitle!), style: textTheme.bodyMedium?.copyWith(color: NcColors.textMuted, fontSize: 14)),
                         ],
                       ),
                     ),

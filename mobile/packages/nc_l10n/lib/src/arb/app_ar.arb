@@ -174,7 +174,7 @@
   "statusCancelled": "ملغى",
   "statusDisputed": "قيد الدراسة",
   "bookingReference": "الطلب {reference}",
-  "dateAtTime": "{date} على الساعة {time}",
+  "dateAtTime": "{date} على الساعة\u00a0{time}",
   "bookingCancel": "إلغاء الحجز",
   "bookingCancelTitle": "إلغاء هذا الحجز؟",
   "bookingCancelFree": "الإلغاء مجاني.",

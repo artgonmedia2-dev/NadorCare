@@ -56,7 +56,7 @@ class NcDetailHeader extends StatelessWidget {
                 ),
                 if (subtitle != null) ...<Widget>[
                   const SizedBox(height: NcSpacing.xs),
-                  Text(subtitle!, style: textTheme.bodyMedium?.copyWith(color: NcColors.textMuted)),
+                  Text(ncIsolateLines(context, subtitle!), style: textTheme.bodyMedium?.copyWith(color: NcColors.textMuted)),
                 ],
                 if (badge != null) ...<Widget>[const SizedBox(height: NcSpacing.sm + 2), badge!],
               ],
@@ -147,7 +147,7 @@ class NcTimeline extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 SizedBox(
-                  width: 28,
+                  width: 32,
                   child: Column(
                     children: <Widget>[
                       _Dot(done: index < current, active: index == current),
@@ -162,7 +162,7 @@ class NcTimeline extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: NcSpacing.sm + 4),
+                const SizedBox(width: NcSpacing.sm + 2),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(top: 2, bottom: NcSpacing.md),

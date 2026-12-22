@@ -572,7 +572,7 @@ class NcLocalizationsAr extends NcLocalizations {
 
   @override
   String dateAtTime(String date, String time) {
-    return '$date على الساعة $time';
+    return '$date على الساعة $time';
   }
 
   @override

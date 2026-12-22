@@ -72,7 +72,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <ClockIcon size={18} />
                   {t.heroAvailability}
                 </p>
-                <div className="hero-actions">
+                <div className="hero-actions" data-contact-actions>
                   {phone && (
                     <a className="button button-primary button-large" href={`tel:${phone}`}>
                       <PhoneIcon />

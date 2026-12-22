@@ -1147,7 +1147,7 @@ abstract class NcLocalizations {
   /// No description provided for @dateAtTime.
   ///
   /// In fr, this message translates to:
-  /// **'{date} à {time}'**
+  /// **'{date} à {time}'**
   String dateAtTime(String date, String time);
 
   /// No description provided for @bookingCancel.

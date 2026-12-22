@@ -184,7 +184,7 @@
   "statusDisputed": "En cours d'examen",
   "bookingReference": "Demande {reference}",
   "@bookingReference": { "placeholders": { "reference": { "type": "String" } } },
-  "dateAtTime": "{date} à {time}",
+  "dateAtTime": "{date} à\u00a0{time}",
   "@dateAtTime": { "placeholders": { "date": { "type": "String" }, "time": { "type": "String" } } },
   "bookingCancel": "Annuler la réservation",
   "bookingCancelTitle": "Annuler cette réservation ?",

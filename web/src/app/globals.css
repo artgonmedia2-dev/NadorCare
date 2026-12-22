@@ -250,6 +250,10 @@ a {
   transition: background-color 150ms ease;
 }
 
+.nav-link svg {
+  margin-inline-end: 0.5rem;
+}
+
 .nav-link:hover {
   background: var(--card-muted);
 }
@@ -1156,6 +1160,17 @@ fieldset {
   min-height: 48px;
   padding: 0.5rem 1rem;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+}
+
+.contact-bar.is-doubled {
+  visibility: hidden;
+}
+
+/* Grand écran : le numéro est déjà dans l'en-tête, qui reste visible ; WhatsApp suffit. */
+@media (min-width: 900px) {
+  .contact-bar a[href^='tel:'] {
+    display: none;
+  }
 }
 
 .narrow {

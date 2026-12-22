@@ -11,6 +11,11 @@ export function formatDirhams(centimes: number, locale: Locale, unit: string): s
   return `${amount} ${unit}`;
 }
 
+/** Numéro marocain espacé : « +212 6 12 34 56 78 ». Tout autre numéro est rendu tel quel. */
+export function formatPhone(phone: string): string {
+  return phone.replace(/^\+212(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, '+212 $1 $2 $3 $4 $5');
+}
+
 /** Date `AAAA-MM-JJ` en toutes lettres. La date est celle de Nador, sans conversion de fuseau. */
 export function longDate(isoDate: string, locale: Locale): string {
   const [year, month, day] = isoDate.slice(0, 10).split('-').map(Number);

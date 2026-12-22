@@ -55,6 +55,7 @@ class _NadorCareAppState extends ConsumerState<NadorCareApp> {
   @override
   void initState() {
     super.initState();
+    useLatinDigitsInArabic();
 
     _router = GoRouter(
       initialLocation: NcRoutes.splash,

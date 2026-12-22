@@ -309,7 +309,6 @@ class _ProHomeScreenState extends ConsumerState<ProHomeScreen> {
                 value: '${confirmed.length}',
                 label: l10n.proStatUpcoming,
                 icon: Icons.event_available_outlined,
-                tone: NcBadgeTone.info,
               ),
             ],
           ),
@@ -327,9 +326,8 @@ class _ProHomeScreenState extends ConsumerState<ProHomeScreen> {
               onTap: () => context.push(routeMission(mission.id)),
             ),
         ],
-        // Les missions à confirmer d'abord ; l'activité ensuite, avant la liste des missions.
+        // Le travail d'abord : à confirmer, puis les missions. L'activité, qu'on consulte, vient après.
         const SizedBox(height: NcSpacing.md),
-        const ActivityCard(),
         NcSectionTitle(l10n.proMissionsTitle),
         // Pendant un rechargement, la liste déjà affichée reste en place : pas de clignotement.
         if (missionList != null && confirmed.isEmpty)
@@ -350,6 +348,7 @@ class _ProHomeScreenState extends ConsumerState<ProHomeScreen> {
         else
           const Center(child: CircularProgressIndicator()),
         const SizedBox(height: NcSpacing.md),
+        const ActivityCard(),
         NcSectionTitle(l10n.homeQuickActions),
         // Des lignes plutôt que des tuiles : les libellés sont longs.
         NcFeedRow(
@@ -363,7 +362,6 @@ class _ProHomeScreenState extends ConsumerState<ProHomeScreen> {
         NcFeedRow(
           key: const ValueKey<String>('home-unavailability'),
           icon: Icons.event_busy_outlined,
-          tone: NcBadgeTone.progress,
           title: l10n.planningReportUnavailability,
           trailing: chevron,
           onTap: () => context.push(routeUnavailability),
@@ -371,7 +369,6 @@ class _ProHomeScreenState extends ConsumerState<ProHomeScreen> {
         NcFeedRow(
           key: const ValueKey<String>('home-propose-week'),
           icon: Icons.edit_calendar_outlined,
-          tone: NcBadgeTone.info,
           title: l10n.planningProposeWeek,
           trailing: chevron,
           onTap: () => context.push(routeProposeWeek),

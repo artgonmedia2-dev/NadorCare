@@ -570,7 +570,7 @@ class NcLocalizationsEn extends NcLocalizations {
 
   @override
   String dateAtTime(String date, String time) {
-    return '$date at $time';
+    return '$date at $time';
   }
 
   @override

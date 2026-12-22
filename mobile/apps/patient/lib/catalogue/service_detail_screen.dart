@@ -70,7 +70,6 @@ class ServiceDetailScreen extends ConsumerWidget {
               value: l10n.serviceDuration(service.durationMinutes),
               label: l10n.serviceDurationLabel,
               icon: Icons.schedule,
-              tone: NcBadgeTone.info,
             ),
             NcStatTile(
               value: l10n.priceDirhams(formatDirhams(service.priceAmount, language)),

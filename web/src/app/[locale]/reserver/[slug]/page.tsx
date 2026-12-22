@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 
 import { BookingWizard } from '@/components/BookingWizard';
-import { CategoryIcon } from '@/components/icons';
+import { CategoryIcon, ChatIcon, PhoneIcon } from '@/components/icons';
 import { contact } from '@/content/agency';
 import { isLocale } from '@/i18n/config';
 import { fill, getDictionary } from '@/i18n/dictionary';
@@ -45,28 +46,30 @@ export default async function BookingPage({ params }: Props) {
       <div className="container booking-grid">
         <div className="card wizard-card">
           {isDemo() ? (
-            <div role="status">
+            <div className="booking-contact">
               <h1>{t.demoBookingClosed}</h1>
               <p className="lead">{t.demoBookingHint}</p>
-              <div className="hero-actions">
+              <div className="hero-actions" data-contact-actions>
                 {whatsapp && (
                   <a
                     className="button button-primary"
                     href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(fill(t.whatsappMessage, { service: service.name }))}`}
                     rel="noopener noreferrer"
                   >
+                    <ChatIcon />
                     {t.whatsappBook}
                   </a>
                 )}
                 {phone && (
                   <a className="button button-secondary" href={`tel:${phone}`}>
+                    <PhoneIcon />
                     {t.callUs}
                   </a>
                 )}
-                <a className="button button-secondary" href={`/${locale}/soins/${service.slug}`}>
-                  {t.seeServiceSheet}
-                </a>
               </div>
+              <Link className="text-link" href={`/${locale}/soins/${service.slug}`}>
+                {t.seeServiceSheet}
+              </Link>
             </div>
           ) : (
             <BookingWizard locale={locale} t={t} service={service} evening={evening} />

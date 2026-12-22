@@ -1149,13 +1149,13 @@ void main() {
 
       final header = tester.widget<NcProfileHeader>(byName('profile-header'));
       expect(header.name, 'Samira');
-      expect(header.phone, '+212600000101');
+      expect(header.phone, '+212 6 00 00 01 01');
       expect(header.caption, 'Infirmier');
       expect(find.text(fr.profileVerified), findsOneWidget);
       expect(find.text('Nador centre, Selouane'), findsOneWidget);
       expect(find.text('AE-2020-114'), findsOneWidget);
       // Le numéro s'affiche toujours de gauche à droite.
-      expect(tester.widget<Text>(find.text('+212600000101')).textDirection, TextDirection.ltr);
+      expect(tester.widget<Text>(find.text('+212 6 00 00 01 01')).textDirection, TextDirection.ltr);
 
       await tapAndSettle(tester, byName('profile-settings'));
       expect(byName('name-field'), findsOneWidget);

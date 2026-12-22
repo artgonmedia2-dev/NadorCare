@@ -174,7 +174,7 @@
   "statusCancelled": "Cancelled",
   "statusDisputed": "Under review",
   "bookingReference": "Request {reference}",
-  "dateAtTime": "{date} at {time}",
+  "dateAtTime": "{date} at\u00a0{time}",
   "bookingCancel": "Cancel the booking",
   "bookingCancelTitle": "Cancel this booking?",
   "bookingCancelFree": "Cancellation is free.",

@@ -5,7 +5,7 @@ import 'nc_spacing.dart';
 import 'nc_surface.dart';
 
 /// Bandeau d'accueil : un surtitre, un titre, un texte, une action, puis quelques engagements
-/// cochés. Fond teal dégradé, traversé d'un tracé de pouls discret (refonte du 2026-11-24).
+/// cochés. Fond teal uni, souligné au pied par le tracé de pouls du logo, qui ne croise aucun texte.
 class NcHeroCard extends StatelessWidget {
   const NcHeroCard({
     required this.title,
@@ -16,7 +16,7 @@ class NcHeroCard extends StatelessWidget {
     super.key,
   });
 
-  /// Lieu ou contexte, dans une pastille au-dessus du titre.
+  /// Lieu ou contexte, en une ligne discrète au-dessus du titre.
   final String? eyebrow;
   final String title;
   final String? body;
@@ -50,14 +50,8 @@ class NcHeroCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: NcSpacing.lg),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(_radius),
-        gradient: const LinearGradient(
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-          colors: <Color>[NcColors.primary, NcColors.primaryDeep],
-        ),
-        boxShadow: <BoxShadow>[
-          BoxShadow(color: NcColors.primary.withValues(alpha: 0.28), blurRadius: 24, offset: const Offset(0, 10)),
-        ],
+        color: NcColors.primaryStrong,
+        boxShadow: ncCardShadow,
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(_radius),
@@ -65,36 +59,24 @@ class NcHeroCard extends StatelessWidget {
           children: <Widget>[
             const Positioned.fill(child: ExcludeSemantics(child: CustomPaint(painter: _PulsePainter()))),
             Padding(
-              padding: const EdgeInsets.all(NcSpacing.lg - 4),
+              padding: const EdgeInsets.fromLTRB(NcSpacing.lg - 4, NcSpacing.lg - 4, NcSpacing.lg - 4, _pulseSpace),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   if (eyebrow != null) ...<Widget>[
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: NcSpacing.sm + 4, vertical: NcSpacing.xs + 2),
-                      decoration: BoxDecoration(
-                        color: onHero.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          const Icon(Icons.place_outlined, size: 16, color: onHero),
-                          const SizedBox(width: NcSpacing.xs + 2),
-                          Flexible(
-                            child: Text(
-                              eyebrow!,
-                              style: textTheme.bodyMedium?.copyWith(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                color: onHero,
-                              ),
-                            ),
+                    Row(
+                      children: <Widget>[
+                        const Icon(Icons.place_outlined, size: 16, color: onHero),
+                        const SizedBox(width: NcSpacing.xs + 2),
+                        Expanded(
+                          child: Text(
+                            eyebrow!,
+                            style: textTheme.bodyMedium?.copyWith(fontSize: 14, color: onHero.withValues(alpha: 0.9)),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: NcSpacing.md),
+                    const SizedBox(height: NcSpacing.sm),
                   ],
                   Semantics(
                     header: true,
@@ -144,38 +126,33 @@ class NcHeroCard extends StatelessWidget {
   }
 }
 
-/// Tracé de pouls, très pâle, dans le haut du bandeau.
+/// Hauteur laissée libre au pied d'un bandeau, pour le tracé de pouls.
+const double _pulseSpace = 44;
+
+/// Tracé de pouls, pâle, dans l'espace libre au pied du bandeau.
 class _PulsePainter extends CustomPainter {
   const _PulsePainter();
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = NcColors.card.withValues(alpha: 0.16)
+      ..color = NcColors.card.withValues(alpha: 0.3)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.5
+      ..strokeWidth = 2
       ..strokeJoin = StrokeJoin.round
       ..strokeCap = StrokeCap.round;
 
-    // Au pied du bandeau, sous les engagements : il ne traverse aucun texte.
     final y = size.height - 16;
     final w = size.width;
     final path = Path()
       ..moveTo(0, y)
-      ..lineTo(w * 0.62, y)
-      ..lineTo(w * 0.66, y - 8)
-      ..lineTo(w * 0.70, y + 8)
-      ..lineTo(w * 0.75, y - 22)
-      ..lineTo(w * 0.79, y + 6)
-      ..lineTo(w * 0.82, y)
+      ..lineTo(w * 0.72, y)
+      ..lineTo(w * 0.74, y - 6)
+      ..lineTo(w * 0.77, y + 8)
+      ..lineTo(w * 0.80, y - 16)
+      ..lineTo(w * 0.83, y)
       ..lineTo(w, y);
     canvas.drawPath(path, paint);
-
-    // Deux cercles très clairs, pour donner du relief au coin.
-    final glow = Paint()..color = NcColors.card.withValues(alpha: 0.06);
-    canvas
-      ..drawCircle(Offset(w * 0.95, size.height * 0.95), size.width * 0.32, glow)
-      ..drawCircle(Offset(w * 0.98, size.height * 0.98), size.width * 0.18, glow);
   }
 
   @override
@@ -190,7 +167,7 @@ class NcProfileTag {
   final IconData icon;
 }
 
-/// En-tête d'un profil : fond teal dégradé, grand avatar cerclé de blanc, nom, ligne discrète,
+/// En-tête d'un profil : fond teal uni, grand avatar cerclé de blanc, nom, ligne discrète,
 /// numéro de téléphone (toujours de gauche à droite) et quelques étiquettes.
 class NcProfileHeader extends StatelessWidget {
   const NcProfileHeader({
@@ -227,16 +204,8 @@ class NcProfileHeader extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: NcSpacing.lg),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(_radius),
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-          colors: deep
-              ? const <Color>[NcColors.primaryStrong, NcColors.primaryDeep]
-              : const <Color>[NcColors.primary, NcColors.primaryDeep],
-        ),
-        boxShadow: <BoxShadow>[
-          BoxShadow(color: NcColors.primary.withValues(alpha: 0.24), blurRadius: 24, offset: const Offset(0, 10)),
-        ],
+        color: deep ? NcColors.primaryDeep : NcColors.primaryStrong,
+        boxShadow: ncCardShadow,
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(_radius),
@@ -244,7 +213,7 @@ class NcProfileHeader extends StatelessWidget {
           children: <Widget>[
             const Positioned.fill(child: ExcludeSemantics(child: CustomPaint(painter: _PulsePainter()))),
             Padding(
-              padding: const EdgeInsets.fromLTRB(NcSpacing.lg - 4, NcSpacing.lg, NcSpacing.lg - 4, NcSpacing.lg + 8),
+              padding: const EdgeInsets.fromLTRB(NcSpacing.lg - 4, NcSpacing.lg - 4, NcSpacing.lg - 4, _pulseSpace),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[

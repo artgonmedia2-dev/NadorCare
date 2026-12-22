@@ -80,7 +80,7 @@
   "servicePriceNote": "Le prix peut être majoré la nuit, les jours fériés et selon la distance.",
   "serviceProvidedBy": "Réalisé par : {profession}",
   "stepProgress": "Étape {current} sur {total}",
-  "dateAtTime": "{date} à {time}",
+  "dateAtTime": "{date} à {time}",
   "homeCatalogue": "Nos soins",
   "catalogueEmpty": "Aucun soin n'est proposé pour le moment.",
   "logout": "Se déconnecter",
