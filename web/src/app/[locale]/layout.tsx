@@ -1,7 +1,8 @@
 import { AdsTag } from '@/components/AdsTag';
 import { contact, googleProfileUrl, openingHours, servedTowns } from '@/content/agency';
 import type { Metadata, Viewport } from 'next';
-import { Figtree, Noto_Sans, Noto_Sans_Arabic } from 'next/font/google';
+import { Figtree, Noto_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
@@ -26,11 +27,19 @@ import '../home.css';
 // Polices servies par le site lui-même (aucun appel à un serveur tiers pour le visiteur).
 const heading = Figtree({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-heading', display: 'swap' });
 const body = Noto_Sans({ subsets: ['latin'], weight: ['400', '600', '700'], variable: '--font-body', display: 'swap' });
-const arabic = Noto_Sans_Arabic({
-  subsets: ['arabic'],
-  weight: ['400', '600', '700'],
+// Police arabe réduite aux lettres utiles (50 Ko au lieu de 166) et jamais préchargée : cette mise en
+// page sert aussi le français et l'anglais, qui n'en ont pas besoin. Commande dans web/README.md.
+const arabic = localFont({
+  src: [
+    { path: '../../fonts/NotoSansArabic-Regular.woff', weight: '400' },
+    { path: '../../fonts/NotoSansArabic-SemiBold.woff', weight: '600' },
+    { path: '../../fonts/NotoSansArabic-Bold.woff', weight: '700' },
+  ],
   variable: '--font-arabic',
   display: 'swap',
+  preload: false,
+  // Sans Arial de secours : il prendrait les chiffres et le latin avant Noto Sans.
+  adjustFontFallback: false,
 });
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
