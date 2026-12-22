@@ -35,7 +35,7 @@ export function Faq({
   if (prices.length > 0) {
     items.push({
       question: t.faqPriceQ,
-      answer: fill(t.faqPriceA, { price: isolateLtr(formatDirhams(Math.min(...prices), locale, t.currencyUnit)) }),
+      answer: fill(t.faqPriceA, { price: formatDirhams(Math.min(...prices), locale, t.currencyUnit) }),
     });
   }
 
@@ -46,9 +46,7 @@ export function Faq({
       answer: fill(t.eveningNote, {
         start: isolateLtr(evening.starts_at),
         end: isolateLtr(evening.ends_at),
-        amount: isolateLtr(
-          evening.mode === 'percent' ? `${evening.value} %` : formatDirhams(evening.value, locale, t.currencyUnit),
-        ),
+        amount: evening.mode === 'percent' ? isolateLtr(`${evening.value} %`) : formatDirhams(evening.value, locale, t.currencyUnit),
       }),
     });
   }

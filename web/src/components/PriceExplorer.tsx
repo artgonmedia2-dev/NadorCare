@@ -117,7 +117,7 @@ export function PriceExplorer({ locale, t, categories, services, evening }: Prop
             {fill(t.eveningNote, {
               start: isolateLtr(evening.starts_at),
               end: isolateLtr(evening.ends_at),
-              amount: isolateLtr(evening.mode === 'percent' ? `${evening.value} %` : money(evening.value)),
+              amount: evening.mode === 'percent' ? isolateLtr(`${evening.value} %`) : money(evening.value),
             })}
           </p>
         </div>
@@ -142,7 +142,7 @@ export function PriceExplorer({ locale, t, categories, services, evening }: Prop
                   <span>{service.category.name}</span>
                   <span className="price-row-duration">
                     <ClockIcon size={16} />
-                    <span className="ltr">{fill(t.serviceDuration, { minutes: service.duration_minutes })}</span>
+                    <span className="amount">{fill(t.serviceDuration, { minutes: service.duration_minutes })}</span>
                   </span>
                   {service.requires_prescription && (
                     <span className="badge">
@@ -152,7 +152,7 @@ export function PriceExplorer({ locale, t, categories, services, evening }: Prop
                   )}
                 </p>
               </div>
-              <p className="price-row-amount ltr">{money(priceOf(service))}</p>
+              <p className="price-row-amount amount">{money(priceOf(service))}</p>
               <Link className="button button-text" href={`/${locale}/reserver/${service.slug}`}>
                 {t.bookShort}
               </Link>

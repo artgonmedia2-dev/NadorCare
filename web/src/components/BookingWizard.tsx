@@ -983,7 +983,7 @@ export function BookingWizard({ locale, t, service, evening = null }: Props) {
                 <div key={part} className="slot-group">
                   <p className="slot-group-head">
                     <span>{{ morning: t.slotMorning, afternoon: t.slotAfternoon, evening: t.slotEvening }[part]}</span>
-                    {extra && <span className="slot-extra ltr">{extra}</span>}
+                    {extra && <span className="slot-extra amount">{extra}</span>}
                   </p>
                   <div className="slot-grid">
                     {slots.map((slot) => (
@@ -1073,17 +1073,17 @@ export function BookingWizard({ locale, t, service, evening = null }: Props) {
             <>
               <p className="price-line">
                 <span>{t.summaryBasePrice}</span>
-                <span className="ltr">{money(quote.base)}</span>
+                <span className="amount">{money(quote.base)}</span>
               </p>
               {quote.surcharges.map((line) => (
                 <p key={line.label} className="price-line">
                   <span>{line.label}</span>
-                  <span className="ltr">+ {money(line.amount)}</span>
+                  <span className="amount">+ {money(line.amount)}</span>
                 </p>
               ))}
               <p className="price-line price-total">
                 <span>{t.summaryTotal}</span>
-                <span className="ltr">{money(quote.total)}</span>
+                <span className="amount">{money(quote.total)}</span>
               </p>
             </>
           )}

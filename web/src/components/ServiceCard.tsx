@@ -20,7 +20,7 @@ export function ServiceRow({ service, locale, t }: { service: CareService; local
           <span className="price-row-meta">
             <span className="price-row-duration">
               <ClockIcon size={16} />
-              <span className="ltr">{fill(t.serviceDuration, { minutes: service.duration_minutes })}</span>
+              <span className="amount">{fill(t.serviceDuration, { minutes: service.duration_minutes })}</span>
             </span>
             {service.requires_prescription && (
               <span className="badge">
@@ -31,7 +31,7 @@ export function ServiceRow({ service, locale, t }: { service: CareService; local
           </span>
         </span>
         <span className="service-row-price">
-          <span className="ltr">{formatDirhams(service.price.amount, locale, t.currencyUnit)}</span>
+          <span className="amount">{formatDirhams(service.price.amount, locale, t.currencyUnit)}</span>
           <ArrowIcon size={18} />
         </span>
       </Link>

@@ -184,6 +184,11 @@ a {
   unicode-bidi: isolate;
 }
 
+/* Montant ou durée : le nombre puis l'unité, dans le sens de la langue (« 500 درهم »). */
+.amount {
+  unicode-bidi: isolate;
+}
+
 /* La flèche « suivant » pointe dans le sens de lecture. */
 [dir='rtl'] .icon-forward {
   transform: scaleX(-1);

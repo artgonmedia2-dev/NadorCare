@@ -7,7 +7,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { ServiceRow } from '@/components/ServiceCard';
 import { servedTowns } from '@/content/agency';
 import { isLocale } from '@/i18n/config';
-import { fill, getDictionary, isolateLtr } from '@/i18n/dictionary';
+import { fill, getDictionary } from '@/i18n/dictionary';
 import { formatDirhams } from '@/lib/format';
 import { absoluteUrl, dirhams, organizationId, pageMetadata } from '@/lib/seo';
 import { fetchPublic } from '@/lib/server-api';
@@ -59,7 +59,7 @@ export default async function ServicePage({ params }: Props) {
 
   // Questions tirées des données du soin : chaque réponse se lit seule et ne dit que ce qui est vrai.
   const questions: { question: string; answer: string }[] = [
-    { question: t.serviceFaqPriceQ, answer: fill(t.serviceFaqPriceA, { price: isolateLtr(price) }) },
+    { question: t.serviceFaqPriceQ, answer: fill(t.serviceFaqPriceA, { price }) },
     ...(service.professional_category
       ? [{ question: t.serviceFaqWhoQ, answer: fill(t.serviceFaqWhoA, { profession: service.professional_category }) }]
       : []),
@@ -133,7 +133,7 @@ export default async function ServicePage({ params }: Props) {
               {fill(t.serviceSummary, {
                 service: service.name,
                 minutes: service.duration_minutes,
-                price: isolateLtr(price),
+                price,
               })}
             </p>
           )}
@@ -158,12 +158,12 @@ export default async function ServicePage({ params }: Props) {
               <ClockIcon size={20} />
               {t.serviceDurationLabel}
             </dt>
-            <dd className="ltr">{fill(t.serviceDuration, { minutes: service.duration_minutes })}</dd>
+            <dd className="amount">{fill(t.serviceDuration, { minutes: service.duration_minutes })}</dd>
             <dt>
               <CashIcon size={20} />
               {t.servicePriceLabel}
             </dt>
-            <dd className="ltr price">{price}</dd>
+            <dd className="amount price">{price}</dd>
           </dl>
           <p className="muted small">{t.servicePriceNote}</p>
           {service.delivery_mode === 'remote' ? (
@@ -187,7 +187,7 @@ export default async function ServicePage({ params }: Props) {
         <div className="mobile-book-bar">
           <p>
             <span className="muted small">{t.servicePriceLabel}</span>
-            <strong className="ltr">{price}</strong>
+            <strong className="amount">{price}</strong>
           </p>
           <Link className="button button-primary" href={`/${locale}/reserver/${service.slug}`}>
             {t.bookService}

@@ -195,9 +195,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       <span className="offer-foot">
                         <span className="offer-duration">
                           <ClockIcon size={18} />
-                          <span className="ltr">{fill(t.serviceDuration, { minutes: service.duration_minutes })}</span>
+                          <span className="amount">{fill(t.serviceDuration, { minutes: service.duration_minutes })}</span>
                         </span>
-                        <span className="offer-price ltr">
+                        <span className="offer-price amount">
                           {formatDirhams(service.price.amount, locale, t.currencyUnit)}
                         </span>
                       </span>

@@ -89,9 +89,9 @@ export default async function BookingPage({ params }: Props) {
           </div>
           <dl className="facts">
             <dt>{t.serviceDurationLabel}</dt>
-            <dd className="ltr">{fill(t.serviceDuration, { minutes: service.duration_minutes })}</dd>
+            <dd className="amount">{fill(t.serviceDuration, { minutes: service.duration_minutes })}</dd>
             <dt>{t.servicePriceLabel}</dt>
-            <dd className="ltr">{formatDirhams(service.price.amount, locale, t.currencyUnit)}</dd>
+            <dd className="amount">{formatDirhams(service.price.amount, locale, t.currencyUnit)}</dd>
           </dl>
           <p className="muted small">{t.servicePriceNote}</p>
         </aside>

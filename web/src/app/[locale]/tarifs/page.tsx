@@ -115,7 +115,7 @@ export default async function PricesPage({ params }: Props) {
                               —
                             </span>
                           ) : (
-                            <span className="ltr">{formatDirhams(price, locale, t.currencyUnit)}</span>
+                            <span className="amount">{formatDirhams(price, locale, t.currencyUnit)}</span>
                           )}
                         </td>
                       );
