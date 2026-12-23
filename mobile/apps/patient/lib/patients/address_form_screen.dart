@@ -97,6 +97,13 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
     }
   }
 
+  /// Une valeur corrigée n'est plus une erreur : le message part dès la saisie.
+  void _clearError(String field) {
+    if (_fieldErrors[field] != null) {
+      setState(() => _fieldErrors = <String, String?>{..._fieldErrors}..remove(field));
+    }
+  }
+
   Future<void> _save() async {
     final l10n = context.l10n;
     final position = _position;
@@ -230,6 +237,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
           child: TextField(
             key: const ValueKey<String>('address-label-field'),
             controller: _label,
+            onChanged: (_) => _clearError('label'),
             textCapitalization: TextCapitalization.sentences,
             textInputAction: TextInputAction.next,
             decoration: InputDecoration(
@@ -244,6 +252,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
           child: TextField(
             key: const ValueKey<String>('address-line-field'),
             controller: _line,
+            onChanged: (_) => _clearError('line'),
             minLines: 1,
             maxLines: 3,
             textCapitalization: TextCapitalization.sentences,
@@ -259,6 +268,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
           child: TextField(
             key: const ValueKey<String>('access-notes-field'),
             controller: _accessNotes,
+            onChanged: (_) => _clearError('access_notes'),
             minLines: 2,
             maxLines: 4,
             maxLength: 500,

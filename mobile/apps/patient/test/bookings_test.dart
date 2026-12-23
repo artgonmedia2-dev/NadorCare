@@ -131,6 +131,7 @@ class FakePatientsApi implements PatientsApi {
 /// Imite le serveur de réservation.
 class FakeBookingsApi implements BookingsApi {
   bool immediateAvailable = false;
+  bool todayOver = false;
   List<PriceLine> surcharges = const <PriceLine>[];
   ApiFailure? createFailure;
   int feeIfCancelledNow = 0;
@@ -196,6 +197,9 @@ class FakeBookingsApi implements BookingsApi {
 
   @override
   Future<BookingDay> slots({required String serviceId, required String date}) async {
+    if (todayOver && date == apiDate(DateTime.now())) {
+      return BookingDay(slots: const <BookingSlot>[], immediateAvailable: false);
+    }
     return BookingDay(
       slots: <BookingSlot>[
         BookingSlot.fromIso('${date}T09:30:00+01:00'),
@@ -487,6 +491,19 @@ void main() {
       expect(env.bookings.created.single.addressId, 'A-new');
     });
   }
+
+  testWidgets('le soir, les créneaux s ouvrent sur demain, et aujourd hui reste consultable', (tester) async {
+    final env = Env()..bookings.todayOver = true;
+    await env.pump(tester);
+    await openService(tester, 'pansement');
+    await tapAndSettle(tester, find.text(fr.bookService));
+    await tapAndSettle(tester, find.text(fr.continueButton));
+    await tapAndSettle(tester, find.text(fr.continueButton));
+
+    expect(find.text('09:30'), findsOneWidget);
+    await tapAndSettle(tester, byName('booking-day-${apiDate(DateTime.now())}'));
+    expect(find.text(fr.slotNone), findsOneWidget);
+  });
 
   testWidgets('« dès que possible » est proposé quand le service est ouvert', (tester) async {
     final env = Env()..bookings.immediateAvailable = true;

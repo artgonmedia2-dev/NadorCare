@@ -106,6 +106,14 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
     );
     if (picked != null && mounted) {
       setState(() => _birthDate = picked);
+      _clearError('birth_date');
+    }
+  }
+
+  /// Une valeur corrigée n'est plus une erreur : le message part dès la saisie.
+  void _clearError(String field) {
+    if (_fieldErrors[field] != null) {
+      setState(() => _fieldErrors = <String, String?>{..._fieldErrors}..remove(field));
     }
   }
 
@@ -260,7 +268,10 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
         NcChoiceList<PatientRelationship>(
           keyPrefix: 'relationship',
           selected: _relationship,
-          onSelected: (value) => setState(() => _relationship = value),
+          onSelected: (value) {
+            setState(() => _relationship = value);
+            _clearError('relationship');
+          },
           choices: <NcChoice<PatientRelationship>>[
             for (final relationship in PatientRelationship.values)
               NcChoice<PatientRelationship>(
@@ -284,6 +295,7 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
           child: TextField(
             key: const ValueKey<String>('first-name-field'),
             controller: _firstName,
+            onChanged: (_) => _clearError('first_name'),
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.next,
             autofillHints: const <String>[AutofillHints.givenName],
@@ -296,6 +308,7 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
           child: TextField(
             key: const ValueKey<String>('last-name-field'),
             controller: _lastName,
+            onChanged: (_) => _clearError('last_name'),
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.done,
             autofillHints: const <String>[AutofillHints.familyName],
@@ -334,6 +347,7 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
           child: TextField(
             key: const ValueKey<String>('patient-phone-field'),
             controller: _phone,
+            onChanged: (_) => _clearError('phone'),
             keyboardType: TextInputType.phone,
             decoration: InputDecoration(errorText: _fieldErrors['phone'], hintText: l10n.phoneHint),
           ),
@@ -343,6 +357,7 @@ class _ProfileFormScreenState extends ConsumerState<ProfileFormScreen> {
         TextField(
           key: const ValueKey<String>('care-notes-field'),
           controller: _careNotes,
+          onChanged: (_) => _clearError('care_notes'),
           minLines: 3,
           maxLines: 6,
           maxLength: 2000,

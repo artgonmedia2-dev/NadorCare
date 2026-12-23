@@ -238,6 +238,10 @@ void main() {
 
       expect(find.text(fr.fieldRequired), findsNWidgets(3));
       expect(api.profiles, isEmpty);
+
+      await tester.enterText(byName('first-name-field'), 'Aïcha');
+      await tapAndSettle(tester, byName('relationship-PatientRelationship.parent'));
+      expect(find.text(fr.fieldRequired), findsOneWidget, reason: 'seul le nom manque encore');
     });
 
     testWidgets('une erreur plus haut que l écran est amenée sous les yeux', (tester) async {

@@ -35,6 +35,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
   String? _profileId;
   String? _addressId;
   DateTime _day = DateTime.now();
+  bool _dayPicked = false;
 
   /// `'asap'`, ou le début du créneau choisi.
   String? _slotChoice;
@@ -309,6 +310,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
   void _setDay(DateTime day) {
     setState(() {
       _day = day;
+      _dayPicked = true;
       _slotChoice = null;
       _slot = null;
       _error = null;
@@ -427,6 +429,14 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     final loaded = day.value;
     final isToday = apiDate(_day) == apiDate(DateTime.now());
     final today = DateTime.now();
+    // Le soir, il ne reste rien aujourd'hui : on ouvre sur demain, sauf si le jour a été choisi.
+    if (isToday && !_dayPicked && loaded != null && loaded.slots.isEmpty && !loaded.immediateAvailable) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !_dayPicked) {
+          _setDay(DateTime(today.year, today.month, today.day + 1));
+        }
+      });
+    }
     final strip = <DateTime>[
       for (var offset = 0; offset < _stripDays; offset++) DateTime(today.year, today.month, today.day + offset),
     ];
