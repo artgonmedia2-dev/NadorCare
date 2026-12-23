@@ -39,7 +39,7 @@ class JoinTeleconsultation
 
         $isBooker = $booking->user_id === $actor->getKey();
         $isProfessional = $booking->professional_id !== null
-            && $booking->professional_id === $actor->professional()->value('id');
+            && $booking->professional_id === $actor->caregiverId();
 
         if (! $isBooker && ! $isProfessional) {
             throw new ApiException('forbidden', 403);

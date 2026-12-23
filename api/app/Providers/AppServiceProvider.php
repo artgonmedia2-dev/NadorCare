@@ -15,6 +15,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Sanctum\PersonalAccessToken;
+use Laravel\Sanctum\Sanctum;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -30,6 +32,11 @@ class AppServiceProvider extends ServiceProvider
     {
         // Hors production, remplir un attribut absent de $fillable lève une erreur au lieu d'être ignoré.
         Model::preventSilentlyDiscardingAttributes(! app()->isProduction());
+
+        // Un compte suspendu perd l'accès tout de suite, sans attendre l'expiration de son jeton.
+        Sanctum::authenticateAccessTokensUsing(
+            fn (PersonalAccessToken $token, bool $valid) => $valid && $token->tokenable instanceof User && $token->tokenable->isActive(),
+        );
 
         $this->configureRateLimiting();
         $this->configureApiDocumentation();

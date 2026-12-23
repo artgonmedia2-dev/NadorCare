@@ -3,6 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Enums\Role;
+use App\Enums\UserStatus;
 use App\Exceptions\ApiException;
 use App\Models\Consent;
 use App\Models\OtpCode;
@@ -286,6 +287,18 @@ class OtpLoginTest extends TestCase
         $this->verify(['code' => $this->otpSentTo(self::PHONE)])
             ->assertStatus(403)
             ->assertJsonPath('code', 'account_suspended');
+    }
+
+    public function test_an_open_session_stops_as_soon_as_the_account_is_suspended(): void
+    {
+        $user = User::factory()->create(['phone' => self::PHONE]);
+        $headers = ['Authorization' => 'Bearer '.$user->createToken('test', ['app:patient'])->plainTextToken];
+        $this->getJson('/api/v1/me', $headers)->assertOk();
+
+        $user->update(['status' => UserStatus::Suspended]);
+        $this->app['auth']->forgetGuards();
+
+        $this->getJson('/api/v1/me', $headers)->assertStatus(401)->assertJsonPath('code', 'unauthenticated');
     }
 
     public function test_the_static_code_is_ignored_in_production(): void

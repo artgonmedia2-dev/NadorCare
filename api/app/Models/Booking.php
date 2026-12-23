@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\BookingStatus;
+use App\Enums\VerificationStatus;
 use Database\Factories\BookingFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -144,8 +145,18 @@ class Booking extends Model
     }
 
     /**
+     * Le soignant a été suspendu depuis l'affectation : il n'a plus accès à la mission.
+     */
+    public function caregiverSuspended(): bool
+    {
+        return in_array($this->status, BookingStatus::activeMission(), true)
+            && $this->professional?->verification_status === VerificationStatus::Suspended;
+    }
+
+    /**
      * Réservations qui demandent une action de la coordination sur l'affectation : rendues par
-     * un soignant indisponible, ou restées sans confirmation après le délai.
+     * un soignant indisponible, restées sans confirmation après le délai, ou tenues par un
+     * soignant suspendu.
      *
      * @param  Builder<Booking>  $query
      */
@@ -168,7 +179,11 @@ class Booking extends Model
             ->orWhere(fn (Builder $overdue) => $overdue
                 ->where('status', BookingStatus::Assigned)
                 ->whereNull('assignment_confirmed_at')
-                ->where('assignment_confirm_by', '<', now())));
+                ->where('assignment_confirm_by', '<', now()))
+            ->orWhere(fn (Builder $suspended) => $suspended
+                ->whereIn('status', BookingStatus::activeMission())
+                ->whereHas('professional', fn (Builder $professional) => $professional
+                    ->where('verification_status', VerificationStatus::Suspended))));
     }
 
     /**

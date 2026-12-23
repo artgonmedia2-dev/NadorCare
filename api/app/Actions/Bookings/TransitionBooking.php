@@ -89,7 +89,7 @@ class TransitionBooking
     private function actorMay(User $actor, Booking $booking, BookingStatus $from, BookingStatus $target): bool
     {
         $isBooker = $booking->user_id === $actor->getKey();
-        $actorProfessionalId = $actor->professional()->value('id');
+        $actorProfessionalId = $actor->caregiverId();
         $isAssignedProfessional = $booking->professional_id !== null
             && $booking->professional_id === $actorProfessionalId;
 

@@ -7,6 +7,7 @@ use App\Actions\Interventions\WriteReport;
 use App\Actions\Teleconsultation\JoinTeleconsultation;
 use App\Enums\AccessAction;
 use App\Enums\BookingStatus;
+use App\Enums\VerificationStatus;
 use App\Exceptions\ApiException;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Api\V1\InterventionResource;
@@ -299,6 +300,11 @@ class InterventionController extends Controller
 
         if (! $professional) {
             throw new ApiException('professional_profile_required', 403);
+        }
+
+        // Suspendu : ses missions deviennent introuvables, l'application cesse aussi d'envoyer sa position.
+        if ($professional->verification_status === VerificationStatus::Suspended) {
+            throw new ApiException('not_found', 404);
         }
 
         return $professional;

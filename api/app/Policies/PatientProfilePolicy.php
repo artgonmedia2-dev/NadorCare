@@ -52,7 +52,7 @@ class PatientProfilePolicy
      */
     private function hasMissionFor(User $user, PatientProfile $profile): bool
     {
-        $professionalId = $user->professional()->value('id');
+        $professionalId = $user->caregiverId();
 
         if (! $professionalId) {
             return false;

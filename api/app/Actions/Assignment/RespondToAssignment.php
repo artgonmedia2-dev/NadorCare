@@ -77,7 +77,7 @@ class RespondToAssignment
     private function lockOwn(Booking $booking, User $actor): Booking
     {
         $locked = Booking::query()->lockForUpdate()->findOrFail($booking->getKey());
-        $professionalId = $actor->professional()->value('id');
+        $professionalId = $actor->caregiverId();
 
         if ($professionalId === null || $locked->professional_id !== $professionalId) {
             throw new ApiException('transition_forbidden', 403);

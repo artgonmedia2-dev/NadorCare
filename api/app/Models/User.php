@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Role;
 use App\Enums\UserStatus;
+use App\Enums\VerificationStatus;
 use Database\Factories\UserFactory;
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
@@ -103,6 +104,15 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     public function professional(): HasOne
     {
         return $this->hasOne(Professional::class);
+    }
+
+    /**
+     * Fiche de soignant qui donne des droits sur ses missions : relue en base, `null` si le
+     * soignant est suspendu (il garde son dossier, plus ses missions ni ses patients).
+     */
+    public function caregiverId(): ?string
+    {
+        return $this->professional()->where('verification_status', '!=', VerificationStatus::Suspended)->value('id');
     }
 
     /**

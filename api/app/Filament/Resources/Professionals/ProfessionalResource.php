@@ -344,6 +344,7 @@ class ProfessionalResource extends Resource
                 ->label(__('admin.professionals.suspend'))
                 ->icon(Heroicon::OutlinedNoSymbol)
                 ->color('danger')
+                ->modalDescription(__('admin.professionals.suspend_warning'))
                 ->schema([self::reasonField()])
                 ->visible(fn (Professional $record) => self::mayVerify() && $record->verification_status === VerificationStatus::Verified)
                 ->action(fn (Professional $record, array $data) => self::run(

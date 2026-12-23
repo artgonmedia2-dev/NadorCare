@@ -2,10 +2,13 @@
 
 namespace Tests\Feature\Interventions;
 
+use App\Actions\Assignment\UnassignProfessional;
+use App\Actions\Professionals\ReviewProfessional;
 use App\Enums\AccessAction;
 use App\Enums\BookingStatus;
 use App\Enums\Role;
 use App\Events\ProfessionalLocationUpdated;
+use App\Filament\Resources\Bookings\BookingResource;
 use App\Models\AccessLog;
 use App\Models\Booking;
 use App\Models\Intervention;
@@ -68,6 +71,52 @@ class InterventionFlowTest extends TestCase
             'observations' => 'Pansement refait, plaie propre, pas de signe d\'infection.',
         ])->assertOk();
         $this->signature()->assertOk();
+    }
+
+    // --- Suspension ---
+
+    public function test_a_suspended_caregiver_loses_missions_and_patients_at_once(): void
+    {
+        $admin = $this->userWithRole(Role::Administrateur);
+        $review = app(ReviewProfessional::class);
+        $this->postJson($this->url('/depart'))->assertOk();
+        $patient = $this->mission->patientProfile;
+        $this->assertTrue($this->samira->user->can('viewHealthData', $patient));
+
+        $review->suspend($this->samira->fresh(), $admin, 'Plainte en cours');
+
+        $this->getJson('/api/v1/pro/missions')->assertNotFound();
+        $this->getJson($this->url())->assertNotFound()->assertJsonPath('code', 'not_found');
+        $this->postJson($this->url('/location'), ['latitude' => 35.17, 'longitude' => -2.93])->assertNotFound();
+        $this->postJson($this->url('/arrive'))->assertNotFound();
+        $this->assertFalse($this->samira->user->can('viewHealthData', $patient));
+        // Le dossier reste lisible : il y voit pourquoi.
+        $this->getJson('/api/v1/pro/profile')->assertOk()->assertJsonPath('data.verification_status', 'suspended');
+
+        // La coordination voit la mission à réaffecter, et peut la reprendre.
+        $mission = $this->mission->fresh();
+        $this->assertSame([$mission->id], Booking::query()->needsReassignment()->pluck('id')->all());
+        $this->assertSame(__('admin.bookings.assignment.suspended'), BookingResource::assignmentState($mission)['label'] ?? null);
+
+        $review->reinstate($this->samira->fresh(), $admin);
+        $this->getJson($this->url())->assertOk();
+        $this->assertSame(0, Booking::query()->needsReassignment()->count());
+
+        $review->suspend($this->samira->fresh(), $admin, 'Plainte confirmée');
+        app(UnassignProfessional::class)->handle($mission->fresh(), $admin, 'Soignant suspendu');
+        $this->assertSame(BookingStatus::Confirmed, $mission->fresh()->status);
+        $this->assertSame(0, Booking::query()->needsReassignment()->count());
+    }
+
+    public function test_a_suspended_caregiver_cannot_amend_a_past_report(): void
+    {
+        $this->reachReadyReport();
+        $id = $this->postJson($this->url('/complete'), ['cash_collected' => true])->assertOk()->json('data.id');
+        app(ReviewProfessional::class)->suspend($this->samira->fresh(), $this->userWithRole(Role::Administrateur), 'Plainte en cours');
+
+        $this->postJson("/api/v1/pro/interventions/$id/amendments", ['reason' => 'Correction', 'observations' => 'Autre texte'])
+            ->assertNotFound();
+        $this->assertFalse($this->samira->user->can('viewHealthData', $this->mission->patientProfile));
     }
 
     // --- Départ et trajet ---

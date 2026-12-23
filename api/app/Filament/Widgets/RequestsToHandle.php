@@ -44,7 +44,8 @@ class RequestsToHandle extends TableWidget
                     ->whereIn('status', [BookingStatus::Pending, BookingStatus::Confirmed])
                     ->orWhere(fn (Builder $waiting) => $waiting
                         ->where('status', BookingStatus::Assigned)
-                        ->whereNull('assignment_confirmed_at'))))
+                        ->whereNull('assignment_confirmed_at'))
+                    ->orWhere(fn (Builder $reassign) => Booking::constrainToNeedsReassignment($reassign))))
             ->defaultSort('scheduled_at')
             ->paginated([8, 25])
             ->poll('30s')

@@ -18,6 +18,6 @@ Broadcast::channel('bookings.{bookingId}', function (User $user, string $booking
     }
 
     return $booking->user_id === $user->getKey()
-        || ($booking->professional_id !== null && $booking->professional_id === $user->professional()->value('id'))
+        || ($booking->professional_id !== null && $booking->professional_id === $user->caregiverId())
         || $user->can(Permission::BookingsView->value);
 });

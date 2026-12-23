@@ -70,7 +70,7 @@ class BookingResource extends Resource
 
     /**
      * Nombre de demandes qui attendent la coordination, affiché dans le menu : celles à valider,
-     * et celles à réaffecter (soignant indisponible ou resté sans réponse).
+     * et celles à réaffecter (soignant indisponible, suspendu ou resté sans réponse).
      */
     public static function getNavigationBadge(): ?string
     {
@@ -99,6 +99,10 @@ class BookingResource extends Resource
                 ]),
                 'color' => 'danger',
             ];
+        }
+
+        if ($booking->caregiverSuspended()) {
+            return ['label' => __('admin.bookings.assignment.suspended'), 'color' => 'danger'];
         }
 
         if ($booking->status !== BookingStatus::Assigned) {
