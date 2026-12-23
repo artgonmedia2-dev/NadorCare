@@ -67,33 +67,55 @@ class OtpService
             throw new ApiException('otp_invalid');
         }
 
-        if ($otp->attempts >= (int) config('nadorcare.otp.max_attempts')) {
+        // L'essai est compté avant la comparaison, en une seule requête : des envois simultanés
+        // ne dépassent pas le plafond.
+        $counted = OtpCode::query()->whereKey($otp->getKey())
+            ->where('attempts', '<', (int) config('nadorcare.otp.max_attempts'))
+            ->increment('attempts');
+
+        if ($counted === 0) {
             throw new ApiException('otp_locked', 429);
         }
 
         if (! $this->matches($phone, $code, $otp)) {
-            $otp->increment('attempts');
-
             throw new ApiException('otp_invalid');
         }
+
+        // Un bon code ne compte pas : l'application le renvoie après l'accord aux conditions.
+        OtpCode::query()->whereKey($otp->getKey())->decrement('attempts');
 
         return $otp;
     }
 
+    /**
+     * Marque le code comme utilisé. De deux connexions simultanées avec le même code, une seule passe.
+     */
     public function consume(OtpCode $otp): void
     {
-        $otp->forceFill(['consumed_at' => now()])->save();
+        if (OtpCode::query()->whereKey($otp->getKey())->whereNull('consumed_at')->update(['consumed_at' => now()]) === 0) {
+            throw new ApiException('otp_invalid');
+        }
     }
 
     private function matches(string $phone, string $code, OtpCode $otp): bool
     {
         $static = config('nadorcare.otp.static_code');
 
-        if (! app()->isProduction() && is_string($static) && $static !== '' && hash_equals($static, $code)) {
+        if ($this->allowsStaticCode($phone) && is_string($static) && $static !== '' && hash_equals($static, $code)) {
             return true;
         }
 
         return hash_equals($otp->code_hash, $this->hash($phone, $code));
+    }
+
+    /**
+     * Code fixe : tous les numéros sur le poste de développement, les seuls numéros déclarés sur
+     * un serveur d'essai, aucun en production.
+     */
+    private function allowsStaticCode(string $phone): bool
+    {
+        return app()->environment('local', 'testing')
+            || (! app()->isProduction() && in_array($phone, config('nadorcare.otp.static_phones'), true));
     }
 
     private function generateCode(): string

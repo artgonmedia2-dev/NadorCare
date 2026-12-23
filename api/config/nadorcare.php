@@ -18,6 +18,8 @@ return [
         'resend_seconds' => (int) env('OTP_RESEND_SECONDS', 60),
         // Code fixe pour le développement et les tests. Jamais pris en compte en production.
         'static_code' => env('OTP_STATIC_CODE'),
+        // Hors du poste de développement, seuls numéros (+212…) pour lesquels le code fixe est accepté.
+        'static_phones' => array_filter(array_map('trim', explode(',', (string) env('OTP_STATIC_PHONES', '')))),
     ],
 
     // Plafonds par compte, contre les abus.

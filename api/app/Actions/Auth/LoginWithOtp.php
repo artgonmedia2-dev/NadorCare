@@ -55,6 +55,9 @@ class LoginWithOtp
         }
 
         return DB::transaction(function () use ($otp, $user, $phone, $app, $deviceName, $locale, $ip, $userAgent) {
+            // En premier : une seconde connexion simultanée avec le même code s'arrête ici.
+            $this->otp->consume($otp);
+
             $isNew = $user === null;
 
             if ($isNew) {
@@ -80,8 +83,6 @@ class LoginWithOtp
                 'last_login_at' => now(),
                 'phone_verified_at' => $user->phone_verified_at ?? now(),
             ])->save();
-
-            $this->otp->consume($otp);
 
             $expiration = config('sanctum.expiration');
             $token = $user->createToken(

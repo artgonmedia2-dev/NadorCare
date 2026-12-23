@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\User;
 use App\Services\Finance\CaregiverLedger;
 use App\Services\Settings\Settings;
+use App\Support\PhoneNumber;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\Support\Generator\OpenApi;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
@@ -40,15 +41,23 @@ class AppServiceProvider extends ServiceProvider
 
         // Demande de code : limitée par numéro (coût des SMS, harcèlement) et par adresse IP.
         RateLimiter::for('otp-request', fn (Request $request) => [
-            Limit::perMinutes(10, 5)->by('otp-request:phone:'.$request->input('phone')),
+            Limit::perMinutes(10, 5)->by('otp-request:phone:'.$this->phoneKey($request)),
             Limit::perMinute(10)->by('otp-request:ip:'.$request->ip()),
         ]);
 
         // Vérification : freine la recherche exhaustive du code, en plus du plafond de tentatives par code.
         RateLimiter::for('otp-verify', fn (Request $request) => [
-            Limit::perMinutes(10, 10)->by('otp-verify:phone:'.$request->input('phone')),
+            Limit::perMinutes(10, 10)->by('otp-verify:phone:'.$this->phoneKey($request)),
             Limit::perMinute(20)->by('otp-verify:ip:'.$request->ip()),
         ]);
+    }
+
+    /**
+     * Le limiteur passe avant la validation : sans normalisation, « 06 12… » et « 0612… » auraient chacun leur compteur.
+     */
+    private function phoneKey(Request $request): string
+    {
+        return PhoneNumber::normalize($request->input('phone')) ?? (string) $request->input('phone');
     }
 
     private function configureApiDocumentation(): void

@@ -34,6 +34,7 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="OTP_STATIC_CODE" value=""/>
+        <env name="OTP_STATIC_PHONES" value=""/>
         <env name="SMS_DRIVER" value="fake"/>
         <env name="WHATSAPP_DRIVER" value="fake"/>
         <env name="PUSH_DRIVER" value="fake"/>

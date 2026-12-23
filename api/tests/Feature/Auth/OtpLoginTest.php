@@ -3,10 +3,12 @@
 namespace Tests\Feature\Auth;
 
 use App\Enums\Role;
+use App\Exceptions\ApiException;
 use App\Models\Consent;
 use App\Models\OtpCode;
 use App\Models\Professional;
 use App\Models\User;
+use App\Services\Auth\OtpService;
 use Tests\TestCase;
 
 class OtpLoginTest extends TestCase
@@ -209,6 +211,41 @@ class OtpLoginTest extends TestCase
             ->assertJsonPath('code', 'otp_locked');
     }
 
+    public function test_writing_the_number_differently_does_not_reset_the_limits(): void
+    {
+        $spellings = ['0612345678', '06 12345678', '06-12345678', '06.12345678', '061 2345678', '+212612345678',
+            '00212612345678', '0612 345678', '06123 45678', '061234 5678'];
+
+        foreach (array_slice($spellings, 0, 5) as $phone) {
+            $this->assertNotSame('too_many_requests', $this->requestOtp($phone)->json('code'));
+        }
+        $this->requestOtp($spellings[5])->assertStatus(429)->assertJsonPath('code', 'too_many_requests');
+
+        config(['nadorcare.otp.max_attempts' => 50]);
+        foreach ($spellings as $phone) {
+            $this->assertNotSame('too_many_requests', $this->verify(['phone' => $phone, 'code' => '0000'])->json('code'));
+        }
+        $this->verify(['phone' => '0612345 678', 'code' => '0000'])
+            ->assertStatus(429)
+            ->assertJsonPath('code', 'too_many_requests');
+    }
+
+    public function test_a_right_code_is_not_counted_and_only_one_simultaneous_login_wins(): void
+    {
+        $this->requestOtp();
+        $code = $this->otpSentTo(self::PHONE);
+        $service = app(OtpService::class);
+
+        // Deux requêtes ont vérifié le code avant que l'une des deux ne l'utilise.
+        $first = $service->check(self::PHONE, $code);
+        $second = $service->check(self::PHONE, $code);
+        $this->assertSame(0, OtpCode::query()->where('phone', self::PHONE)->sole()->attempts);
+
+        $service->consume($first);
+        $this->expectException(ApiException::class);
+        $service->consume($second);
+    }
+
     public function test_an_expired_code_is_rejected(): void
     {
         $this->requestOtp();
@@ -266,6 +303,24 @@ class OtpLoginTest extends TestCase
 
         $this->app->detectEnvironment(fn () => 'testing');
         $this->verify(['code' => '123456', 'accept_terms' => true])->assertOk();
+    }
+
+    public function test_on_a_trial_server_the_static_code_opens_only_the_declared_numbers(): void
+    {
+        config(['nadorcare.otp.static_code' => '1234567', 'nadorcare.otp.static_phones' => ['+212600000103']]);
+        $this->app->detectEnvironment(fn () => 'staging');
+
+        $this->requestOtp();
+        $this->verify(['code' => '1234567', 'accept_terms' => true])->assertStatus(422)->assertJsonPath('code', 'otp_invalid');
+
+        $this->requestOtp('+212600000103');
+        $this->verify(['phone' => '+212600000103', 'code' => '1234567', 'accept_terms' => true])->assertOk();
+
+        // Même déclaré, un numéro n'est pas ouvert en production.
+        $this->travel(2)->minutes();
+        $this->app->detectEnvironment(fn () => 'production');
+        $this->requestOtp('+212600000103');
+        $this->verify(['phone' => '+212600000103', 'code' => '1234567'])->assertStatus(422);
     }
 
     public function test_the_token_expires_and_logout_revokes_it(): void
