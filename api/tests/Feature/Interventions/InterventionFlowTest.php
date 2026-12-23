@@ -220,7 +220,7 @@ class InterventionFlowTest extends TestCase
         $this->assertSame(1, DB::table('files')->where('category', 'signature')->count());
         $this->assertSame(1, DB::table('files')->where('category', 'report_photo')->count());
         foreach (DB::table('files')->pluck('path') as $path) {
-            $this->assertStringNotContainsString('PNG', (string) Storage::disk('local')->get($path));
+            $this->assertStringNotContainsString("\x89PNG", (string) Storage::disk('local')->get($path));
         }
     }
 

@@ -94,6 +94,13 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-fzw3-cjhk-3239": "openspout 4 imposé par Filament, aucun tableur lu par l'application. À retirer dès que Filament accepte openspout >= 5.16.1 ; pas d'import Excel d'ici là."
+                }
+            }
         }
     },
     "minimum-stability": "stable",
