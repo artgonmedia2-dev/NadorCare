@@ -58,6 +58,12 @@ return [
         'video' => env('VIDEO_DRIVER', 'fake'),
     ],
 
+    'maps' => [
+        // Fond de carte du back-office. OpenStreetMap à titre provisoire : le cahier des charges
+        // prévoit Google Maps, dont la clé n'est pas encore fournie.
+        'tile_url' => env('MAP_TILE_URL', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
+    ],
+
     'payzone' => [
         'merchant_id' => env('PAYZONE_MERCHANT_ID'),
         'secret_key' => env('PAYZONE_SECRET_KEY'),

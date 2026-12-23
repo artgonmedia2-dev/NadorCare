@@ -3,9 +3,12 @@
 namespace App\Filament\Pages;
 
 use App\Filament\Resources\Bookings\BookingResource;
+use App\Filament\Widgets\ActivityOverview;
 use App\Filament\Widgets\CoordinationStats;
 use App\Filament\Widgets\DocumentsToRenew;
 use App\Filament\Widgets\FinanceStats;
+use App\Filament\Widgets\InterventionsMap;
+use App\Filament\Widgets\PlatformStatus;
 use App\Filament\Widgets\RequestsToHandle;
 use App\Filament\Widgets\TodayMissions;
 use App\Filament\Widgets\Watchlist;
@@ -16,7 +19,8 @@ use Filament\Support\Icons\Heroicon;
 
 /**
  * Tableau de bord de la coordination (refonte du 2026-11-24) : ce qui attend une décision
- * d'abord (chiffres, demandes à traiter), puis la journée et ce qu'il faut surveiller.
+ * d'abord (chiffres, demandes à traiter), puis la journée sur la carte et heure par heure,
+ * l'activité de l'agence, ce qu'il faut surveiller et l'état des services.
  */
 class Dashboard extends BaseDashboard
 {
@@ -63,8 +67,11 @@ class Dashboard extends BaseDashboard
             CoordinationStats::class,
             FinanceStats::class,
             RequestsToHandle::class,
+            InterventionsMap::class,
             TodayMissions::class,
+            ActivityOverview::class,
             Watchlist::class,
+            PlatformStatus::class,
             DocumentsToRenew::class,
         ];
     }
