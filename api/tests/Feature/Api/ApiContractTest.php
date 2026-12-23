@@ -37,6 +37,20 @@ class ApiContractTest extends TestCase
             ->assertJsonPath('code', 'validation_failed');
     }
 
+    public function test_every_validation_message_is_translated(): void
+    {
+        $keys = fn (string $file) => collect(require $file)->except(['custom', 'attributes'])->dot()->keys()->sort()->values()->all();
+        $expected = $keys(base_path('vendor/laravel/framework/src/Illuminate/Translation/lang/en/validation.php'));
+
+        foreach (['fr' => 'Ce champ est obligatoire.', 'ar' => 'هذا الحقل إلزامي.'] as $locale => $message) {
+            $this->assertSame($expected, $keys(lang_path("$locale/validation.php")));
+
+            $this->postJson('/api/v1/auth/otp/request', [], ['Accept-Language' => $locale])
+                ->assertStatus(422)
+                ->assertJsonPath('errors.phone.0', $message);
+        }
+    }
+
     public function test_code_requests_are_rate_limited_per_phone_number(): void
     {
         config(['nadorcare.otp.resend_seconds' => 0]);
