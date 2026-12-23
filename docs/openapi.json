@@ -3404,12 +3404,27 @@
                         "properties": {
                             "label": {},
                             "line": {},
-                            "city": {}
+                            "city": {},
+                            "latitude": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ],
+                                "description": "Pour situer le soin sur la carte de suivi."
+                            },
+                            "longitude": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            }
                         },
                         "required": [
                             "label",
                             "line",
-                            "city"
+                            "city",
+                            "latitude",
+                            "longitude"
                         ]
                     },
                     "price": {

@@ -101,6 +101,10 @@ class BookingResource extends JsonResource
                 'label' => $this->address_snapshot['label'] ?? null,
                 'line' => $this->address_snapshot['line'] ?? null,
                 'city' => $this->address_snapshot['city'] ?? null,
+                /** @var float|null Pour situer le soin sur la carte de suivi. */
+                'latitude' => $this->address_snapshot['latitude'] ?? null,
+                /** @var float|null */
+                'longitude' => $this->address_snapshot['longitude'] ?? null,
             ],
             /** Prix figé à la demande, en centimes de dirham. */
             'price' => [

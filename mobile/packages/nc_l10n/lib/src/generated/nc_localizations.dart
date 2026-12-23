@@ -2901,6 +2901,54 @@ abstract class NcLocalizations {
   /// In fr, this message translates to:
   /// **'Aucune application ne peut ouvrir ce lien sur ce téléphone.'**
   String get openExternalFailed;
+
+  /// No description provided for @emergencyCallNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Danger vital ? Appelez tout de suite :'**
+  String get emergencyCallNow;
+
+  /// No description provided for @callTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler notre équipe'**
+  String get callTeam;
+
+  /// No description provided for @change.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get change;
+
+  /// No description provided for @mapOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agrandir la carte'**
+  String get mapOpen;
+
+  /// No description provided for @mapHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Domicile du patient'**
+  String get mapHome;
+
+  /// No description provided for @mapCaregiver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position du soignant'**
+  String get mapCaregiver;
+
+  /// No description provided for @mapRecenter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recentrer la carte'**
+  String get mapRecenter;
+
+  /// No description provided for @mapTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte'**
+  String get mapTitle;
 }
 
 class _NcLocalizationsDelegate extends LocalizationsDelegate<NcLocalizations> {

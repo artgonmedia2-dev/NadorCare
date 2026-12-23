@@ -456,7 +456,7 @@ Future<void> pumpProApp(
     ProviderScope(
       overrides: [
         appConfigProvider.overrideWithValue(
-          const AppConfig(clientApp: ClientApp.pro, apiBaseUrl: 'https://api.test/api/v1'),
+          const AppConfig(clientApp: ClientApp.pro, apiBaseUrl: 'https://api.test/api/v1', mapTileUrl: ''),
         ),
         preferencesStoreProvider.overrideWithValue(InMemoryPreferencesStore(AppSettings(languageCode: language))),
         sessionStorageProvider.overrideWithValue(InMemorySessionStorage(token: 'jeton', user: _user)),
@@ -836,6 +836,22 @@ void main() {
       await tapAndSettle(tester, byName('mission-directions'));
 
       expect(opened.single.queryParameters, <String, String>{'api': '1', 'destination': '35.17,-2.93'});
+    });
+
+    testWidgets('la carte de la mission montre le domicile et ma position, sans rien envoyer', (tester) async {
+      final opened = <Uri>[];
+      final api = FakeProApi(status: VerificationStatus.verified)..activeMissions.add(buildMission('M1'));
+      await pumpProApp(tester, api: api, opened: opened);
+      await tapAndSettle(tester, byName('mission-M1'));
+      expect(find.byTooltip(fr.mapHome), findsOneWidget);
+      expect(find.byTooltip(fr.mapCaregiver), findsNothing);
+
+      await tapAndSettle(tester, byName('map-open'));
+      expect(find.byTooltip(fr.mapCaregiver), findsOneWidget);
+      expect(api.positions, isEmpty);
+
+      await tapAndSettle(tester, byName('map-directions'));
+      expect(opened.single.queryParameters['destination'], '35.17,-2.93');
     });
 
     testWidgets('quitter un compte rendu non enregistré demande une confirmation', (tester) async {

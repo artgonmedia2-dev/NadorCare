@@ -71,6 +71,21 @@ void main() {
     expect((state as AuthSignedIn).user.phone, testUser.phone);
   });
 
+  test('l accueil s ouvre avec le compte connu, sans attendre la réponse du serveur', () async {
+    final env = TestEnvironment(session: InMemorySessionStorage(token: 'jeton', user: testUser));
+    final states = <Type>[];
+    final container = env.container();
+    container.listen(authControllerProvider, (_, next) => states.add(next.runtimeType));
+    // Le réseau échoue : l'ouverture a donc eu lieu avant, et l'échec ne la défait pas.
+    env.api.meFailure = const ApiFailure(code: ApiFailure.network);
+
+    final verified = container.read(authControllerProvider.notifier).bootstrap();
+    await container.pump();
+    await verified;
+
+    expect(states, <Type>[AuthSignedIn]);
+  });
+
   test('un jeton expiré efface la session', () async {
     final env = TestEnvironment(session: InMemorySessionStorage(token: 'jeton', user: testUser));
     env.api.meFailure = const ApiFailure(code: ApiFailure.unauthenticated, status: 401);

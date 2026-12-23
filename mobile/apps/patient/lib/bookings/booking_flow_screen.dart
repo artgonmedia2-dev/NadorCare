@@ -17,6 +17,7 @@ enum _Step { patient, address, slot, summary, done }
 
 /// Réservation d'un soin en quatre écrans, un seul choix par écran (cahier des charges §11) :
 /// le patient, l'adresse, le créneau, puis la vérification et l'envoi. Le soin a déjà été choisi.
+/// Un écran qui n'a qu'une réponse possible est passé d'office ; elle se modifie au récapitulatif.
 class BookingFlowScreen extends ConsumerStatefulWidget {
   const BookingFlowScreen({required this.serviceSlug, super.key});
 
@@ -32,6 +33,18 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
   final TextEditingController _note = TextEditingController();
 
   _Step _step = _Step.patient;
+
+  /// Premier écran montré : le retour y quitte la réservation.
+  _Step _entry = _Step.patient;
+
+  /// Écran où revenir après une modification demandée depuis celui-ci.
+  _Step? _returnTo;
+
+  /// Remet les choix d'avant une modification abandonnée.
+  VoidCallback? _undoEdit;
+
+  /// La personne est revenue en arrière : plus aucun écran n'est passé d'office.
+  bool _keepSteps = false;
   String? _profileId;
   String? _addressId;
   DateTime _day = DateTime.now();
@@ -58,6 +71,63 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
         _error = null;
       });
 
+  /// Choix fait : écran suivant, ou retour à celui d'où venait la modification.
+  void _advance(_Step next) {
+    final target = _returnTo ?? next;
+    _returnTo = null;
+    _go(target);
+  }
+
+  void _edit(_Step step) {
+    final (profile, address, day, picked, choice, slot) = (_profileId, _addressId, _day, _dayPicked, _slotChoice, _slot);
+    _undoEdit = () {
+      _profileId = profile;
+      _addressId = address;
+      _day = day;
+      _dayPicked = picked;
+      _slotChoice = choice;
+      _slot = slot;
+    };
+    _returnTo = _step;
+    _keepSteps = true;
+    _go(step);
+  }
+
+  static PatientProfile? _onlyProfile(List<PatientProfile> list) => list.length == 1 ? list.first : null;
+
+  static PatientAddress? _onlyCovered(List<PatientAddress> list) {
+    final covered = list.where((address) => address.isCovered).toList();
+    return covered.length == 1 ? covered.first : null;
+  }
+
+  /// Passe les écrans dont la réponse est déjà connue (un seul patient, une seule adresse desservie).
+  void _skipKnownSteps() {
+    if (_keepSteps) {
+      return;
+    }
+    void skip(_Step next) {
+      if (_entry == _step) {
+        _entry = next;
+      }
+      _step = next;
+    }
+
+    if (_step == _Step.patient) {
+      final only = _onlyProfile(ref.watch(profilesControllerProvider).value ?? const <PatientProfile>[]);
+      if (only != null) {
+        _profileId = only.id;
+        skip(_Step.address);
+      }
+    }
+    if (_step == _Step.address) {
+      final only = _onlyCovered(ref.watch(addressesControllerProvider).value ?? const <PatientAddress>[]);
+      if (only != null) {
+        _addressId = only.id;
+        skip(_Step.slot);
+      }
+    }
+  }
+
   /// Affiche une erreur et l'amène à l'écran : le bouton est en bas, le message en haut.
   void _fail(String message) {
     setState(() => _error = message);
@@ -69,7 +139,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     final id = await context.push<String>(routeProfileNew);
     if (id != null && mounted) {
       _profileId = id;
-      _go(_Step.address);
+      _advance(_Step.address);
     }
   }
 
@@ -81,10 +151,25 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     }
     final addresses = ref.read(addressesControllerProvider).value ?? const <PatientAddress>[];
     _addressId = id;
-    _go(addresses.any((address) => address.id == id && address.isCovered) ? _Step.slot : _Step.address);
+    if (addresses.any((address) => address.id == id && address.isCovered)) {
+      _advance(_Step.slot);
+    } else {
+      _keepSteps = true;
+      _go(_Step.address);
+    }
   }
 
   void _back() {
+    if (_returnTo != null) {
+      _undoEdit?.call();
+      _advance(_step);
+      return;
+    }
+    if (_step == _entry) {
+      context.pop();
+      return;
+    }
+    _keepSteps = true;
     switch (_step) {
       case _Step.patient || _Step.done:
         context.pop();
@@ -100,9 +185,10 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
   @override
   Widget build(BuildContext context) {
     final service = ref.watch(careServiceProvider(widget.serviceSlug));
+    _skipKnownSteps();
 
     return PopScope(
-      canPop: _step == _Step.patient || _step == _Step.done,
+      canPop: (_step == _entry && _returnTo == null) || _step == _Step.done,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) {
           _back();
@@ -156,7 +242,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     final profiles = ref.watch(profilesControllerProvider);
     final list = profiles.value ?? const <PatientProfile>[];
     // Un seul patient enregistré : il est déjà choisi, il ne reste qu'à continuer.
-    final chosenProfile = _profileId ?? (list.length == 1 ? list.first.id : null);
+    final chosenProfile = _profileId ?? _onlyProfile(list)?.id;
 
     return NcPage(
       appBar: _appBar(),
@@ -170,7 +256,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
                 _fail(l10n.bookingChoosePatient);
               } else {
                 _profileId = chosenProfile;
-                _go(_Step.address);
+                _advance(_Step.address);
               }
             },
           ),
@@ -225,8 +311,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     final addresses = ref.watch(addressesControllerProvider);
     final list = addresses.value ?? const <PatientAddress>[];
     // Une seule adresse dans une zone desservie : elle est déjà choisie.
-    final covered = list.where((address) => address.isCovered).toList();
-    final chosenAddress = _addressId ?? (covered.length == 1 ? covered.first.id : null);
+    final chosenAddress = _addressId ?? _onlyCovered(list)?.id;
 
     return NcPage(
       appBar: _appBar(),
@@ -243,7 +328,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
                 _fail(l10n.bookingAddressNotCovered);
               } else {
                 _addressId = chosen.id;
-                _go(_Step.slot);
+                _advance(_Step.slot);
               }
             },
           ),
@@ -348,7 +433,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     return hour < 12 ? 0 : 1;
   }
 
-  Widget _slotGroups(BuildContext context, BookingDay loaded, bool asap, String? eveningNote) {
+  Widget _slotGroups(BuildContext context, BookingDay loaded, bool asap, String? chosen, String? eveningNote) {
     final l10n = context.l10n;
     final textTheme = Theme.of(context).textTheme;
     final parts = <(String, IconData)>[
@@ -370,7 +455,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
         if (asap) ...<Widget>[
           NcChoiceList<String>(
             keyPrefix: 'booking-slot',
-            selected: _slotChoice,
+            selected: chosen,
             onSelected: select,
             choices: <NcChoice<String>>[
               NcChoice<String>(value: _asap, label: l10n.slotAsap, icon: Icons.bolt),
@@ -409,7 +494,7 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
             ),
             NcChipGrid<String>(
               keyPrefix: 'booking-slot',
-              selected: _slotChoice,
+              selected: chosen,
               onSelected: select,
               chips: <NcChip<String>>[
                 for (final slot in loaded.slots)
@@ -421,6 +506,43 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     );
   }
 
+  /// Le patient et l'adresse retenus, modifiables sur place.
+  List<Widget> _whoAndWhere(NcLocalizations l10n) {
+    final profile = (ref.watch(profilesControllerProvider).value ?? const <PatientProfile>[])
+        .where((item) => item.id == _profileId)
+        .firstOrNull;
+    final address = (ref.watch(addressesControllerProvider).value ?? const <PatientAddress>[])
+        .where((item) => item.id == _addressId)
+        .firstOrNull;
+
+    return <Widget>[
+      _editable(
+        _Step.patient,
+        SummaryRow(icon: Icons.person_outline, label: l10n.summaryPatient, value: profile?.fullName ?? ''),
+      ),
+      _editable(
+        _Step.address,
+        SummaryRow(
+          icon: Icons.place_outlined,
+          label: l10n.summaryAddress,
+          value: address == null ? '' : '${address.label}\n${address.line}',
+        ),
+      ),
+    ];
+  }
+
+  Widget _editable(_Step step, SummaryRow row) => Row(
+        children: <Widget>[
+          Expanded(child: row),
+          IconButton(
+            key: ValueKey<String>('booking-edit-${step.name}'),
+            tooltip: '${context.l10n.change} : ${row.label}',
+            onPressed: () => _edit(step),
+            icon: const Icon(Icons.edit_outlined, size: 20, color: NcColors.primaryStrong),
+          ),
+        ],
+      );
+
   Widget _slotStep(BuildContext context, CareService service) {
     final l10n = context.l10n;
     final language = Localizations.localeOf(context).languageCode;
@@ -429,6 +551,9 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     final loaded = day.value;
     final isToday = apiDate(_day) == apiDate(DateTime.now());
     final today = DateTime.now();
+    final asap = isToday && (loaded?.immediateAvailable ?? false);
+    // « Dès que possible » est déjà choisi quand le soin le permet : le plus pressé n'a qu'à continuer.
+    final chosen = _slotChoice ?? (asap && !_dayPicked ? _asap : null);
     // Le soir, il ne reste rien aujourd'hui : on ouvre sur demain, sauf si le jour a été choisi.
     if (isToday && !_dayPicked && loaded != null && loaded.slots.isEmpty && !loaded.immediateAvailable) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -449,10 +574,11 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
         NcPrimaryButton(
           label: l10n.continueButton,
           onPressed: () {
-            if (_slotChoice == null) {
+            if (chosen == null) {
               _fail(l10n.slotChoose);
             } else {
-              _go(_Step.summary);
+              _slotChoice = chosen;
+              _advance(_Step.summary);
             }
           },
         ),
@@ -460,6 +586,13 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
       children: <Widget>[
         _progress(3),
         ..._errorNotice(),
+        // Les deux premiers écrans ont pu être passés : on dit pour qui et où, d'un coup d'œil.
+        if (_returnTo == null)
+          NcSurface(
+            margin: const EdgeInsets.only(bottom: NcSpacing.md),
+            padding: const EdgeInsets.symmetric(horizontal: NcSpacing.md, vertical: NcSpacing.xs),
+            child: Column(children: _whoAndWhere(l10n)),
+          ),
         NcDayStrip(
           days: <NcDay>[
             for (final day in strip)
@@ -495,10 +628,10 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
           ]
         else if (loaded == null)
           const Center(child: CircularProgressIndicator())
-        else if (loaded.slots.isEmpty && !(isToday && loaded.immediateAvailable))
+        else if (loaded.slots.isEmpty && !asap)
           NcEmptyState(message: l10n.slotNone, icon: Icons.event_busy_outlined)
         else
-          _slotGroups(context, loaded, isToday && loaded.immediateAvailable, _eveningNote(service, loaded)),
+          _slotGroups(context, loaded, asap, chosen, _eveningNote(service, loaded)),
       ],
     );
   }
@@ -579,13 +712,6 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
     final l10n = context.l10n;
     final language = Localizations.localeOf(context).languageCode;
 
-    final profile = (ref.watch(profilesControllerProvider).value ?? const <PatientProfile>[])
-        .where((item) => item.id == _profileId)
-        .firstOrNull;
-    final address = (ref.watch(addressesControllerProvider).value ?? const <PatientAddress>[])
-        .where((item) => item.id == _addressId)
-        .firstOrNull;
-
     final QuoteQuery quoteQuery = (serviceId: service.id, slot: _slot);
     final quote = ref.watch(bookingQuoteProvider(quoteQuery));
     final slot = _slot;
@@ -619,16 +745,14 @@ class _BookingFlowScreenState extends ConsumerState<BookingFlowScreen> {
           child: Column(
             children: <Widget>[
               SummaryRow(icon: Icons.medical_services_outlined, label: l10n.summaryService, value: service.name),
-              SummaryRow(icon: Icons.person_outline, label: l10n.summaryPatient, value: profile?.fullName ?? ''),
-              SummaryRow(
-                icon: Icons.place_outlined,
-                label: l10n.summaryAddress,
-                value: address == null ? '' : '${address.label}\n${address.line}',
-              ),
-              SummaryRow(
-                icon: Icons.event_outlined,
-                label: l10n.summarySlot,
-                value: slot == null ? l10n.slotAsap : l10n.dateAtTime(longDate(_day, language), slot.time),
+              ..._whoAndWhere(l10n),
+              _editable(
+                _Step.slot,
+                SummaryRow(
+                  icon: Icons.event_outlined,
+                  label: l10n.summarySlot,
+                  value: slot == null ? l10n.slotAsap : l10n.dateAtTime(longDate(_day, language), slot.time),
+                ),
               ),
               SummaryRow(
                 icon: Icons.payments_outlined,

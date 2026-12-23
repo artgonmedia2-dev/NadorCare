@@ -1597,4 +1597,28 @@ class NcLocalizationsAr extends NcLocalizations {
   @override
   String get openExternalFailed =>
       'لا يوجد تطبيق يمكنه فتح هذا الرابط على هذا الهاتف.';
+
+  @override
+  String get emergencyCallNow => 'خطر على الحياة؟ اتصل فورا:';
+
+  @override
+  String get callTeam => 'اتصل بفريقنا';
+
+  @override
+  String get change => 'تعديل';
+
+  @override
+  String get mapOpen => 'تكبير الخريطة';
+
+  @override
+  String get mapHome => 'منزل المريض';
+
+  @override
+  String get mapCaregiver => 'موقع المعالج';
+
+  @override
+  String get mapRecenter => 'إعادة توسيط الخريطة';
+
+  @override
+  String get mapTitle => 'الخريطة';
 }

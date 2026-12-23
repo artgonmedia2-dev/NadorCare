@@ -75,8 +75,8 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
 const int _tabCare = 1;
 const int _tabBookings = 2;
 
-/// Onglet d'accueil : salutation, réserver un soin, les prochains soins, l'accès rapide,
-/// les catégories de soins et le rappel des urgences.
+/// Onglet d'accueil : salutation, réserver un soin ou appeler, les prochains soins,
+/// les catégories de soins, l'accès rapide et les numéros d'urgence.
 class _HomeTab extends ConsumerWidget {
   const _HomeTab({required this.onOpenTab});
 
@@ -93,6 +93,7 @@ class _HomeTab extends ConsumerWidget {
     final l10n = context.l10n;
     final auth = ref.watch(authControllerProvider);
     final name = auth is AuthSignedIn ? auth.user.name : null;
+    final contactPhone = ref.watch(appConfigProvider).contactPhone;
     final greeting = (name == null || name.isEmpty) ? l10n.homeGreetingAnonymous : l10n.homeGreeting(name);
 
     return NcPage(
@@ -127,7 +128,19 @@ class _HomeTab extends ConsumerWidget {
             onPressed: () => context.push(routeCatalogue),
           ),
         ),
+        // Celui qui est pressé préfère souvent la voix : l'appel suit la réservation.
+        if (contactPhone.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: NcSpacing.lg),
+            child: NcSecondaryButton(
+              key: const ValueKey<String>('home-call-team'),
+              label: l10n.callTeam,
+              icon: Icons.phone_outlined,
+              onPressed: () => openExternal(context, ref, Uri(scheme: 'tel', path: contactPhone)),
+            ),
+          ),
         ..._upcoming(context, ref),
+        ..._categories(context, ref),
         NcSectionTitle(l10n.homeQuickActions),
         NcTileGrid(
           columns: 3,
@@ -152,7 +165,7 @@ class _HomeTab extends ConsumerWidget {
             ),
           ],
         ),
-        ..._categories(context, ref),
+        const SizedBox(height: NcSpacing.sm),
         const EmergencyNotice(),
       ],
     );
@@ -247,7 +260,7 @@ class _UpcomingRow extends StatelessWidget {
 }
 
 /// Onglet du compte (2026-11-24) : le profil (nom, téléphone), puis les patients et les adresses
-/// avec leur nombre, les réglages et le rappel des urgences.
+/// avec leur nombre, et les réglages.
 class _AccountTab extends ConsumerWidget {
   const _AccountTab();
 
@@ -307,8 +320,6 @@ class _AccountTab extends ConsumerWidget {
           trailing: chevron,
           onTap: () => context.push(NcRoutes.settings),
         ),
-        const SizedBox(height: NcSpacing.md),
-        const EmergencyNotice(),
       ],
     );
   }

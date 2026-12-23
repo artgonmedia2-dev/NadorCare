@@ -509,5 +509,13 @@
   "missionDirections": "Itinéraire",
   "callNumber": "Appeler le {number}",
   "@callNumber": {"placeholders": {"number": {"type": "String"}}},
-  "openExternalFailed": "Aucune application ne peut ouvrir ce lien sur ce téléphone."
+  "openExternalFailed": "Aucune application ne peut ouvrir ce lien sur ce téléphone.",
+  "emergencyCallNow": "Danger vital ? Appelez tout de suite :",
+  "callTeam": "Appeler notre équipe",
+  "change": "Modifier",
+  "mapOpen": "Agrandir la carte",
+  "mapHome": "Domicile du patient",
+  "mapCaregiver": "Position du soignant",
+  "mapRecenter": "Recentrer la carte",
+  "mapTitle": "Carte"
 }

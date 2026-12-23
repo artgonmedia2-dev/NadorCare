@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fond de page des applications (NcColors.page) : le lancement ne change pas de couleur. -->
+    <color name="launch_background">#F1F4F4</color>
+</resources>

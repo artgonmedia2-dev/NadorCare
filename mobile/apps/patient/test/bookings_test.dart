@@ -167,6 +167,8 @@ class FakeBookingsApi implements BookingsApi {
       patientName: 'Aïcha Benali',
       addressLabel: 'Maison',
       addressLine: '12 rue Al Massira',
+      addressLatitude: 35.17,
+      addressLongitude: -2.93,
       price: _price(10000),
       canCancel: status != BookingStatus.cancelled && status != BookingStatus.completed,
       cancellationFeeIfCancelledNow: feeIfCancelledNow,
@@ -301,7 +303,7 @@ class Env {
       ProviderScope(
         overrides: [
           appConfigProvider.overrideWithValue(
-            const AppConfig(clientApp: ClientApp.patient, apiBaseUrl: 'https://api.test/api/v1'),
+            const AppConfig(clientApp: ClientApp.patient, apiBaseUrl: 'https://api.test/api/v1', mapTileUrl: ''),
           ),
           preferencesStoreProvider.overrideWithValue(InMemoryPreferencesStore(AppSettings(languageCode: language))),
           sessionStorageProvider.overrideWithValue(InMemorySessionStorage(token: 'jeton', user: _user)),
@@ -318,19 +320,15 @@ class Env {
     await tester.pumpAndSettle();
   }
 
-  /// Patient, adresse et créneau de 9 h 30 : mène à l'écran de vérification.
+  /// Un seul patient, une seule adresse desservie : il ne reste que le créneau avant la vérification.
   Future<void> reachSummary(WidgetTester tester, {bool asap = false}) async {
-    await tapAndSettle(tester, byName('booking-profile-P1'));
-    await tapAndSettle(tester, find.text(fr.continueButton));
-    await tapAndSettle(tester, byName('booking-address-A1'));
-    await tapAndSettle(tester, find.text(fr.continueButton));
     await tapAndSettle(tester, asap ? find.text(fr.slotAsap) : find.text('09:30'));
     await tapAndSettle(tester, find.text(fr.continueButton));
   }
 }
 
 void main() {
-  testWidgets('une réservation se fait en quatre écrans puis apparaît dans mes réservations', (tester) async {
+  testWidgets('une réservation ne demande que ce qui n est pas déjà connu puis apparaît dans mes réservations', (tester) async {
     final env = Env();
     await env.pump(tester);
 
@@ -341,18 +339,10 @@ void main() {
     await openService(tester, 'pansement');
     await tapAndSettle(tester, find.text(fr.bookService));
 
-    // 1. Patient : il n'y en a qu'un, il est déjà choisi.
-    expect(find.text(fr.bookingStepPatientTitle), findsOneWidget);
-    await tapAndSettle(tester, find.text(fr.continueButton));
-    expect(find.text(fr.bookingChoosePatient), findsNothing);
-
-    // 2. Adresse : une seule est dans une zone desservie, elle est déjà choisie.
-    expect(find.text(fr.bookingStepAddressTitle), findsOneWidget);
-    await tapAndSettle(tester, find.text(fr.continueButton));
-    expect(find.text(fr.bookingChooseAddress), findsNothing);
-
-    // 3. Créneau
+    // Un seul patient, une seule adresse desservie : on ouvre sur le créneau, qui dit pour qui et où.
     expect(find.text(fr.bookingStepSlotTitle), findsOneWidget);
+    expect(find.text('Aïcha Benali'), findsOneWidget);
+    expect(find.textContaining('12 rue Al Massira'), findsOneWidget);
     expect(find.text(fr.slotNadorTime), findsOneWidget);
     expect(find.text(fr.slotAsap), findsNothing, reason: 'le service n accepte pas de demande immédiate');
     await tapAndSettle(tester, find.text(fr.continueButton));
@@ -360,7 +350,7 @@ void main() {
     await tapAndSettle(tester, find.text('09:30'));
     await tapAndSettle(tester, find.text(fr.continueButton));
 
-    // 4. Vérification
+    // Vérification
     expect(find.text(fr.bookingStepSummaryTitle), findsOneWidget);
     expect(find.text('Pansement'), findsOneWidget);
     expect(find.text('Aïcha Benali'), findsOneWidget);
@@ -434,14 +424,44 @@ void main() {
     await env.pump(tester);
     await openService(tester, 'pansement');
     await tapAndSettle(tester, find.text(fr.bookService));
-    await tapAndSettle(tester, byName('booking-profile-P1'));
-    await tapAndSettle(tester, find.text(fr.continueButton));
+    await tapAndSettle(tester, byName('booking-edit-address'));
 
     await tapAndSettle(tester, byName('booking-address-A2'));
     await tapAndSettle(tester, find.text(fr.continueButton));
 
     expect(find.text(fr.bookingAddressNotCovered), findsOneWidget);
     expect(find.text(fr.bookingStepSlotTitle), findsNothing);
+
+    // Modification abandonnée : l'adresse d'avant est gardée.
+    await tapAndSettle(tester, find.byType(BackButton));
+    expect(find.text(fr.bookingStepSlotTitle), findsOneWidget);
+    expect(find.textContaining('12 rue Al Massira'), findsOneWidget);
+  });
+
+  testWidgets('au récapitulatif, chaque choix se modifie et l on y revient aussitôt', (tester) async {
+    final env = Env();
+    await env.pump(tester);
+    await openService(tester, 'pansement');
+    await tapAndSettle(tester, find.text(fr.bookService));
+    await env.reachSummary(tester);
+
+    // Changer de jour puis renoncer ne transforme pas la demande en « dès que possible ».
+    await tapAndSettle(tester, byName('booking-edit-slot'));
+    await tapAndSettle(tester, byName('booking-day-${apiDate(DateTime.now().add(const Duration(days: 2)))}'));
+    await tapAndSettle(tester, find.byType(BackButton));
+    expect(find.text(fr.bookingStepSummaryTitle), findsOneWidget);
+    expect(find.textContaining('09:30'), findsOneWidget);
+
+    await tapAndSettle(tester, byName('booking-edit-slot'));
+    await tapAndSettle(tester, find.text('10:00'));
+    await tapAndSettle(tester, find.text(fr.continueButton));
+    expect(find.text(fr.bookingStepSummaryTitle), findsOneWidget);
+    expect(find.textContaining('10:00'), findsOneWidget);
+
+    // Le premier écran montré était le créneau : le retour y quitte la réservation.
+    await tapAndSettle(tester, find.byType(BackButton));
+    await tapAndSettle(tester, find.byType(BackButton));
+    expect(find.text(fr.bookService), findsOneWidget);
   });
 
   testWidgets('sans patient enregistré, l écran invite à en ajouter un', (tester) async {
@@ -465,13 +485,16 @@ void main() {
       await openService(tester, 'pansement');
       await tapAndSettle(tester, find.text(fr.bookService));
 
+      await tapAndSettle(tester, byName('booking-edit-patient'));
       await tapAndSettle(tester, find.text(fr.profileAdd));
       await tapAndSettle(tester, byName('relationship-PatientRelationship.child'));
       await tester.enterText(byName('first-name-field'), 'Inès');
       await tester.enterText(byName('last-name-field'), 'Benali');
       await tapAndSettle(tester, find.text(fr.save));
-      expect(find.text(fr.bookingStepAddressTitle), findsOneWidget);
+      expect(find.text(fr.bookingStepSlotTitle), findsOneWidget);
+      expect(find.text('Inès Benali'), findsOneWidget);
 
+      await tapAndSettle(tester, byName('booking-edit-address'));
       await tapAndSettle(tester, find.text(fr.addressAdd));
       await tester.enterText(byName('address-label-field'), 'École');
       await tester.enterText(byName('address-line-field'), '3 rue Taouima');
@@ -497,8 +520,6 @@ void main() {
     await env.pump(tester);
     await openService(tester, 'pansement');
     await tapAndSettle(tester, find.text(fr.bookService));
-    await tapAndSettle(tester, find.text(fr.continueButton));
-    await tapAndSettle(tester, find.text(fr.continueButton));
 
     expect(find.text('09:30'), findsOneWidget);
     await tapAndSettle(tester, byName('booking-day-${apiDate(DateTime.now())}'));
@@ -647,6 +668,15 @@ void main() {
     expect(find.text(fr.statusEnRoute), findsOneWidget);
     expect(find.text('Samira\nInfirmier'), findsOneWidget);
     expect(find.text(fr.trackingEta(7)), findsOneWidget);
+
+    // La carte montre le domicile et le soignant, et s'agrandit d'un geste.
+    expect(find.byTooltip(fr.mapHome), findsOneWidget);
+    expect(find.byTooltip(fr.mapCaregiver), findsOneWidget);
+    await tapAndSettle(tester, byName('map-open'));
+    expect(byName('map-recenter'), findsOneWidget);
+    expect(byName('map-directions'), findsNothing, reason: 'le patient est déjà chez lui');
+    await tapAndSettle(tester, byName('map-recenter'));
+    await tapAndSettle(tester, find.byType(BackButton));
     expect(byName('booking-report'), findsNothing);
 
     // Le soignant arrive : la fiche se met à jour d'elle-même.
@@ -764,13 +794,8 @@ void main() {
     await openService(tester, 'pansement');
     await tapAndSettle(tester, find.text(ar.bookService));
 
-    expect(find.text(ar.bookingStepPatientTitle), findsOneWidget);
-    expect(Directionality.of(tester.element(find.text(ar.bookingStepPatientTitle))), TextDirection.rtl);
-
-    await tapAndSettle(tester, byName('booking-profile-P1'));
-    await tapAndSettle(tester, find.text(ar.continueButton));
-    await tapAndSettle(tester, byName('booking-address-A1'));
-    await tapAndSettle(tester, find.text(ar.continueButton));
+    expect(find.text(ar.bookingStepSlotTitle), findsOneWidget);
+    expect(Directionality.of(tester.element(find.text(ar.bookingStepSlotTitle))), TextDirection.rtl);
 
     expect(find.text('09:30'), findsOneWidget);
     expect(find.text(ar.slotNadorTime), findsOneWidget);

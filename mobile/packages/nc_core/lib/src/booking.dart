@@ -161,6 +161,8 @@ class Booking {
     required this.canCancel,
     this.addressLabel,
     this.addressLine,
+    this.addressLatitude,
+    this.addressLongitude,
     this.hasPrescription = false,
     this.cancellationFeeIfCancelledNow,
     this.cancellationFee,
@@ -189,6 +191,8 @@ class Booking {
       patientName: '${patient['first_name'] ?? ''} ${patient['last_name'] ?? ''}'.trim(),
       addressLabel: address['label'] as String?,
       addressLine: address['line'] as String?,
+      addressLatitude: (address['latitude'] as num?)?.toDouble(),
+      addressLongitude: (address['longitude'] as num?)?.toDouble(),
       price: PriceQuote.fromJson((json['price'] as Map<String, dynamic>?) ?? const <String, dynamic>{}),
       hasPrescription: (json['has_prescription'] as bool?) ?? false,
       canCancel: (json['can_cancel'] as bool?) ?? false,
@@ -218,6 +222,8 @@ class Booking {
   final String patientName;
   final String? addressLabel;
   final String? addressLine;
+  final double? addressLatitude;
+  final double? addressLongitude;
   final PriceQuote price;
   final bool hasPrescription;
   final bool canCancel;

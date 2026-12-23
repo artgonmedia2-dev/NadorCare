@@ -466,5 +466,13 @@
   "activityWeeksEmpty": "لم تُنجَز أي مهمة خلال الأسابيع الثمانية الأخيرة.",
   "missionDirections": "الطريق إلى المريض",
   "callNumber": "الاتصال بالرقم {number}",
-  "openExternalFailed": "لا يوجد تطبيق يمكنه فتح هذا الرابط على هذا الهاتف."
+  "openExternalFailed": "لا يوجد تطبيق يمكنه فتح هذا الرابط على هذا الهاتف.",
+  "emergencyCallNow": "خطر على الحياة؟ اتصل فورا:",
+  "callTeam": "اتصل بفريقنا",
+  "change": "تعديل",
+  "mapOpen": "تكبير الخريطة",
+  "mapHome": "منزل المريض",
+  "mapCaregiver": "موقع المعالج",
+  "mapRecenter": "إعادة توسيط الخريطة",
+  "mapTitle": "الخريطة"
 }

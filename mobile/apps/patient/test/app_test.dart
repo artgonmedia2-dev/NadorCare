@@ -42,8 +42,8 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 1), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 40));
 
     expect(find.text(ar.homeGreeting('Fatima')), findsOneWidget);
-    expect(find.text(ar.emergencyNotice), findsOneWidget);
-    expect(Directionality.of(tester.element(find.text(ar.emergencyNotice))), TextDirection.rtl);
+    expect(find.text(ar.emergencyCallNow), findsOneWidget);
+    expect(Directionality.of(tester.element(find.text(ar.emergencyCallNow))), TextDirection.rtl);
     expect(find.byTooltip(ar.settingsOpen), findsOneWidget);
   });
 }

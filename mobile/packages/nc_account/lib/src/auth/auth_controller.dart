@@ -78,26 +78,30 @@ class AuthController extends Notifier<AuthState> {
     await _clear();
   }
 
+  /// Ouvre tout de suite l'application avec le dernier compte connu, puis le vérifie auprès du
+  /// serveur : l'accueil n'attend pas le réseau.
   Future<void> _restore() async {
     final storage = ref.read(sessionStorageProvider);
+    final cached = await storage.readUser();
+    final opened = cached == null ? null : AuthSignedIn(cached);
+    if (opened != null) {
+      state = opened;
+    }
+
+    // Déconnexion ou profil modifié pendant la vérification : la réponse est dépassée.
+    bool outdated() => !ref.mounted || (opened != null && !identical(state, opened));
 
     try {
       final user = await _api.me();
+      if (outdated()) {
+        return;
+      }
       await storage.saveUser(user);
       state = AuthSignedIn(user);
     } on ApiFailure catch (failure) {
-      if (failure.status == 401 || failure.status == 403) {
-        // Jeton expiré ou révoqué, compte suspendu.
+      // Jeton expiré ou révoqué, compte suspendu ; ou aucun compte connu pour ouvrir sans réseau.
+      if (!outdated() && (failure.status == 401 || failure.status == 403 || opened == null)) {
         await _clear();
-        return;
-      }
-
-      // Pas de réseau : on ouvre l'application avec le dernier compte connu.
-      final cached = await storage.readUser();
-      if (cached == null) {
-        await _clear();
-      } else {
-        state = AuthSignedIn(cached);
       }
     }
   }

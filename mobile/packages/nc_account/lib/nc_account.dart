@@ -10,6 +10,7 @@ export 'src/auth/auth_state.dart';
 export 'src/biometric_service.dart';
 export 'src/external_links.dart';
 export 'src/failure_message.dart';
+export 'src/location_map.dart';
 export 'src/location_service.dart';
 export 'src/providers.dart';
 export 'src/report_texts.dart';

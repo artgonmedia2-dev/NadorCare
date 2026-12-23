@@ -276,6 +276,16 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
                     ? l10n.trackingOnTheWay
                     : l10n.trackingEta(booking.tracking!.etaMinutes!),
               ),
+              if (booking.addressLatitude != null && booking.addressLongitude != null) ...<Widget>[
+                const SizedBox(height: NcSpacing.sm),
+                LocationMapPreview(
+                  home: (latitude: booking.addressLatitude!, longitude: booking.addressLongitude!),
+                  caregiver: bookingDetailProvider(widget.bookingId).select((detail) {
+                    final tracking = detail.value?.tracking;
+                    return tracking == null ? null : (latitude: tracking.latitude, longitude: tracking.longitude);
+                  }),
+                ),
+              ],
             ],
             const SizedBox(height: NcSpacing.md),
             ?_progress(l10n, booking),

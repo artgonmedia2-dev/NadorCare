@@ -1612,4 +1612,28 @@ class NcLocalizationsFr extends NcLocalizations {
   @override
   String get openExternalFailed =>
       'Aucune application ne peut ouvrir ce lien sur ce téléphone.';
+
+  @override
+  String get emergencyCallNow => 'Danger vital ? Appelez tout de suite :';
+
+  @override
+  String get callTeam => 'Appeler notre équipe';
+
+  @override
+  String get change => 'Modifier';
+
+  @override
+  String get mapOpen => 'Agrandir la carte';
+
+  @override
+  String get mapHome => 'Domicile du patient';
+
+  @override
+  String get mapCaregiver => 'Position du soignant';
+
+  @override
+  String get mapRecenter => 'Recentrer la carte';
+
+  @override
+  String get mapTitle => 'Carte';
 }

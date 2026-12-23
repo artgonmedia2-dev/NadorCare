@@ -8,11 +8,14 @@ import '../pro_providers.dart';
 
 /// Trajet en cours : mission suivie, durée restante, et si la position a pu être lue.
 class JourneyState {
-  const JourneyState({this.missionId, this.etaSeconds, this.locationUnavailable = false});
+  const JourneyState({this.missionId, this.etaSeconds, this.position, this.locationUnavailable = false});
 
   /// Mission pour laquelle la position est partagée ; `null` hors trajet.
   final String? missionId;
   final int? etaSeconds;
+
+  /// Dernière position envoyée, montrée sur la carte de la mission.
+  final GeoPoint? position;
 
   /// Localisation refusée, coupée ou introuvable : le patient ne voit pas l'arrivée.
   final bool locationUnavailable;
@@ -79,7 +82,7 @@ class JourneyTracker extends Notifier<JourneyState> {
           .read(proApiProvider)
           .sendLocation(missionId, latitude: position.latitude, longitude: position.longitude);
       if (ref.mounted && state.missionId == missionId) {
-        state = JourneyState(missionId: missionId, etaSeconds: eta);
+        state = JourneyState(missionId: missionId, etaSeconds: eta, position: position);
       }
     } on ApiFailure catch (failure) {
       // Le serveur n'attend plus de position (arrivée pointée, mission retirée) : on arrête.

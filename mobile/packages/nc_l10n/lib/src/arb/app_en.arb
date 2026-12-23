@@ -466,5 +466,13 @@
   "activityWeeksEmpty": "No missions completed in the last eight weeks.",
   "missionDirections": "Directions",
   "callNumber": "Call {number}",
-  "openExternalFailed": "No app on this phone can open this link."
+  "openExternalFailed": "No app on this phone can open this link.",
+  "emergencyCallNow": "Life in danger? Call right away:",
+  "callTeam": "Call our team",
+  "change": "Change",
+  "mapOpen": "Enlarge the map",
+  "mapHome": "Patient's home",
+  "mapCaregiver": "Caregiver's position",
+  "mapRecenter": "Recentre the map",
+  "mapTitle": "Map"
 }

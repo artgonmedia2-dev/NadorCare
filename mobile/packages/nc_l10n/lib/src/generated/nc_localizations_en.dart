@@ -1591,4 +1591,28 @@ class NcLocalizationsEn extends NcLocalizations {
 
   @override
   String get openExternalFailed => 'No app on this phone can open this link.';
+
+  @override
+  String get emergencyCallNow => 'Life in danger? Call right away:';
+
+  @override
+  String get callTeam => 'Call our team';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get mapOpen => 'Enlarge the map';
+
+  @override
+  String get mapHome => 'Patient\'s home';
+
+  @override
+  String get mapCaregiver => 'Caregiver\'s position';
+
+  @override
+  String get mapRecenter => 'Recentre the map';
+
+  @override
+  String get mapTitle => 'Map';
 }

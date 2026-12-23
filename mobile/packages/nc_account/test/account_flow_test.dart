@@ -126,11 +126,12 @@ void main() {
     expect(find.byKey(const ValueKey<String>('home')), findsOneWidget);
   });
 
-  testWidgets('l écran du numéro rappelle que le service ne remplace pas les urgences', (tester) async {
+  testWidgets('l écran du numéro donne les numéros d urgence à toucher', (tester) async {
     await TestEnvironment().pumpApp(tester);
 
-    expect(find.text(fr.emergencyNotice), findsOneWidget);
-    expect(fr.emergencyNotice, allOf(contains('141'), contains('15')));
+    expect(find.text(fr.emergencyCallNow), findsOneWidget);
+    expect(byName('call-141'), findsOneWidget);
+    expect(byName('call-15'), findsOneWidget);
   });
 
   testWidgets('un numéro trop court est refusé sans appeler le serveur', (tester) async {

@@ -41,7 +41,7 @@ class EmergencyNotice extends ConsumerWidget {
     final l10n = context.l10n;
 
     return NcNotice(
-      message: l10n.emergencyNotice,
+      message: l10n.emergencyCallNow,
       kind: NcNoticeKind.warning,
       action: Wrap(
         spacing: NcSpacing.sm,

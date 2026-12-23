@@ -255,6 +255,14 @@ class _MissionDetailScreenState extends ConsumerState<MissionDetailScreen> {
                     ),
                   if (!mission.isRemote && mission.latitude != null && mission.longitude != null) ...<Widget>[
                     const SizedBox(height: NcSpacing.sm),
+                    LocationMapPreview(
+                      home: (latitude: mission.latitude!, longitude: mission.longitude!),
+                      caregiver: journeyTrackerProvider.select(
+                        (journey) => journey.missionId == widget.missionId ? journey.position : null,
+                      ),
+                      locateMe: true,
+                    ),
+                    const SizedBox(height: NcSpacing.sm),
                     NcSecondaryButton(
                       key: const ValueKey<String>('mission-directions'),
                       label: l10n.missionDirections,

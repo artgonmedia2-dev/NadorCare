@@ -555,7 +555,6 @@ void main() {
       expect(tester.widget<Text>(find.text('+212 6 12 34 56 78')).textDirection, TextDirection.ltr);
       expect(find.text(fr.profileProfilesCount(1)), findsOneWidget);
       expect(find.text(fr.profileAddressesCount(0)), findsOneWidget);
-      expect(find.text(fr.emergencyNotice), findsOneWidget);
 
       await tapAndSettle(tester, byName('account-profiles'));
       expect(find.text('Karim Alaoui'), findsOneWidget);
