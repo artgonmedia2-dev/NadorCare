@@ -86,6 +86,7 @@ Points d'entrée obligatoires :
 - lire les données de santé d'un patient : `ReadPatientRecord` (vérifie le droit, journalise) ;
 - lire ou écrire un fichier privé : `EncryptedFileStore` ;
 - changer le statut d'une réservation : `TransitionBooking` ; créer une réservation : `CreateBooking` ; l'annuler : `CancelBooking` (calcule les frais) ;
+- effacer les ordonnances sans réservation : `Actions\Bookings\DiscardUnusedPrescriptions` (cinq en attente par compte, 24 heures ; commande `nadorcare:purge-prescriptions`) ;
 - savoir qui peut prendre une réservation : `Services\Assignment\ProfessionalMatcher` (seule source des conditions d'éligibilité) ; affecter : `Actions\Assignment\AssignProfessional` (seule la coordination affecte ; fixe l'heure limite de confirmation), réponse du soignant : `RespondToAssignment` (confirmer, ou signaler son indisponibilité avec un `DeclineReason`), retrait par la coordination : `UnassignProfessional` ; demandes à réaffecter : `Booking::needsReassignment()` ;
 - savoir si un utilisateur a des droits sur une mission en tant que soignant : `User::caregiverId()` (`null` s'il est suspendu : il garde son dossier, plus ses missions ni ses patients), jamais `professional()->value('id')` ;
 - faire entrer un soignant dans l'équipe, modifier sa fiche, l'inviter : `Actions\Professionals\ManageTeam` (seul moyen de créer une fiche ; permission `professionals.manage`, coordinateur et administrateur) ;

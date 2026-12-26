@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Bookings;
 
+use App\Actions\Bookings\DiscardUnusedPrescriptions;
 use App\Enums\AccessAction;
 use App\Enums\BookingStatus;
 use App\Enums\Role;
@@ -13,12 +14,14 @@ use App\Models\PatientProfile;
 use App\Models\Service;
 use App\Models\Surcharge;
 use App\Models\User;
+use App\Services\Files\EncryptedFileStore;
 use App\Services\Settings\Settings;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -287,6 +290,56 @@ class BookingApiTest extends TestCase
 
         $this->post('/api/v1/files/prescriptions', ['file' => UploadedFile::fake()->create('gros.pdf', 11000, 'application/pdf')], ['Accept' => 'application/json'])
             ->assertStatus(422);
+    }
+
+    private function uploadPrescription(): TestResponse
+    {
+        return $this->post('/api/v1/files/prescriptions', ['file' => UploadedFile::fake()->image('ordonnance.jpg')], ['Accept' => 'application/json']);
+    }
+
+    public function test_unused_prescriptions_are_capped_without_touching_the_booked_one(): void
+    {
+        $booked = $this->uploadPrescription()->json('data.id');
+        $this->postJson('/api/v1/bookings', $this->payload(['prescription_file_id' => $booked]))->assertCreated();
+        $someoneElses = app(EncryptedFileStore::class)->store('autre', 'prescription', 'image/jpeg', uploader: $this->userWithRole(Role::Patient));
+
+        $uploaded = [];
+        foreach (range(1, DiscardUnusedPrescriptions::MAX_PER_USER + 1) as $ignored) {
+            $uploaded[] = $this->uploadPrescription()->assertCreated()->json('data.id');
+        }
+
+        // La plus ancienne ordonnance en attente laisse sa place ; la réservation garde la sienne.
+        $this->assertEqualsCanonicalizing(
+            [$booked, $someoneElses->id, ...array_slice($uploaded, 1)],
+            DB::table('files')->where('category', 'prescription')->pluck('id')->all(),
+        );
+        $this->assertCount(DiscardUnusedPrescriptions::MAX_PER_USER + 2, Storage::disk('local')->allFiles('prescription'));
+    }
+
+    public function test_prescription_uploads_are_rate_limited_per_account(): void
+    {
+        foreach (range(1, 10) as $ignored) {
+            $this->uploadPrescription()->assertCreated();
+        }
+        $this->uploadPrescription()->assertStatus(429)->assertJsonPath('code', 'too_many_requests');
+
+        Sanctum::actingAs($this->userWithRole(Role::Patient), ['app:patient']);
+        $this->uploadPrescription()->assertCreated();
+    }
+
+    public function test_the_daily_cleanup_erases_only_old_prescriptions_without_booking(): void
+    {
+        $booked = $this->uploadPrescription()->json('data.id');
+        $this->postJson('/api/v1/bookings', $this->payload(['prescription_file_id' => $booked]))->assertCreated();
+        $this->uploadPrescription();
+        $photo = app(EncryptedFileStore::class)->store('photo', 'report_photo', 'image/jpeg');
+
+        $this->travel(25)->hours();
+        $recent = $this->uploadPrescription()->json('data.id');
+        $this->artisan('nadorcare:purge-prescriptions')->assertSuccessful();
+
+        $this->assertEqualsCanonicalizing([$booked, $photo->id, $recent], DB::table('files')->pluck('id')->all());
+        $this->assertCount(2, Storage::disk('local')->allFiles('prescription'));
     }
 
     // --- Prix ---

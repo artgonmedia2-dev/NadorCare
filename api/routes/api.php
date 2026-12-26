@@ -80,7 +80,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::apiResource('patient-profiles', PatientProfileController::class);
         Route::apiResource('addresses', AddressController::class)->except('show');
 
-        Route::post('/files/prescriptions', [PrescriptionController::class, 'store'])->name('prescriptions.store');
+        Route::post('/files/prescriptions', [PrescriptionController::class, 'store'])->middleware('throttle:prescriptions')->name('prescriptions.store');
 
         Route::get('/bookings/slots', [BookingController::class, 'slots'])->name('bookings.slots');
         Route::post('/bookings/quote', [BookingController::class, 'quote'])->name('bookings.quote');

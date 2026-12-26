@@ -1053,7 +1053,7 @@
         "/files/prescriptions": {
             "post": {
                 "operationId": "v1.prescriptions.store",
-                "description": "Photo ou PDF de l'ordonnance, \u00e0 envoyer avant de r\u00e9server un soin qui l'exige.\nLe fichier est chiffr\u00e9 avant d'\u00eatre stock\u00e9. L'identifiant renvoy\u00e9 se passe ensuite\ndans `prescription_file_id`.",
+                "description": "Photo ou PDF de l'ordonnance, \u00e0 envoyer avant de r\u00e9server un soin qui l'exige.\nLe fichier est chiffr\u00e9 avant d'\u00eatre stock\u00e9. L'identifiant renvoy\u00e9 se passe ensuite\ndans `prescription_file_id`. Sans r\u00e9servation, le fichier est effac\u00e9 apr\u00e8s 24 heures ;\nun compte garde au plus cinq ordonnances en attente, la plus ancienne \u00e9tant remplac\u00e9e.",
                 "summary": "D\u00e9poser une ordonnance",
                 "tags": [
                     "R\u00e9servations"
@@ -1109,6 +1109,25 @@
                                     },
                                     "required": [
                                         "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
                                     ]
                                 }
                             }

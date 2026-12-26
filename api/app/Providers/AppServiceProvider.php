@@ -57,6 +57,12 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinutes(10, 10)->by('otp-verify:phone:'.$this->phoneKey($request)),
             Limit::perMinute(20)->by('otp-verify:ip:'.$request->ip()),
         ]);
+
+        // Ordonnances : 10 Mo chacune, chiffrées par le serveur.
+        RateLimiter::for('prescriptions', fn (Request $request) => [
+            Limit::perMinutes(10, 10)->by('prescriptions:short:'.$request->user()?->getKey()),
+            Limit::perDay(30)->by('prescriptions:day:'.$request->user()?->getKey()),
+        ]);
     }
 
     /**
