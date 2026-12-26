@@ -2,6 +2,7 @@
 
 namespace App\Actions\Professionals;
 
+use App\Enums\Permission;
 use App\Enums\VerificationStatus;
 use App\Exceptions\ApiException;
 use App\Models\Professional;
@@ -24,6 +25,8 @@ class ReviewProfessional
 
     public function approveDocument(ProfessionalDocument $document, User $reviewer): ProfessionalDocument
     {
+        $reviewer->requirePermission(Permission::ProfessionalsVerify);
+
         // Un justificatif déjà périmé ne peut pas être approuvé.
         if ($document->expires_at !== null && $document->expires_at->isBefore(today())) {
             throw new ApiException('document_expired');
@@ -44,6 +47,8 @@ class ReviewProfessional
 
     public function rejectDocument(ProfessionalDocument $document, User $reviewer, string $reason): ProfessionalDocument
     {
+        $reviewer->requirePermission(Permission::ProfessionalsVerify);
+
         return DB::transaction(fn () => $this->decide($document, $reviewer, ProfessionalDocument::STATUS_REJECTED, $reason));
     }
 
@@ -53,6 +58,8 @@ class ReviewProfessional
      */
     public function verify(Professional $professional, User $reviewer): Professional
     {
+        $reviewer->requirePermission(Permission::ProfessionalsVerify);
+
         if (! in_array($professional->verification_status, [VerificationStatus::Submitted, VerificationStatus::UnderReview], true)) {
             throw new ApiException('professional_file_not_submitted', 409);
         }
@@ -75,6 +82,8 @@ class ReviewProfessional
      */
     public function reject(Professional $professional, User $reviewer, string $reason): Professional
     {
+        $reviewer->requirePermission(Permission::ProfessionalsVerify);
+
         if (! in_array($professional->verification_status, [VerificationStatus::Submitted, VerificationStatus::UnderReview], true)) {
             throw new ApiException('professional_file_not_submitted', 409);
         }
@@ -87,6 +96,8 @@ class ReviewProfessional
      */
     public function suspend(Professional $professional, User $reviewer, string $reason): Professional
     {
+        $reviewer->requirePermission(Permission::ProfessionalsVerify);
+
         if ($professional->verification_status !== VerificationStatus::Verified) {
             throw new ApiException('professional_not_verified', 409);
         }
@@ -96,6 +107,8 @@ class ReviewProfessional
 
     public function reinstate(Professional $professional, User $reviewer): Professional
     {
+        $reviewer->requirePermission(Permission::ProfessionalsVerify);
+
         if ($professional->verification_status !== VerificationStatus::Suspended) {
             throw new ApiException('professional_not_suspended', 409);
         }

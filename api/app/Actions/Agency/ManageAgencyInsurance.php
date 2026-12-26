@@ -2,6 +2,7 @@
 
 namespace App\Actions\Agency;
 
+use App\Enums\Permission;
 use App\Models\AgencyInsurance;
 use App\Models\User;
 use App\Services\Audit\AuditLogger;
@@ -28,6 +29,8 @@ class ManageAgencyInsurance
      */
     public function save(?AgencyInsurance $insurance, User $actor, array $data, ?array $attestation = null): AgencyInsurance
     {
+        $actor->requirePermission(Permission::ProfessionalsVerify);
+
         return DB::transaction(function () use ($insurance, $actor, $data, $attestation) {
             $created = $insurance === null;
             $insurance ??= new AgencyInsurance;

@@ -41,6 +41,8 @@ class ManageTeam
      */
     public function create(User $actor, array $data): Professional
     {
+        $actor->requirePermission(Permission::ProfessionalsManage);
+
         $phone = PhoneNumber::normalize($data['phone']);
 
         if ($phone === null) {
@@ -92,6 +94,8 @@ class ManageTeam
      */
     public function update(Professional $professional, User $actor, array $data): Professional
     {
+        $actor->requirePermission(Permission::ProfessionalsManage);
+
         $phone = PhoneNumber::normalize($data['phone']);
 
         if ($phone === null) {
@@ -143,6 +147,8 @@ class ManageTeam
      */
     public function invite(Professional $professional, User $actor): Professional
     {
+        $actor->requirePermission(Permission::ProfessionalsManage);
+
         $user = User::query()->findOrFail($professional->user_id);
 
         if (! $user->isActive()) {
@@ -169,6 +175,8 @@ class ManageTeam
      */
     public function depositDocument(Professional $professional, User $actor, string $type, string $contents, string $mime, ?string $expiresAt): ProfessionalDocument
     {
+        $actor->requirePermission(Permission::ProfessionalsManage);
+
         return DB::transaction(function () use ($professional, $actor, $type, $contents, $mime, $expiresAt) {
             $document = $this->file->uploadDocument($professional, $type, $contents, $mime, $expiresAt, $actor);
 
@@ -187,6 +195,8 @@ class ManageTeam
      */
     public function submitFile(Professional $professional, User $actor): Professional
     {
+        $actor->requirePermission(Permission::ProfessionalsManage);
+
         $submitted = $this->file->submit($professional);
 
         $this->audit->record('team.file_submitted', $submitted, $actor);

@@ -2,6 +2,7 @@
 
 namespace App\Actions\Finance;
 
+use App\Enums\Permission;
 use App\Exceptions\ApiException;
 use App\Models\CaregiverRemuneration;
 use App\Models\CashHandover;
@@ -33,6 +34,8 @@ class ManageCaregiverAccount
      */
     public function recordHandover(Professional $professional, User $actor, int $amount, string $handedOn, ?string $note = null): CashHandover
     {
+        $actor->requirePermission(Permission::PayoutsManage);
+
         $timezone = (string) config('nadorcare.timezone');
         $day = CarbonImmutable::createFromFormat('!Y-m-d', $handedOn, $timezone);
 
@@ -74,6 +77,8 @@ class ManageCaregiverAccount
      */
     public function setRemuneration(Professional $professional, User $actor, string $period, int $amount, ?string $note = null): CaregiverRemuneration
     {
+        $actor->requirePermission(Permission::PayoutsManage);
+
         if ($amount < 0 || preg_match('/^\d{4}-\d{2}$/', $period) !== 1) {
             throw new ApiException('remuneration_invalid');
         }

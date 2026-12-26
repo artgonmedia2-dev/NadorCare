@@ -83,6 +83,7 @@ Organisation de `/api/app` :
 
 Points d'entrée obligatoires :
 
+- réserver une action à une partie de l'équipe : `$actor->requirePermission(Permission::X)` en première ligne de l'action, en plus du contrôle de l'écran ;
 - lire les données de santé d'un patient : `ReadPatientRecord` (vérifie le droit, journalise) ;
 - lire ou écrire un fichier privé : `EncryptedFileStore` ;
 - changer le statut d'une réservation : `TransitionBooking` ; créer une réservation : `CreateBooking` ; l'annuler : `CancelBooking` (calcule les frais) ;

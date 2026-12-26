@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Enums\Permission;
 use App\Enums\Role;
 use App\Enums\UserStatus;
 use App\Enums\VerificationStatus;
+use App\Exceptions\ApiException;
 use Database\Factories\UserFactory;
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
@@ -126,6 +128,16 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     public function isActive(): bool
     {
         return $this->status === UserStatus::Active;
+    }
+
+    /**
+     * À appeler au début d'une action réservée à l'équipe : le droit ne dépend pas de l'écran.
+     */
+    public function requirePermission(Permission $permission): void
+    {
+        if (! $this->can($permission->value)) {
+            throw new ApiException('forbidden', 403);
+        }
     }
 
     public function isStaff(): bool

@@ -2,6 +2,7 @@
 
 namespace App\Actions\Professionals;
 
+use App\Enums\Permission;
 use App\Enums\ScheduleRequestKind;
 use App\Enums\ScheduleRequestStatus;
 use App\Exceptions\ApiException;
@@ -39,6 +40,8 @@ class ManagePlanning
      */
     public function set(Professional $professional, User $actor, array $zoneIds, array $slots): void
     {
+        $actor->requirePermission(Permission::ProfessionalsManage);
+
         $slots = self::normalize($slots);
 
         DB::transaction(function () use ($professional, $actor, $zoneIds, $slots) {
@@ -121,6 +124,8 @@ class ManagePlanning
      */
     public function accept(ScheduleRequest $request, User $actor): ScheduleRequest
     {
+        $actor->requirePermission(Permission::ProfessionalsManage);
+
         return DB::transaction(function () use ($request, $actor) {
             $locked = $this->lockPending($request);
 
@@ -135,6 +140,8 @@ class ManagePlanning
 
     public function refuse(ScheduleRequest $request, User $actor, ?string $reason = null): ScheduleRequest
     {
+        $actor->requirePermission(Permission::ProfessionalsManage);
+
         return DB::transaction(fn () => $this->close(
             $this->lockPending($request), $actor, ScheduleRequestStatus::Refused, self::clean($reason),
         ));
