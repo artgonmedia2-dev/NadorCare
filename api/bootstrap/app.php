@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\TrustSiteRelay;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -28,7 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->api(prepend: [SetLocale::class]);
+        $middleware->api(prepend: [TrustSiteRelay::class, SetLocale::class]);
         $middleware->throttleApi('api');
         $middleware->alias(['ability' => CheckForAnyAbility::class]);
     })

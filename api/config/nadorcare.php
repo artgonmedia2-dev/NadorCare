@@ -22,6 +22,9 @@ return [
         'static_phones' => array_filter(array_map('trim', explode(',', (string) env('OTP_STATIC_PHONES', '')))),
     ],
 
+    // Clé partagée avec le site public, qui transmet ainsi l'adresse de ses visiteurs. Vide : adresse ignorée.
+    'site_relay_key' => env('SITE_RELAY_KEY'),
+
     // Plafonds par compte, contre les abus.
     'limits' => [
         'patient_profiles' => (int) env('LIMIT_PATIENT_PROFILES', 10),

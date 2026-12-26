@@ -10,6 +10,7 @@ use App\Models\OtpCode;
 use App\Models\Professional;
 use App\Models\User;
 use App\Services\Auth\OtpService;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class OtpLoginTest extends TestCase
@@ -334,6 +335,35 @@ class OtpLoginTest extends TestCase
         $this->app->detectEnvironment(fn () => 'production');
         $this->requestOtp('+212600000103');
         $this->verify(['phone' => '+212600000103', 'code' => '1234567'])->assertStatus(422);
+    }
+
+    public function test_visitors_of_the_site_do_not_share_one_address(): void
+    {
+        config(['nadorcare.site_relay_key' => 'cle-partagee']);
+        $ask = fn (int $n, string $ip, string $key = 'cle-partagee') => $this->requestOtp(
+            sprintf('+2126000005%02d', $n), ['X-Site-Relay-Key' => $key, 'X-Site-Visitor-Ip' => $ip],
+        );
+
+        foreach (range(1, 10) as $n) {
+            $ask($n, '203.0.113.1')->assertStatus(202);
+        }
+        $ask(11, '203.0.113.1')->assertStatus(429);
+        $ask(12, '203.0.113.2')->assertStatus(202);
+        $this->assertDatabaseHas('otp_codes', ['ip' => '203.0.113.2']);
+    }
+
+    public function test_a_visitor_address_without_the_right_key_is_ignored(): void
+    {
+        foreach (['cle-partagee' => 'fausse', '' => ''] as $configured => $sent) {
+            config(['nadorcare.site_relay_key' => $configured]);
+            $this->requestOtp(self::PHONE, ['X-Site-Relay-Key' => $sent, 'X-Site-Visitor-Ip' => '203.0.113.3'])->assertStatus(202);
+            $this->travel(2)->minutes();
+        }
+
+        config(['nadorcare.site_relay_key' => 'cle-partagee']);
+        $this->requestOtp(self::PHONE, ['X-Site-Relay-Key' => 'cle-partagee', 'X-Site-Visitor-Ip' => 'pas une adresse'])->assertStatus(202);
+
+        $this->assertSame(['127.0.0.1'], DB::table('otp_codes')->distinct()->pluck('ip')->all());
     }
 
     public function test_the_token_expires_and_logout_revokes_it(): void

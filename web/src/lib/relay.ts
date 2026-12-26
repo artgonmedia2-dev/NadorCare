@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { headers as requestHeaders } from 'next/headers';
 import { NextResponse, type NextRequest } from 'next/server';
 
 import { apiBaseUrl } from './server-api';
@@ -22,12 +23,26 @@ export function languageOf(request: NextRequest): string {
   return /^(fr|ar|en)$/.test(value) ? value : 'fr';
 }
 
+/**
+ * Adresse du visiteur, pour que l'API règle ses limites par personne et non pour tout le site.
+ * La dernière adresse de la liste est celle qu'ajoute l'hébergeur : les précédentes se falsifient.
+ */
+async function visitorHeaders(): Promise<Record<string, string>> {
+  const key = process.env.SITE_RELAY_KEY?.trim();
+  const ip = (await requestHeaders()).get('x-forwarded-for')?.split(',').at(-1)?.trim();
+  return key && ip ? { 'X-Site-Relay-Key': key, 'X-Site-Visitor-Ip': ip } : {};
+}
+
 /** Appelle l'API et renvoie son corps JSON avec son code d'état. */
 export async function callApi(
   path: string,
   init: { method: string; language: string; token?: string | null; body?: BodyInit | null; contentType?: string | null },
 ): Promise<{ status: number; json: Record<string, unknown> }> {
-  const headers: Record<string, string> = { Accept: 'application/json', 'Accept-Language': init.language };
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+    'Accept-Language': init.language,
+    ...(await visitorHeaders()),
+  };
   if (init.token) {
     headers.Authorization = `Bearer ${init.token}`;
   }
