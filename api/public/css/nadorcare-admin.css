@@ -141,7 +141,7 @@
 .nc-status-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 /* --- Planning de l'équipe --- */
-.nc-planning { width: 100%; min-width: 64rem; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.nc-planning { width: 100%; min-width: 56rem; border-collapse: separate; border-spacing: 0; font-size: 14px; }
 .nc-planning th, .nc-planning td { border-bottom: 1px solid var(--nc-border); vertical-align: top; padding: 10px 8px; text-align: start; }
 .nc-planning td + td, .nc-planning th + th { border-inline-start: 1px solid var(--nc-border); }
 .nc-planning thead th { background: #eaf1ef; font-weight: 600; color: var(--nc-text-muted); }

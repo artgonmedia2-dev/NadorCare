@@ -10,6 +10,7 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Str;
 
 /**
  * Fiche d'un professionnel : identité, profession, état du dossier, puis ses justificatifs.
@@ -17,6 +18,12 @@ use Filament\Schemas\Schema;
 class ViewProfessional extends ViewRecord
 {
     protected static string $resource = ProfessionalResource::class;
+
+    /** Le nom du soignant : on sait de qui il s'agit sans lire la fiche. */
+    public function getTitle(): string
+    {
+        return $this->getRecord()->user->name ?? Str::ucfirst(__('admin.professionals.label'));
+    }
 
     protected function getHeaderActions(): array
     {
@@ -26,7 +33,7 @@ class ViewProfessional extends ViewRecord
     public function infolist(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make(__('admin.professionals.label'))
+            Section::make(Str::ucfirst(__('admin.professionals.label')))
                 ->columns(2)
                 ->schema([
                     TextEntry::make('user.name')

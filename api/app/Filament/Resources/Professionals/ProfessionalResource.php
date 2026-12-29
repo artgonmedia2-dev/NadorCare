@@ -41,6 +41,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 /**
  * Dossiers des professionnels (cahier des charges §6) : vérification des justificatifs,
@@ -86,7 +87,7 @@ class ProfessionalResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make(__('admin.professionals.label'))
+            Section::make(Str::ucfirst(__('admin.professionals.label')))
                 ->columns(2)
                 ->schema([
                     TextInput::make('name')

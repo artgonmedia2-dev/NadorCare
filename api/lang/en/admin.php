@@ -93,7 +93,7 @@ return [
     'schedule_requests' => [
         'nav' => 'Schedule requests',
         'label' => 'schedule request',
-        'plural' => 'schedule requests',
+        'plural' => 'Schedule requests',
         'caregiver' => 'Caregiver',
         'kind' => 'Request',
         'detail' => 'Details',

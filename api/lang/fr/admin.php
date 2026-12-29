@@ -93,7 +93,7 @@ return [
     'schedule_requests' => [
         'nav' => 'Demandes de planning',
         'label' => 'demande de planning',
-        'plural' => 'demandes de planning',
+        'plural' => 'Demandes de planning',
         'caregiver' => 'Soignant',
         'kind' => 'Demande',
         'detail' => 'Détail',
