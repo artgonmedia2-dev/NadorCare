@@ -5,16 +5,21 @@ import type { Locale } from '@/i18n/config';
  * s'affichent sur le site et dans les données structurées lues par les moteurs de recherche :
  * les garder vrais, et identiques à la fiche Google Business.
  */
-export const servedTowns: Record<Locale, string>[] = [
-  { fr: 'Nador', ar: 'الناظور', en: 'Nador' },
-  { fr: 'Beni Ensar', ar: 'بني انصار', en: 'Beni Ensar' },
-  { fr: 'Selouane', ar: 'سلوان', en: 'Selouane' },
-  { fr: 'Zeghanghane', ar: 'أزغنغان', en: 'Zeghanghane' },
-  { fr: 'Al Aroui', ar: 'العروي', en: 'Al Aroui' },
-  { fr: 'Zaio', ar: 'زايو', en: 'Zaio' },
-  { fr: 'Driouch', ar: 'الدريوش', en: 'Driouch' },
-  { fr: 'Midar', ar: 'ميضار', en: 'Midar' },
+export const servedTowns: (Record<Locale, string> & { slug: string })[] = [
+  { slug: 'nador', fr: 'Nador', ar: 'الناظور', en: 'Nador' },
+  { slug: 'beni-ensar', fr: 'Beni Ensar', ar: 'بني انصار', en: 'Beni Ensar' },
+  { slug: 'selouane', fr: 'Selouane', ar: 'سلوان', en: 'Selouane' },
+  { slug: 'zeghanghane', fr: 'Zeghanghane', ar: 'أزغنغان', en: 'Zeghanghane' },
+  { slug: 'al-aroui', fr: 'Al Aroui', ar: 'العروي', en: 'Al Aroui' },
+  { slug: 'zaio', fr: 'Zaio', ar: 'زايو', en: 'Zaio' },
+  { slug: 'driouch', fr: 'Driouch', ar: 'الدريوش', en: 'Driouch' },
+  { slug: 'midar', fr: 'Midar', ar: 'ميضار', en: 'Midar' },
 ];
+
+/** Page d'une ville. Nador n'en a pas d'autre que l'accueil : deux pages viseraient la même recherche. */
+export function townPath(locale: Locale, slug: string): string {
+  return slug === 'nador' ? `/${locale}` : `/${locale}/zones/${slug}`;
+}
 
 /** Tous les jours, de 8 h à 22 h (heure de Nador). */
 export const openingHours = { opens: '08:00', closes: '22:00' } as const;

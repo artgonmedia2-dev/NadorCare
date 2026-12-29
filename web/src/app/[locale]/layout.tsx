@@ -207,6 +207,9 @@ export default async function LocaleLayout({ children, params }: Props) {
                   <Link href={`/${locale}/tarifs`}>{t.navPrices}</Link>
                 </li>
                 <li>
+                  <Link href={`/${locale}/zones`}>{t.zonesNav}</Link>
+                </li>
+                <li>
                   <a href={googleProfileUrl} rel="noopener noreferrer" target="_blank">
                     {t.googleProfile}
                   </a>

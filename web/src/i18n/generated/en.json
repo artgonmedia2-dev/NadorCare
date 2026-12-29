@@ -254,5 +254,17 @@
   "faq9A": "Yes. A care assistant helps with washing or a bed bath, and a nurse handles pressure sore care, dressings and catheters. A home carer from our team can also stay with your relative, by day or by night.",
   "faqPriceQ": "How much does home care cost in Nador?",
   "faqPriceA": "Our home care starts at {price} in the daytime, travel within Nador included. The price of each care service is shown on the prices page, and the exact total is shown before you send your request.",
-  "serviceRelatedTitle": "Other care in the same category"
+  "serviceRelatedTitle": "Other care in the same category",
+  "zonesNav": "Towns we serve",
+  "zonesPageTitle": "Home care around Nador: the towns we serve",
+  "zonesPageIntro": "From Beni Ensar to Midar, our team provides care at home in eight towns in the provinces of Nador and Driouch, every day from 8 am to 10 pm.",
+  "zoneTitle": "Home care in {town}",
+  "zoneDistance": "about {km} km from Nador as the crow flies",
+  "zoneProvinceNador": "Nador Province",
+  "zoneProvinceDriouch": "Driouch Province",
+  "zoneCareTitle": "Home care in {town}: duration and price",
+  "zoneFaqTitle": "Questions about care in {town}",
+  "zonePriceQ": "Is the price the same in {town} as in Nador?",
+  "zonePriceA": "The prices shown are daytime prices, travel within Nador included. For {town}, we confirm the total, travel included, before the care. You pay the caregiver in cash.",
+  "zoneOthersTitle": "Other towns we serve"
 }

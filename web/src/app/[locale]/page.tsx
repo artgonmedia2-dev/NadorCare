@@ -3,11 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { Carousel } from '@/components/Carousel';
+import { ContactActions } from '@/components/ContactActions';
 import { Faq } from '@/components/Faq';
 import { QuickBook, type QuickBookGroup } from '@/components/QuickBook';
-import { CategoryIcon, ChatIcon, CheckIcon, ClockIcon, InfoIcon, PhoneIcon } from '@/components/icons';
+import { CategoryIcon, CheckIcon, ClockIcon, InfoIcon } from '@/components/icons';
 import { categoryPictures, Picture } from '@/components/Picture';
-import { contact, servedTowns } from '@/content/agency';
+import { servedTowns, townPath } from '@/content/agency';
 import { isLocale } from '@/i18n/config';
 import { fill, getDictionary } from '@/i18n/dictionary';
 import { formatDirhams } from '@/lib/format';
@@ -31,7 +32,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     notFound();
   }
   const t = getDictionary(locale);
-  const { phone, whatsapp } = contact();
   const [categories, services, surcharges] = await Promise.all([
     fetchPublic<CareCategory[]>('/catalogue/categories', locale),
     fetchPublic<CareService[]>('/catalogue/services', locale),
@@ -66,35 +66,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <h1 id="titre-accroche">{t.heroTitle}</h1>
             <p className="lead">{t.heroBody}</p>
             {/* Visiteur pressé : les horaires, puis appeler ou écrire, avant tout autre choix. */}
-            {(phone || whatsapp) && (
-              <div className="hero-urgent">
-                <p className="hero-hours">
-                  <ClockIcon size={18} />
-                  {t.heroAvailability}
-                </p>
-                <div className="hero-actions" data-contact-actions>
-                  {phone && (
-                    <a className="button button-primary button-large" href={`tel:${phone}`}>
-                      <PhoneIcon />
-                      {t.heroCall}
-                    </a>
-                  )}
-                  {whatsapp && (
-                    <a
-                      className="button button-secondary button-large"
-                      href={`https://wa.me/${whatsapp}`}
-                      rel="noopener noreferrer"
-                    >
-                      <ChatIcon />
-                      {t.heroWhatsapp}
-                    </a>
-                  )}
-                </div>
-                <p className="hero-emergency" role="note">
-                  {t.heroEmergency}
-                </p>
-              </div>
-            )}
+            <ContactActions t={t} />
             {quickGroups.length > 0 ? (
               <QuickBook locale={locale} t={t} groups={quickGroups} goLabel={isDemo() ? t.quickGoDemo : undefined} />
             ) : (
@@ -236,8 +208,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p className="lead">{t.zonesIntro}</p>
           <ul className="chips" aria-labelledby="titre-zones">
             {servedTowns.map((town) => (
-              <li key={town.fr} className="chip">
-                {town[locale]}
+              <li key={town.slug}>
+                {/* Nador : on est déjà sur sa page. */}
+                {town.slug === 'nador' ? (
+                  <span className="chip">{town[locale]}</span>
+                ) : (
+                  <Link className="chip" href={townPath(locale, town.slug)}>
+                    {town[locale]}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

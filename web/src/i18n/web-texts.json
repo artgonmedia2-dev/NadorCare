@@ -159,7 +159,19 @@
     "faq9A": "Oui. Un aide-soignant assure la toilette ou la douche au lit, un infirmier les soins d'escarres, les pansements et les sondes. Une garde-malade de notre équipe peut aussi rester auprès de votre proche, le jour ou la nuit.",
     "faqPriceQ": "Combien coûte un soin à domicile à Nador ?",
     "faqPriceA": "Nos soins à domicile commencent à {price} le jour, déplacement à Nador compris. Le tarif de chaque soin est affiché sur la page des tarifs, et le total exact vous est annoncé avant d'envoyer votre demande.",
-    "serviceRelatedTitle": "Autres soins de la même catégorie"
+    "serviceRelatedTitle": "Autres soins de la même catégorie",
+    "zonesNav": "Villes desservies",
+    "zonesPageTitle": "Soins à domicile autour de Nador : les villes desservies",
+    "zonesPageIntro": "De Beni Ensar à Midar, notre équipe soigne à domicile dans huit villes des provinces de Nador et de Driouch, tous les jours de 8 h à 22 h.",
+    "zoneTitle": "Soins à domicile à {town}",
+    "zoneDistance": "environ {km} km de Nador à vol d'oiseau",
+    "zoneProvinceNador": "Province de Nador",
+    "zoneProvinceDriouch": "Province de Driouch",
+    "zoneCareTitle": "Soins à domicile à {town} : durée et tarif",
+    "zoneFaqTitle": "Questions sur les soins à {town}",
+    "zonePriceQ": "Le tarif est-il le même à {town} qu'à Nador ?",
+    "zonePriceA": "Les tarifs affichés sont ceux du jour, déplacement à Nador compris. Pour {town}, nous vous confirmons le total, déplacement compris, avant le soin. Vous réglez en espèces au soignant.",
+    "zoneOthersTitle": "Autres villes desservies"
   },
   "en": {
     "siteName": "Azul Santé",
@@ -321,7 +333,19 @@
     "faq9A": "Yes. A care assistant helps with washing or a bed bath, and a nurse handles pressure sore care, dressings and catheters. A home carer from our team can also stay with your relative, by day or by night.",
     "faqPriceQ": "How much does home care cost in Nador?",
     "faqPriceA": "Our home care starts at {price} in the daytime, travel within Nador included. The price of each care service is shown on the prices page, and the exact total is shown before you send your request.",
-    "serviceRelatedTitle": "Other care in the same category"
+    "serviceRelatedTitle": "Other care in the same category",
+    "zonesNav": "Towns we serve",
+    "zonesPageTitle": "Home care around Nador: the towns we serve",
+    "zonesPageIntro": "From Beni Ensar to Midar, our team provides care at home in eight towns in the provinces of Nador and Driouch, every day from 8 am to 10 pm.",
+    "zoneTitle": "Home care in {town}",
+    "zoneDistance": "about {km} km from Nador as the crow flies",
+    "zoneProvinceNador": "Nador Province",
+    "zoneProvinceDriouch": "Driouch Province",
+    "zoneCareTitle": "Home care in {town}: duration and price",
+    "zoneFaqTitle": "Questions about care in {town}",
+    "zonePriceQ": "Is the price the same in {town} as in Nador?",
+    "zonePriceA": "The prices shown are daytime prices, travel within Nador included. For {town}, we confirm the total, travel included, before the care. You pay the caregiver in cash.",
+    "zoneOthersTitle": "Other towns we serve"
   },
   "ar": {
     "siteName": "أزول للصحة",
@@ -483,6 +507,18 @@
     "faq9A": "نعم. يتكفل مساعد في العلاج بالنظافة أو الاستحمام في السرير، والممرض بعلاج تقرحات الفراش والضمادات والقساطر. ويمكن أيضا لمرافقة مريض من فريقنا أن تبقى بجانب قريبكم، نهارا أو ليلا.",
     "faqPriceQ": "كم يكلف العلاج في المنزل بالناظور؟",
     "faqPriceA": "تبدأ أسعار علاجاتنا في المنزل من {price} نهارا، وتشمل التنقل داخل الناظور. سعر كل علاج معروض في صفحة الأسعار، ويظهر لكم المجموع الدقيق قبل إرسال طلبكم.",
-    "serviceRelatedTitle": "علاجات أخرى من نفس الفئة"
+    "serviceRelatedTitle": "علاجات أخرى من نفس الفئة",
+    "zonesNav": "المدن التي نغطيها",
+    "zonesPageTitle": "الرعاية في المنزل حول الناظور: المدن التي نغطيها",
+    "zonesPageIntro": "من بني انصار إلى ميضار، يقدم فريقنا العلاج في المنزل في ثماني مدن بإقليمي الناظور والدريوش، كل يوم من 8 صباحا إلى 10 ليلا.",
+    "zoneTitle": "الرعاية والعلاج في المنزل في {town}",
+    "zoneDistance": "نحو {km} كلم عن الناظور في خط مستقيم",
+    "zoneProvinceNador": "إقليم الناظور",
+    "zoneProvinceDriouch": "إقليم الدريوش",
+    "zoneCareTitle": "العلاجات في المنزل في {town}: المدة والسعر",
+    "zoneFaqTitle": "أسئلة حول العلاج في {town}",
+    "zonePriceQ": "هل السعر في {town} هو نفسه في الناظور؟",
+    "zonePriceA": "الأسعار المعروضة هي أسعار النهار، والتنقل داخل الناظور مشمول. بالنسبة إلى {town}، نؤكد لك المبلغ الإجمالي، مع التنقل، قبل العلاج. تدفع نقدا للمعالج.",
+    "zoneOthersTitle": "مدن أخرى نغطيها"
   }
 }

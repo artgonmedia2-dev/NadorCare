@@ -299,3 +299,30 @@ Ce qui pèsera le plus ensuite, et que le code ne peut pas faire :
 4. Une page par ville seulement avec un contenu propre (soignants sur place, délais, quartiers).
 5. Relire Search Console après quatre semaines : requêtes réelles, darija en lettres latines,
    néerlandais ou espagnol de la diaspora.
+
+## Plan sémantique local — 2026-12-29
+
+Les pages par ville, écartées jusqu'ici, existent depuis cette date, à une condition : un sujet et
+des faits propres à chaque ville (contenu dans `web/src/content/zones.ts`, sources en tête du
+fichier). Deux pages de ville partagent au plus 20 % de leurs suites de quatre mots.
+
+| Adresse | Recherche visée | Sujet propre à la ville | Fiches de soins liées |
+| --- | --- | --- | --- |
+| `/` (accueil) | soins à domicile Nador, infirmier à domicile Nador | page de Nador : pas de seconde page, qui lui ferait concurrence | toutes |
+| `/zones` | soins à domicile autour de Nador | sommaire des huit villes | — |
+| `/zones/beni-ensar` | infirmier à domicile Beni Ensar | port, parents restés sur place, famille en Europe | constantes, pansement, médecin, hygiène |
+| `/zones/selouane` | soins après hospitalisation Selouane | nouvel hôpital provincial, suites d'opération | pansement, injection, perfusion, kiné |
+| `/zones/zeghanghane` | aide-soignant à domicile Zeghanghane | proche alité, passages réguliers | hygiène, escarres, constantes, injection |
+| `/zones/al-aroui` | médecin à domicile Al Aroui | aéroport, médecin à la maison ou hôpital | médecin, injection, constantes, kiné |
+| `/zones/zaio` | pansement à domicile Zaio | plaies longues à guérir | pied diabétique, escarres, pansement infecté |
+| `/zones/driouch` | sonde à domicile Driouch | changer une sonde sans déplacer le patient | sondes, perfusion |
+| `/zones/midar` | sage-femme à domicile Midar | retour à la maison après une naissance | sage-femme, pansement, injection |
+
+Maillage : pied de page → `/zones` → villes ; accueil (« Où nous intervenons ») → villes ; ville →
+fiches de soins et autres villes. Plan du site : 96 adresses (24 de plus), trois langues.
+
+Règles : aucune page « soin × ville » (21 soins × 7 villes en feraient 147, presque identiques) ;
+aucune adresse ni fiche d'agence dans une ville où l'agence n'a pas de local ; les communes voisines
+sont citées sans promettre d'y aller. Les recherches visées sont des hypothèses, sans volume mesuré :
+les comparer à Search Console après quatre à six semaines. À ajouter dès que le client les donne :
+photos, avis et cas réels par ville.

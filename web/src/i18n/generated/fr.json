@@ -254,5 +254,17 @@
   "faq9A": "Oui. Un aide-soignant assure la toilette ou la douche au lit, un infirmier les soins d'escarres, les pansements et les sondes. Une garde-malade de notre équipe peut aussi rester auprès de votre proche, le jour ou la nuit.",
   "faqPriceQ": "Combien coûte un soin à domicile à Nador ?",
   "faqPriceA": "Nos soins à domicile commencent à {price} le jour, déplacement à Nador compris. Le tarif de chaque soin est affiché sur la page des tarifs, et le total exact vous est annoncé avant d'envoyer votre demande.",
-  "serviceRelatedTitle": "Autres soins de la même catégorie"
+  "serviceRelatedTitle": "Autres soins de la même catégorie",
+  "zonesNav": "Villes desservies",
+  "zonesPageTitle": "Soins à domicile autour de Nador : les villes desservies",
+  "zonesPageIntro": "De Beni Ensar à Midar, notre équipe soigne à domicile dans huit villes des provinces de Nador et de Driouch, tous les jours de 8 h à 22 h.",
+  "zoneTitle": "Soins à domicile à {town}",
+  "zoneDistance": "environ {km} km de Nador à vol d'oiseau",
+  "zoneProvinceNador": "Province de Nador",
+  "zoneProvinceDriouch": "Province de Driouch",
+  "zoneCareTitle": "Soins à domicile à {town} : durée et tarif",
+  "zoneFaqTitle": "Questions sur les soins à {town}",
+  "zonePriceQ": "Le tarif est-il le même à {town} qu'à Nador ?",
+  "zonePriceA": "Les tarifs affichés sont ceux du jour, déplacement à Nador compris. Pour {town}, nous vous confirmons le total, déplacement compris, avant le soin. Vous réglez en espèces au soignant.",
+  "zoneOthersTitle": "Autres villes desservies"
 }
