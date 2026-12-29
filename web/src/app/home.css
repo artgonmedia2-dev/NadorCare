@@ -449,6 +449,13 @@
   padding-block: clamp(2.5rem, 6vw, 3.5rem);
 }
 
+/* Place de la barre fixe du téléphone, prise dans le pied de page : sous lui, elle faisait une bande vide. */
+@media (max-width: 899px) {
+  .site-footer {
+    padding-block-end: 7.5rem;
+  }
+}
+
 .site-footer .footer-grid {
   display: grid;
   gap: 2rem;

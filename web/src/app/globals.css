@@ -1415,10 +1415,6 @@ ul.chips {
     justify-content: center;
   }
 
-  body {
-    padding-block-end: 5rem;
-  }
-
   /* Fiche de soin : la barre « Réserver ce soin » suffit, pas deux barres empilées. */
   body:has(.mobile-book-bar) .contact-bar {
     display: none;
@@ -1429,13 +1425,8 @@ ul.chips {
   align-items: center;
 }
 
-/* Petits téléphones (320 px) : le logo et les icônes ne rétrécissent pas, les villes passent à la ligne. */
+/* Petits téléphones (320 px) : le logo et les icônes ne rétrécissent pas. */
 .brand svg,
 .hero-hours svg {
   flex-shrink: 0;
-}
-
-ul.chips {
-  flex-wrap: wrap;
-  overflow: visible;
 }

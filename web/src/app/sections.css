@@ -248,6 +248,27 @@ button.chip {
   padding-inline: 0.9rem;
 }
 
+/* Téléphone : « Réserver » sous le prix, aligné comme lui sur le bord ; la ligne y gagne en hauteur. */
+@media (max-width: 719px) {
+  .price-row {
+    row-gap: 0;
+  }
+
+  .price-row-main {
+    grid-row: span 2;
+  }
+
+  .price-row-amount {
+    align-self: end;
+  }
+
+  .price-row .button-text {
+    justify-self: end;
+    align-self: start;
+    padding-inline: 0.9rem 0;
+  }
+}
+
 /* Liste des soins : toute la ligne mène à la fiche du soin. */
 .service-row {
   display: grid;
@@ -462,8 +483,8 @@ button.chip {
 
 /* --- Téléphone (2026-11-24) --- */
 @media (max-width: 619px) {
-  /* Catégories sur une ligne qui défile, jusqu'aux bords de l'écran. */
-  .chips {
+  /* Catégories sur une ligne qui défile, jusqu'aux bords de l'écran. La liste des villes (ul) passe à la ligne. */
+  .chips:not(ul) {
     flex-wrap: nowrap;
     overflow-x: auto;
     margin-inline: -1.25rem;
@@ -474,11 +495,11 @@ button.chip {
     scrollbar-width: none;
   }
 
-  .chips::-webkit-scrollbar {
+  .chips:not(ul)::-webkit-scrollbar {
     display: none;
   }
 
-  .chips > * {
+  .chips:not(ul) > * {
     flex: none;
     scroll-snap-align: start;
   }
@@ -526,11 +547,7 @@ button.chip {
     font-size: 1.35rem;
   }
 
-  /* La barre ne cache pas la fin de la page, ni les boutons d'appel. */
-  body:has(.mobile-book-bar) {
-    padding-bottom: 5.5rem;
-  }
-
+  /* La barre ne cache pas les boutons d'appel. */
   body:has(.mobile-book-bar) .contact-bar {
     bottom: 6.5rem;
   }

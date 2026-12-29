@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = getDictionary(locale);
   // Le résumé tiré des données (lieu, durée, tarif) dit plus que la description du catalogue,
   // trop courte pour un extrait de recherche. Une téléconsultation garde sa description.
-  const summary = fill(t.serviceSummary, {
+  // Plus court que le résumé affiché sur la page : Google coupe au-delà de 160 caractères environ.
+  const summary = fill(t.serviceMetaDescription, {
     service: service.name,
     minutes: service.duration_minutes,
     price: formatDirhams(service.price.amount, locale, t.currencyUnit),

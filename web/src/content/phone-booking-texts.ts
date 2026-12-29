@@ -15,7 +15,7 @@ export const phoneBookingTexts: Record<Locale, Partial<Dictionary>> = {
     aboutBody:
       'Azul Santé est une agence de soins à domicile. Nos médecins, infirmiers et aides-soignants se déplacent chez vous. Vous choisissez le soin et nous fixons le créneau ensemble ; un soignant de notre équipe se rend à votre adresse.',
     aboutPoint4: 'Réservation par WhatsApp ou par téléphone',
-    ctaBody: 'Appelez-nous ou écrivez-nous sur WhatsApp, tous les jours de 8 h à 22 h.',
+    ctaBody: 'Appelez-nous ou écrivez-nous sur WhatsApp, tous les jours de 8 h à 22 h.',
     faq2A: "Certains soins l'exigent : c'est indiqué sur leur fiche. Signalez-le quand vous réservez, et gardez l'ordonnance à portée de main.",
     faq4A: 'Nous fixons le créneau avec vous, puis un soignant de notre équipe se rend à votre adresse.',
     servicePrescriptionHelp: "Signalez-le quand vous réservez, et gardez l'ordonnance à portée de main.",
@@ -31,7 +31,7 @@ export const phoneBookingTexts: Record<Locale, Partial<Dictionary>> = {
     aboutBody:
       'Azul Santé is a home care agency. Our doctors, nurses and care assistants come to your home. You choose the care service and we set the time together; a caregiver from our team comes to your address.',
     aboutPoint4: 'Booking by WhatsApp or by phone',
-    ctaBody: 'Call us or message us on WhatsApp, every day from 8 am to 10 pm.',
+    ctaBody: 'Call us or message us on WhatsApp, every day from 8 am to 10 pm.',
     faq2A: 'Some care services require one: it is stated on their page. Tell us when you book, and keep the prescription at hand.',
     faq4A: 'We set the time with you, then a caregiver from our team comes to your address.',
     servicePrescriptionHelp: 'Tell us when you book, and keep the prescription at hand.',
