@@ -271,6 +271,8 @@ return [
         'edit' => 'Edit the record',
         'created' => 'Caregiver added to the team. Invite them so they can open the app.',
         'updated' => 'Record updated.',
+        'updated_to_review' => 'Record updated. The file goes back to review: no new visit until then.',
+        'identity_help' => 'Changing the profession, licence or Order number of a verified caregiver sends the file back to review.',
         'invite' => 'Invite by SMS',
         'invite_again' => 'Send the invitation again',
         'invite_confirm' => 'An SMS with the app link will be sent to this caregiver.',

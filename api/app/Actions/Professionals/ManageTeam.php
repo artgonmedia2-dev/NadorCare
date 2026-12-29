@@ -61,7 +61,9 @@ class ManageTeam
             if (! $user) {
                 $user = new User(['phone' => $phone, 'locale' => 'fr', 'status' => UserStatus::Active]);
             }
-            $user->name = trim($data['name']);
+            // Un compte existant garde son nom : c'est son titulaire qui l'a saisi.
+            $attached = $user->exists;
+            $user->name = $user->name ?: trim($data['name']);
             $user->save();
 
             if (! $user->hasRole(Role::Professionnel->value)) {
@@ -80,6 +82,7 @@ class ManageTeam
 
             $this->audit->record('team.member_created', $professional, $actor, null, [
                 'professional_category_id' => $category->id,
+                'existing_account' => $attached,
             ]);
 
             return $professional->refresh();
@@ -88,7 +91,12 @@ class ManageTeam
 
     /**
      * Met à jour la fiche d'un soignant. Le numéro de téléphone est son identifiant de
-     * connexion : il ne peut pas être celui d'un autre compte.
+     * connexion : il ne peut pas être celui d'un autre compte. Le changer donne accès au compte :
+     * si ce compte sert aussi à un patient ou au back-office, seul un administrateur le peut, et
+     * l'ancien numéro est toujours prévenu.
+     *
+     * La vérification porte sur une profession et ses numéros : les changer renvoie un soignant
+     * vérifié devant l'administrateur.
      *
      * @param  array{name: string, phone: string, professional_category_id: string, license_number?: string|null, order_number?: string|null}  $data
      */
@@ -104,7 +112,9 @@ class ManageTeam
 
         $category = $this->category($data['professional_category_id']);
 
-        return DB::transaction(function () use ($professional, $actor, $data, $phone, $category) {
+        [$updated, $user, $oldPhone] = DB::transaction(function () use ($professional, $actor, $data, $phone, $category) {
+            // Relue sous verrou : son état décide de ce qui peut changer.
+            $professional = Professional::query()->lockForUpdate()->findOrFail($professional->getKey());
             $user = User::query()->lockForUpdate()->findOrFail($professional->user_id);
 
             if (User::query()->where('phone', $phone)->whereKeyNot($user->getKey())->exists()) {
@@ -114,9 +124,16 @@ class ManageTeam
             $before = [
                 'professional_category_id' => $professional->professional_category_id,
                 'phone_changed' => false,
+                'verification_status' => $professional->verification_status->value,
             ];
 
-            $phoneChanged = $user->phone !== $phone;
+            $oldPhone = $user->phone;
+            $phoneChanged = $oldPhone !== $phone;
+
+            if ($phoneChanged && $this->servesBeyondTheTeam($user) && ! $actor->can(Permission::ProfessionalsVerify->value)) {
+                throw new ApiException('phone_change_needs_admin', 403);
+            }
+
             $user->forceFill(['name' => trim($data['name']), 'phone' => $phone])->save();
 
             // Un nouveau numéro n'a pas encore reçu d'invitation, et les sessions ouvertes avec
@@ -128,17 +145,27 @@ class ManageTeam
 
             $professional->fill([
                 'professional_category_id' => $category->id,
-                'license_number' => $data['license_number'] ?? null,
-                'order_number' => $data['order_number'] ?? null,
-            ])->save();
+                'license_number' => ($data['license_number'] ?? null) ?: null,
+                'order_number' => ($data['order_number'] ?? null) ?: null,
+            ]);
+            $this->sendBackToReview($professional);
+            $professional->save();
 
             $this->audit->record('team.member_updated', $professional, $actor, $before, [
                 'professional_category_id' => $category->id,
                 'phone_changed' => $phoneChanged,
+                'verification_status' => $professional->verification_status->value,
             ]);
 
-            return $professional->refresh();
+            return [$professional->refresh(), $user, $phoneChanged ? $oldPhone : null];
         });
+
+        // Après l'enregistrement : un SMS qui échoue n'annule pas la modification.
+        if ($oldPhone !== null) {
+            rescue(fn () => $this->sms->send($oldPhone, __('api.team.phone_changed_sms', [], $user->locale ?: 'fr')));
+        }
+
+        return $updated;
     }
 
     /**
@@ -202,6 +229,45 @@ class ManageTeam
         $this->audit->record('team.file_submitted', $submitted, $actor);
 
         return $submitted;
+    }
+
+    /**
+     * Le compte sert-il à autre chose qu'aux missions (patient, proche, back-office) ?
+     */
+    private function servesBeyondTheTeam(User $user): bool
+    {
+        return $user->roles()->where('name', '!=', Role::Professionnel->value)->exists()
+            || $user->patientProfiles()->exists();
+    }
+
+    /**
+     * Ce qu'un administrateur a contrôlé vient de changer : le dossier repasse devant lui.
+     */
+    private function sendBackToReview(Professional $professional): void
+    {
+        if (! $professional->isDirty(['professional_category_id', 'license_number', 'order_number'])) {
+            return;
+        }
+
+        // Sinon la fin de la suspension rendrait « vérifié » un dossier que personne n'a relu.
+        if ($professional->verification_status === VerificationStatus::Suspended) {
+            throw new ApiException('team_member_suspended', 409);
+        }
+
+        // Les justificatifs approuvés l'ont été pour l'ancienne profession.
+        if ($professional->isDirty('professional_category_id')) {
+            $professional->documents()
+                ->where('status', ProfessionalDocument::STATUS_APPROVED)
+                ->update(['status' => ProfessionalDocument::STATUS_PENDING]);
+        }
+
+        if ($professional->verification_status === VerificationStatus::Verified) {
+            $professional->forceFill([
+                'verification_status' => VerificationStatus::Submitted,
+                'verified_at' => null,
+                'verified_by' => null,
+            ]);
+        }
     }
 
     private function category(string $id): ProfessionalCategory

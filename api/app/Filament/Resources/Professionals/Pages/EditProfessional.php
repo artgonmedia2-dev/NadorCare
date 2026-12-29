@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Professionals\Pages;
 
 use App\Actions\Professionals\ManageTeam;
+use App\Enums\VerificationStatus;
 use App\Exceptions\ApiException;
 use App\Filament\Resources\Professionals\ProfessionalResource;
 use App\Models\Professional;
@@ -18,6 +19,9 @@ use Illuminate\Database\Eloquent\Model;
 class EditProfessional extends EditRecord
 {
     protected static string $resource = ProfessionalResource::class;
+
+    /** L'enregistrement vient de renvoyer le dossier à la vérification. */
+    private bool $backToReview = false;
 
     public function getTitle(): string
     {
@@ -41,7 +45,11 @@ class EditProfessional extends EditRecord
     {
         /** @var Professional $record */
         try {
-            return app(ManageTeam::class)->update($record, auth()->user(), $data);
+            $updated = app(ManageTeam::class)->update($record, auth()->user(), $data);
+            $this->backToReview = $record->verification_status === VerificationStatus::Verified
+                && $updated->verification_status !== VerificationStatus::Verified;
+
+            return $updated;
         } catch (ApiException $exception) {
             Notification::make()->title(__('api.errors.'.$exception->errorCode))->danger()->send();
 
@@ -52,7 +60,7 @@ class EditProfessional extends EditRecord
 
     protected function getSavedNotificationTitle(): ?string
     {
-        return __('admin.professionals.updated');
+        return __($this->backToReview ? 'admin.professionals.updated_to_review' : 'admin.professionals.updated');
     }
 
     protected function getRedirectUrl(): string

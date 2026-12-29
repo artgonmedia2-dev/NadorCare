@@ -271,6 +271,8 @@ return [
         'edit' => 'Modifier la fiche',
         'created' => 'Soignant ajouté à l\'équipe. Invitez-le pour qu\'il ouvre l\'application.',
         'updated' => 'Fiche mise à jour.',
+        'updated_to_review' => 'Fiche mise à jour. Le dossier repasse à la vérification : aucune nouvelle mission d\'ici là.',
+        'identity_help' => 'Changer la profession, l\'autorisation ou l\'inscription à l\'Ordre d\'un soignant vérifié renvoie son dossier à la vérification.',
         'invite' => 'Inviter par SMS',
         'invite_again' => 'Renvoyer l\'invitation',
         'invite_confirm' => 'Un SMS avec le lien de l\'application sera envoyé à ce soignant.',

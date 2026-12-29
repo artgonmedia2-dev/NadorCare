@@ -12,8 +12,11 @@ use App\Filament\Resources\Professionals\Pages\ViewProfessional;
 use App\Models\AuditLog;
 use App\Models\Professional;
 use App\Models\ProfessionalCategory;
+use App\Models\ProfessionalDocument;
 use App\Models\User;
+use App\Services\Files\EncryptedFileStore;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -112,6 +115,8 @@ class TeamManagementTest extends TestCase
         $professional = $team->create($staff, $this->form());
 
         $this->assertSame($patient->id, $professional->user_id);
+        // Son compte garde le nom qu'il a lui-même saisi.
+        $this->assertSame('Samira', $patient->fresh()->name);
         $this->assertSame(1, User::query()->where('phone', self::PHONE)->count());
         $this->assertTrue($patient->fresh()->hasRole(Role::Patient->value));
         $this->assertTrue($patient->fresh()->hasRole(Role::Professionnel->value));
@@ -186,6 +191,9 @@ class TeamManagementTest extends TestCase
         // L'ancien téléphone ne doit plus ouvrir l'application, et le nouveau n'a pas été invité.
         $this->assertSame(0, $user->tokens()->count());
         $this->assertNull($professional->fresh()->invited_at);
+        // L'ancien numéro est prévenu ; le nouveau ne reçoit rien.
+        $this->assertSame(__('api.team.phone_changed_sms', [], $user->locale), $this->sms()->lastMessageTo(self::PHONE));
+        $this->assertNull($this->sms()->lastMessageTo('+212662000000'));
     }
 
     public function test_a_phone_number_used_by_another_account_cannot_be_taken(): void
@@ -200,6 +208,95 @@ class TeamManagementTest extends TestCase
             ->assertNotified(__('api.errors.phone_already_used'));
 
         $this->assertSame(self::PHONE, User::query()->findOrFail($professional->user_id)->phone);
+    }
+
+    public function test_a_coordinator_cannot_take_over_the_account_of_a_patient_or_of_the_staff(): void
+    {
+        $patient = User::factory()->withRole(Role::Patient)->create(['phone' => self::PHONE]);
+        $colleague = User::factory()->staff(Role::Administrateur)->create(['phone' => '+212663000000']);
+
+        foreach ([$patient, $colleague] as $victim) {
+            $coordinator = $this->actingAsStaff(Role::Coordinateur);
+            $professional = app(ManageTeam::class)->create($coordinator, $this->form(['phone' => $victim->phone]));
+            $victim->createToken('Pixel 8', ['app:patient']);
+            $phone = $victim->phone;
+
+            Livewire::test(EditProfessional::class, ['record' => $professional->id])
+                ->fillForm(['phone' => '+212662000000'])
+                ->call('save')
+                ->assertNotified(__('api.errors.phone_change_needs_admin'));
+
+            $this->assertSame($phone, $victim->fresh()->phone);
+            $this->assertSame(1, $victim->tokens()->count());
+
+            // Le reste de la fiche se modifie toujours.
+            app(ManageTeam::class)->update($professional, $coordinator, $this->form(['phone' => $phone, 'order_number' => 'ON-1']));
+            $this->assertSame('ON-1', $professional->fresh()->order_number);
+        }
+
+        // Un administrateur le peut, et l'ancien numéro est prévenu.
+        $admin = $this->actingAsStaff(Role::Administrateur);
+        app(ManageTeam::class)->update($patient->professional()->sole(), $admin, $this->form(['phone' => '+212662000000']));
+        $this->assertSame('+212662000000', $patient->fresh()->phone);
+        $this->assertNotNull($this->sms()->lastMessageTo(self::PHONE));
+    }
+
+    /**
+     * Soignant vérifié, avec un diplôme approuvé.
+     */
+    private function verifiedCaregiver(User $staff): Professional
+    {
+        $professional = app(ManageTeam::class)->create($staff, $this->form());
+        $file = app(EncryptedFileStore::class)->store('diplôme', 'professional_document', 'application/pdf', $professional, $staff);
+        $professional->documents()->create(['type' => 'diploma', 'file_id' => $file->id, 'status' => ProfessionalDocument::STATUS_APPROVED]);
+        $professional->forceFill(['verification_status' => VerificationStatus::Verified, 'verified_at' => now(), 'verified_by' => $staff->id])->save();
+
+        return $professional;
+    }
+
+    public function test_changing_what_was_verified_sends_the_file_back_to_review(): void
+    {
+        Storage::fake('local');
+        $staff = $this->actingAsStaff(Role::Coordinateur);
+        $professional = $this->verifiedCaregiver($staff);
+        $doctors = ProfessionalCategory::factory()->create();
+
+        // Le nom n'est pas contrôlé : le soignant reste vérifié.
+        app(ManageTeam::class)->update($professional, $staff, $this->form(['name' => 'Samira Idrissi']));
+        $this->assertSame(VerificationStatus::Verified, $professional->fresh()->verification_status);
+
+        // Un numéro change : le dossier est à revoir, le diplôme reste approuvé.
+        Livewire::test(EditProfessional::class, ['record' => $professional->id])
+            ->fillForm(['license_number' => 'AE-9999'])
+            ->call('save')
+            ->assertNotified(__('admin.professionals.updated_to_review'));
+        $professional->refresh();
+        $this->assertSame(VerificationStatus::Submitted, $professional->verification_status);
+        $this->assertNull($professional->verified_at);
+        $this->assertNull($professional->verified_by);
+        $this->assertSame(ProfessionalDocument::STATUS_APPROVED, $professional->documents()->sole()->status);
+
+        // La profession change : le diplôme aussi est à contrôler de nouveau.
+        app(ManageTeam::class)->update($professional, $staff, $this->form(['professional_category_id' => $doctors->id, 'license_number' => 'AE-9999']));
+        $this->assertSame(ProfessionalDocument::STATUS_PENDING, $professional->documents()->sole()->status);
+    }
+
+    public function test_a_suspension_cannot_hide_a_change_of_profession(): void
+    {
+        Storage::fake('local');
+        $staff = $this->actingAsStaff(Role::Coordinateur);
+        $professional = $this->verifiedCaregiver($staff);
+        $professional->forceFill(['verification_status' => VerificationStatus::Suspended])->save();
+        $doctors = ProfessionalCategory::factory()->create();
+
+        Livewire::test(EditProfessional::class, ['record' => $professional->id])
+            ->fillForm(['name' => 'Autre', 'professional_category_id' => $doctors->id])
+            ->call('save')
+            ->assertNotified(__('api.errors.team_member_suspended'));
+
+        // Rien n'est enregistré, pas même le nom.
+        $this->assertSame($this->nurses->id, $professional->fresh()->professional_category_id);
+        $this->assertSame('Samira El Idrissi', $professional->user()->sole()->name);
     }
 
     public function test_only_the_coordination_manages_the_team(): void

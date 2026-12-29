@@ -8,6 +8,7 @@ return [
     // Équipe de l'agence : invitation d'un soignant. Aucune donnée de patient.
     'team' => [
         'invitation_sms' => 'Bienvenue dans l\'équipe Azul Santé. Installez l\'application des soignants : :url Connectez-vous avec ce numéro.',
+        'phone_changed_sms' => 'Azul Santé : le numéro de votre compte a été changé par la coordination. Si vous n\'êtes pas au courant, appelez-nous.',
     ],
     // Notifications push : jamais de donnée du patient, elles s'affichent sur l'écran verrouillé.
     'push' => [
@@ -44,6 +45,8 @@ return [
         'pro_account_unknown' => 'Ce numéro n\'est pas rattaché à l\'équipe Azul Santé. Contactez l\'agence.',
         'team_member_exists' => 'Ce numéro appartient déjà à un soignant de l\'équipe.',
         'phone_already_used' => 'Ce numéro est déjà utilisé par un autre compte.',
+        'phone_change_needs_admin' => 'Ce compte sert aussi hors de l\'équipe soignante : seul un administrateur peut changer son numéro.',
+        'team_member_suspended' => 'Ce soignant est suspendu : levez d\'abord la suspension pour changer sa profession ou ses numéros.',
         'teleconsultation_unavailable' => 'La téléconsultation n\'est pas encore ouverte.',
         'teleconsultation_requires_card' => 'Une téléconsultation se règle par carte, pas en espèces.',
         'teleconsultation_not_open' => 'La salle de téléconsultation n\'est pas ouverte pour le moment.',

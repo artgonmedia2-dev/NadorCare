@@ -103,6 +103,7 @@ class ProfessionalResource extends Resource
                         ->maxLength(20),
                     Select::make('professional_category_id')
                         ->label(__('admin.professionals.category'))
+                        ->helperText(fn (string $operation) => $operation === 'edit' ? __('admin.professionals.identity_help') : null)
                         ->options(fn () => ProfessionalCategory::query()->where('is_active', true)->orderBy('code')->get()
                             ->mapWithKeys(fn (ProfessionalCategory $category) => [$category->id => Translated::pick($category->name)])
                             ->all())

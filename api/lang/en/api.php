@@ -7,6 +7,7 @@ return [
     ],
     'team' => [
         'invitation_sms' => 'Welcome to the Azul Santé team. Install the caregivers app: :url Sign in with this number.',
+        'phone_changed_sms' => 'Azul Santé: the coordination team changed the number of your account. If you did not know, please call us.',
     ],
     'push' => [
         'assigned' => ['title' => 'Assignment given', 'body' => 'The coordination team has assigned you a mission. Open the app to confirm it.'],
@@ -42,6 +43,8 @@ return [
         'pro_account_unknown' => 'This number is not part of the Azul Santé team. Contact the agency.',
         'team_member_exists' => 'This number already belongs to a caregiver of the team.',
         'phone_already_used' => 'This number is already used by another account.',
+        'phone_change_needs_admin' => 'This account is also used outside the care team: only an administrator can change its number.',
+        'team_member_suspended' => 'This caregiver is suspended: lift the suspension before changing the profession or its numbers.',
         'teleconsultation_unavailable' => 'Teleconsultation is not open yet.',
         'teleconsultation_requires_card' => 'A teleconsultation is paid by card, not in cash.',
         'teleconsultation_not_open' => 'The teleconsultation room is not open at the moment.',
