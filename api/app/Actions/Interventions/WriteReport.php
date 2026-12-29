@@ -35,9 +35,8 @@ class WriteReport
      */
     public function saveDraft(Intervention $intervention, User $actor, array $data): InterventionReport
     {
-        $report = $this->draftOf($intervention);
-
-        return DB::transaction(function () use ($intervention, $report, $actor, $data) {
+        return DB::transaction(function () use ($intervention, $actor, $data) {
+            $report = $this->draftOf($intervention);
             $changes = [];
             foreach (['vitals', 'observations', 'client_created_at'] as $field) {
                 if (array_key_exists($field, $data)) {
@@ -87,16 +86,18 @@ class WriteReport
      */
     public function addPhoto(Intervention $intervention, User $actor, string $contents, string $mime): File
     {
-        $report = $this->draftOf($intervention);
+        return DB::transaction(function () use ($intervention, $actor, $contents, $mime) {
+            $report = $this->draftOf($intervention);
 
-        if ($report->photos()->count() >= (int) config('nadorcare.limits.report_photos')) {
-            throw new ApiException('report_photo_limit_reached');
-        }
+            if ($report->photos()->count() >= (int) config('nadorcare.limits.report_photos')) {
+                throw new ApiException('report_photo_limit_reached');
+            }
 
-        $file = $this->files->store($contents, 'report_photo', $mime, $report, $actor);
-        $this->log(AccessAction::Create, $file, $intervention, $actor);
+            $file = $this->files->store($contents, 'report_photo', $mime, $report, $actor);
+            $this->log(AccessAction::Create, $file, $intervention, $actor);
 
-        return $file;
+            return $file;
+        });
     }
 
     /**
@@ -105,9 +106,8 @@ class WriteReport
      */
     public function sign(Intervention $intervention, User $actor, string $pngContents, string $signedByName): InterventionReport
     {
-        $report = $this->draftOf($intervention);
-
-        return DB::transaction(function () use ($intervention, $report, $actor, $pngContents, $signedByName) {
+        return DB::transaction(function () use ($intervention, $actor, $pngContents, $signedByName) {
+            $report = $this->draftOf($intervention);
             $previous = $report->signature_file_id ? File::query()->find($report->signature_file_id) : null;
 
             $file = $this->files->store($pngContents, 'signature', 'image/png', $report, $actor);
@@ -129,20 +129,20 @@ class WriteReport
      */
     public function complete(Intervention $intervention, User $actor, bool $cashCollected, ?float $latitude = null, ?float $longitude = null): Booking
     {
-        $report = $this->draftOf($intervention);
+        return DB::transaction(function () use ($intervention, $actor, $cashCollected, $latitude, $longitude) {
+            $report = $this->draftOf($intervention);
 
-        if (trim((string) $report->observations) === '') {
-            throw new ApiException('report_observations_required');
-        }
+            if (trim((string) $report->observations) === '') {
+                throw new ApiException('report_observations_required');
+            }
 
-        // À distance, le patient ne peut pas signer sur le téléphone du professionnel.
-        $remote = (bool) $intervention->booking()->first()?->service()->first()?->isRemote();
+            // À distance, le patient ne peut pas signer sur le téléphone du professionnel.
+            $remote = (bool) $intervention->booking()->first()?->service()->first()?->isRemote();
 
-        if (! $remote && $report->signature_file_id === null) {
-            throw new ApiException('report_signature_required');
-        }
+            if (! $remote && $report->signature_file_id === null) {
+                throw new ApiException('report_signature_required');
+            }
 
-        return DB::transaction(function () use ($intervention, $report, $actor, $cashCollected, $latitude, $longitude) {
             $booking = $this->transition->handle($intervention->booking, BookingStatus::Completed, $actor);
 
             $intervention->update(['ended_at' => now(), 'status' => Intervention::STATUS_VALIDATED]);
@@ -216,11 +216,12 @@ class WriteReport
     }
 
     /**
-     * Brouillon en cours. Refuse si le compte rendu est déjà validé.
+     * Brouillon en cours. Refuse si le compte rendu est déjà validé. À appeler dans une
+     * transaction : le verrou empêche une clôture simultanée jusqu'à la fin de l'écriture.
      */
     private function draftOf(Intervention $intervention): InterventionReport
     {
-        $report = $intervention->reports()->where('version', 1)->first();
+        $report = $intervention->reports()->where('version', 1)->lockForUpdate()->first();
 
         if (! $report || $report->isValidated()) {
             throw new ApiException('report_locked', 409);
@@ -230,10 +231,15 @@ class WriteReport
     }
 
     /**
-     * Empreinte du contenu, pour prouver plus tard qu'il n'a pas changé.
+     * Empreinte du contenu, pour prouver plus tard qu'il n'a pas changé. Elle couvre les actes, les
+     * consommables et les photos depuis le 2026-12-29 : les empreintes plus anciennes ne les ont pas.
      */
-    private function hash(InterventionReport $report): string
+    public function hash(InterventionReport $report): string
     {
+        $lines = fn (string $table) => DB::table($table)->where('intervention_id', $report->intervention_id)
+            ->orderBy('id')->get(['label', 'quantity'])
+            ->map(fn ($line) => [$line->label, (string) $line->quantity])->all();
+
         return hash('sha256', json_encode([
             'intervention_id' => $report->intervention_id,
             'version' => $report->version,
@@ -241,6 +247,9 @@ class WriteReport
             'observations' => $report->observations,
             'signature_file_id' => $report->signature_file_id,
             'signed_by_name' => $report->signed_by_name,
+            'acts' => $lines('intervention_acts'),
+            'consumables' => $lines('intervention_consumables'),
+            'photos' => $report->photos()->orderBy('id')->pluck('sha256')->all(),
         ], JSON_THROW_ON_ERROR));
     }
 

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Interventions;
 
 use App\Actions\Assignment\UnassignProfessional;
+use App\Actions\Interventions\WriteReport;
 use App\Actions\Professionals\ReviewProfessional;
 use App\Enums\AccessAction;
 use App\Enums\BookingStatus;
@@ -362,6 +363,58 @@ class InterventionFlowTest extends TestCase
         }
 
         $this->assertSame('Pansement refait, plaie propre, pas de signe d\'infection.', $report->fresh()->observations);
+    }
+
+    public function test_every_write_locks_the_draft_so_that_completion_cannot_slip_in(): void
+    {
+        $this->reachReadyReport();
+        $photo = fn () => $this->post($this->url('/report/photos'), ['file' => UploadedFile::fake()->image('plaie.jpg')], ['Accept' => 'application/json']);
+        $level = DB::transactionLevel();
+        $locks = 0;
+        DB::listen(function ($query) use (&$locks, $level) {
+            if (str_contains($query->sql, 'from "intervention_reports"') && str_contains($query->sql, 'for update')) {
+                $locks++;
+                $this->assertGreaterThan($level, DB::transactionLevel(), 'un verrou hors transaction ne protège rien');
+            }
+        });
+
+        $writes = [
+            fn () => $this->putJson($this->url('/report'), ['acts' => [['label' => 'Injection']]])->assertOk(),
+            fn () => $photo()->assertCreated(),
+            fn () => $this->signature()->assertOk(),
+            fn () => $this->postJson($this->url('/complete'), ['cash_collected' => true])->assertOk(),
+        ];
+        foreach ($writes as $index => $write) {
+            $write();
+            $this->assertSame($index + 1, $locks);
+        }
+    }
+
+    public function test_the_fingerprint_covers_acts_consumables_and_photos(): void
+    {
+        $this->reachReadyReport();
+        $this->putJson($this->url('/report'), [
+            'acts' => [['label' => 'Injection', 'quantity' => 1]],
+            'consumables' => [['label' => 'Compresse', 'quantity' => 2]],
+        ])->assertOk();
+        $this->post($this->url('/report/photos'), ['file' => UploadedFile::fake()->image('plaie.jpg')], ['Accept' => 'application/json'])->assertCreated();
+        $this->postJson($this->url('/complete'), ['cash_collected' => true])->assertOk();
+
+        $report = InterventionReport::query()->sole();
+        $hash = fn () => app(WriteReport::class)->hash($report->fresh());
+        $this->assertSame($report->content_hash, $hash(), 'l\'empreinte se recalcule à l\'identique');
+
+        $changes = [
+            fn () => DB::table('intervention_acts')->update(['quantity' => 3]),
+            fn () => DB::table('intervention_consumables')->update(['label' => 'Bande']),
+            fn () => DB::table('files')->where('category', 'report_photo')->update(['sha256' => str_repeat('0', 64)]),
+        ];
+        $seen = [$report->content_hash];
+        foreach ($changes as $change) {
+            $change();
+            $this->assertNotContains($hash(), $seen);
+            $seen[] = $hash();
+        }
     }
 
     // --- Avenant ---
