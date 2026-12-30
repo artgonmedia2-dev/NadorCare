@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata(locale, `/${page}`, { title, description: intro });
 }
 
-/** Mentions légales, confidentialité et conditions d'utilisation : même mise en page, textes dans `content/legal.ts`. */
+/** Mentions légales, confidentialité, conditions et suppression du compte : même mise en page, textes dans `content/legal.ts`. */
 export default async function LegalPage({ params }: Props) {
   const { locale, page } = await params;
   if (!isLocale(locale) || !isLegalSlug(page)) {
@@ -70,7 +70,7 @@ export default async function LegalPage({ params }: Props) {
       <section>
         <h2>{t.legalContact}</h2>
         <p>
-          <a className="text-link" dir="ltr" href={`mailto:${legalEmail}`}>
+          <a className="text-link" dir="ltr" href={`mailto:${legalEmail}?subject=${encodeURIComponent(title)}`}>
             {legalEmail}
           </a>
         </p>
