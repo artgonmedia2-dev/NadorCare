@@ -205,7 +205,7 @@ export const legalPages: Record<Locale, Record<LegalSlug, LegalPage>> = {
         {
           title: 'Faire la demande',
           list: [
-            "Dans l'application Azul Santé : onglet Compte, puis « Supprimer mon compte » tout en bas. La suppression est immédiate.",
+            "Dans l'application Azul Santé : onglet Compte, puis Réglages, et « Supprimer mon compte » tout en bas. La suppression est immédiate.",
             `Sans l'application : envoyez-nous « Supprimer mon compte » sur WhatsApp ou par e-mail à ${legalEmail}, ou appelez-nous.`,
             'Écrivez ou appelez depuis le numéro de téléphone de votre compte : il nous sert à vérifier que la demande vient de vous. Par e-mail, indiquez ce numéro.',
             "Notre équipe vous confirme la suppression. N'envoyez ni pièce d'identité ni document médical avec votre demande.",
@@ -410,7 +410,7 @@ export const legalPages: Record<Locale, Record<LegalSlug, LegalPage>> = {
         {
           title: 'Make the request',
           list: [
-            'In the Azul Santé app: Account tab, then “Delete my account” at the very bottom. Deletion is immediate.',
+            'In the Azul Santé app: Account tab, then Settings, and “Delete my account” at the very bottom. Deletion is immediate.',
             `Without the app: send us “Delete my account” on WhatsApp or by email to ${legalEmail}, or call us.`,
             'Write or call from the phone number of your account: we use it to check that the request comes from you. By email, tell us that number.',
             'Our team confirms the deletion to you. Do not send an identity or medical document with your request.',
@@ -606,7 +606,7 @@ export const legalPages: Record<Locale, Record<LegalSlug, LegalPage>> = {
         {
           title: 'تقديم الطلب',
           list: [
-            'في تطبيق أزول للصحة: تبويب الحساب، ثم «حذف حسابي» في أسفل الصفحة. الحذف فوري.',
+            'في تطبيق أزول للصحة: تبويب الحساب، ثم الإعدادات، و«حذف حسابي» في أسفل الصفحة. الحذف فوري.',
             `دون التطبيق: أرسل لنا «حذف حسابي» عبر واتساب أو بالبريد الإلكتروني إلى ${legalEmail}، أو اتصل بنا.`,
             'راسلنا أو اتصل بنا من رقم الهاتف المرتبط بحسابك: نستعمله للتحقق من أن الطلب صادر عنك. عبر البريد الإلكتروني، اذكر هذا الرقم.',
             'يؤكد لك فريقنا الحذف. لا ترسل وثيقة هوية ولا وثيقة طبية مع طلبك.',
