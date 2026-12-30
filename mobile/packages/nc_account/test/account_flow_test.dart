@@ -330,6 +330,49 @@ void main() {
     expect(env.api.logoutCalls, 1);
   });
 
+  testWidgets('supprimer son compte demande confirmation, et un refus garde la session', (tester) async {
+    final env = TestEnvironment(session: InMemorySessionStorage(token: 'jeton', user: testUser));
+    await env.pumpApp(tester);
+    GoRouter.of(tester.element(home)).push(NcRoutes.settings);
+    await tester.pumpAndSettle();
+
+    Future<void> tapDelete(String answer) async {
+      await tester.tap(byName('delete-account'));
+      await tester.pumpAndSettle();
+      expect(find.text(fr.accountDeleteBody), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, answer));
+      await tester.pumpAndSettle();
+    }
+
+    await tapDelete(fr.cancel);
+    expect(env.api.deleteCalls, 0);
+
+    env.api.deleteFailure = const ApiFailure(code: 'account_in_use', message: 'Un soin est prévu.', status: 409);
+    await tapDelete(fr.accountDeleteConfirm);
+    expect(find.text('Un soin est prévu.'), findsOneWidget);
+    expect(env.session.token, 'jeton');
+
+    env.api.deleteFailure = null;
+    await tapDelete(fr.accountDeleteConfirm);
+    expect(env.api.deleteCalls, 2);
+    expect(env.session.token, isNull);
+    expect(find.text(fr.phoneTitle), findsOneWidget);
+    expect(find.text(fr.accountDeleted), findsOneWidget);
+  });
+
+  testWidgets('l application des soignants ne propose pas de supprimer le compte', (tester) async {
+    final env = TestEnvironment(
+      clientApp: ClientApp.pro,
+      session: InMemorySessionStorage(token: 'jeton', user: testUser),
+    );
+    await env.pumpApp(tester);
+    GoRouter.of(tester.element(home)).push(NcRoutes.settings);
+    await tester.pumpAndSettle();
+
+    expect(find.text(fr.logout), findsOneWidget);
+    expect(byName('delete-account'), findsNothing);
+  });
+
   testWidgets('le verrouillage ne s active que si l appareil reconnaît la personne', (tester) async {
     final env = TestEnvironment(
       session: InMemorySessionStorage(token: 'jeton', user: testUser),

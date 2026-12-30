@@ -307,6 +307,22 @@
                         "$ref": "#/components/responses/ValidationException"
                     }
                 }
+            },
+            "delete": {
+                "operationId": "v1.me.destroy",
+                "description": "D\u00e9finitif, r\u00e9serv\u00e9 \u00e0 l'application patient. Efface l'identit\u00e9, les contacts et les adresses ;\nles comptes rendus des soins r\u00e9alis\u00e9s sont conserv\u00e9s. Refus\u00e9 (409) tant qu'un soin est pr\u00e9vu,\nen cours ou en litige.",
+                "summary": "Supprimer mon compte",
+                "tags": [
+                    "Compte"
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
             }
         },
         "/me/devices": {

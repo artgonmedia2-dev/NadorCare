@@ -77,6 +77,8 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
     // Réservé aux jetons de l'application patient (et du site) : un jeton de l'application
     // professionnel ne gère pas de profils de patients.
     Route::middleware(['auth:sanctum', 'ability:app:patient'])->group(function () {
+        Route::delete('/me', [MeController::class, 'destroy'])->name('me.destroy');
+
         Route::apiResource('patient-profiles', PatientProfileController::class);
         Route::apiResource('addresses', AddressController::class)->except('show');
 

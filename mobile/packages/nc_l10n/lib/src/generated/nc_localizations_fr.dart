@@ -201,6 +201,22 @@ class NcLocalizationsFr extends NcLocalizations {
       'Vous devrez saisir un nouveau code pour vous reconnecter.';
 
   @override
+  String get accountDelete => 'Supprimer mon compte';
+
+  @override
+  String get accountDeleteTitle => 'Supprimer votre compte ?';
+
+  @override
+  String get accountDeleteBody =>
+      'C\'est définitif. Votre nom, votre numéro, vos adresses et l\'accès à votre historique seront effacés. Les comptes rendus des soins déjà réalisés sont conservés, avec le nom du patient, aussi longtemps que la loi l\'exige.';
+
+  @override
+  String get accountDeleteConfirm => 'Oui, supprimer';
+
+  @override
+  String get accountDeleted => 'Votre compte est supprimé.';
+
+  @override
   String get errorNetwork =>
       'Pas de connexion. Vérifiez votre réseau et réessayez.';
 

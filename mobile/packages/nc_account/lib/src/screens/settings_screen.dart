@@ -12,7 +12,7 @@ import '../settings/app_settings.dart';
 import '../settings/settings_controller.dart';
 import 'language_choice.dart';
 
-/// Réglages du compte : nom, langue, taille du texte, verrouillage biométrique, déconnexion.
+/// Réglages du compte : nom, langue, taille du texte, verrouillage biométrique, déconnexion, suppression.
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({this.embedded = false, super.key});
 
@@ -26,6 +26,7 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   final TextEditingController _nameController = TextEditingController();
   bool _savingName = false;
+  bool _deleting = false;
   String? _nameError;
   String? _error;
   String? _info;
@@ -132,6 +133,52 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  Future<void> _confirmDeleteAccount() async {
+    final l10n = context.l10n;
+    // Pris avant la suppression : cet écran disparaît avec la session.
+    final messenger = ScaffoldMessenger.of(context);
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.accountDeleteTitle),
+        content: Text(l10n.accountDeleteBody),
+        actions: <Widget>[
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l10n.cancel)),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            style: TextButton.styleFrom(foregroundColor: Theme.of(dialogContext).colorScheme.error),
+            child: Text(l10n.accountDeleteConfirm),
+          ),
+        ],
+      ),
+    );
+
+    if (!(confirmed ?? false) || !mounted) {
+      return;
+    }
+
+    setState(() {
+      _deleting = true;
+      _error = null;
+      _info = null;
+    });
+
+    try {
+      await ref.read(authControllerProvider.notifier).deleteAccount();
+      messenger.showSnackBar(SnackBar(content: Text(l10n.accountDeleted)));
+    } on ApiFailure catch (failure) {
+      if (mounted) {
+        setState(() => _error = failureMessage(context, failure));
+        ncRevealFirstError(context);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _deleting = false);
+      }
+    }
+  }
+
   String _textSizeLabel(NcLocalizations l10n, NcTextSize size) {
     return switch (size) {
       NcTextSize.normal => l10n.textSizeNormal,
@@ -207,7 +254,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
         ),
         const SizedBox(height: NcSpacing.xl),
-        NcSecondaryButton(label: l10n.logout, icon: Icons.logout, onPressed: _confirmLogout),
+        NcSecondaryButton(label: l10n.logout, icon: Icons.logout, onPressed: _deleting ? null : _confirmLogout),
+        // Le compte d'un soignant est tenu par l'agence : il ne se supprime pas ici.
+        if (ref.watch(appConfigProvider).clientApp == ClientApp.patient) ...<Widget>[
+          const SizedBox(height: NcSpacing.md),
+          TextButton(
+            key: const ValueKey<String>('delete-account'),
+            onPressed: _deleting ? null : _confirmDeleteAccount,
+            style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+            child: Text(l10n.accountDelete),
+          ),
+        ],
       ],
     );
   }

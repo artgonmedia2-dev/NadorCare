@@ -442,6 +442,36 @@ abstract class NcLocalizations {
   /// **'Vous devrez saisir un nouveau code pour vous reconnecter.'**
   String get logoutConfirmBody;
 
+  /// No description provided for @accountDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer mon compte'**
+  String get accountDelete;
+
+  /// No description provided for @accountDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer votre compte ?'**
+  String get accountDeleteTitle;
+
+  /// No description provided for @accountDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est définitif. Votre nom, votre numéro, vos adresses et l\'accès à votre historique seront effacés. Les comptes rendus des soins déjà réalisés sont conservés, avec le nom du patient, aussi longtemps que la loi l\'exige.'**
+  String get accountDeleteBody;
+
+  /// No description provided for @accountDeleteConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui, supprimer'**
+  String get accountDeleteConfirm;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte est supprimé.'**
+  String get accountDeleted;
+
   /// No description provided for @errorNetwork.
   ///
   /// In fr, this message translates to:

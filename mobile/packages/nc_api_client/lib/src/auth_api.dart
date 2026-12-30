@@ -37,6 +37,9 @@ abstract interface class AuthApi {
   Future<AppUser> me();
 
   Future<AppUser> updateMe({String? name, String? locale});
+
+  /// Supprime définitivement le compte (application patient seulement).
+  Future<void> deleteAccount();
 }
 
 class HttpAuthApi implements AuthApi {
@@ -83,6 +86,9 @@ class HttpAuthApi implements AuthApi {
   Future<void> logout() async {
     await _client.post('/auth/logout');
   }
+
+  @override
+  Future<void> deleteAccount() => _client.delete('/me');
 
   @override
   Future<AppUser> me() async {

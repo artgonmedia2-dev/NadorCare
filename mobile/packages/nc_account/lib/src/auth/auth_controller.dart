@@ -78,6 +78,13 @@ class AuthController extends Notifier<AuthState> {
     await _clear();
   }
 
+  /// Supprime le compte sur le serveur, puis la session. Un refus (soin prévu, hors ligne) laisse
+  /// la session ouverte, contrairement à la déconnexion.
+  Future<void> deleteAccount() async {
+    await _api.deleteAccount();
+    await _clear();
+  }
+
   /// Ouvre tout de suite l'application avec le dernier compte connu, puis le vérifie auprès du
   /// serveur : l'accueil n'attend pas le réseau.
   Future<void> _restore() async {

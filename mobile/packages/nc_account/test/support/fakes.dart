@@ -31,6 +31,8 @@ class FakeAuthApi implements AuthApi {
   final List<({String phone, String code, bool acceptTerms, ClientApp app, String? locale})> verifications = [];
   final List<({String? name, String? locale})> updates = [];
   int logoutCalls = 0;
+  int deleteCalls = 0;
+  ApiFailure? deleteFailure;
   int meCalls = 0;
 
   @override
@@ -68,6 +70,14 @@ class FakeAuthApi implements AuthApi {
 
   @override
   Future<void> logout() async => logoutCalls++;
+
+  @override
+  Future<void> deleteAccount() async {
+    deleteCalls++;
+    if (deleteFailure != null) {
+      throw deleteFailure!;
+    }
+  }
 
   @override
   Future<AppUser> me() async {

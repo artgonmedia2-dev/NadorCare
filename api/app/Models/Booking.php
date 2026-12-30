@@ -95,11 +95,13 @@ class Booking extends Model
     }
 
     /**
+     * Même retiré du compte : l'historique des soins garde son patient.
+     *
      * @return BelongsTo<PatientProfile, $this>
      */
     public function patientProfile(): BelongsTo
     {
-        return $this->belongsTo(PatientProfile::class);
+        return $this->belongsTo(PatientProfile::class)->withTrashed();
     }
 
     /**

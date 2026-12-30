@@ -192,6 +192,22 @@ class NcLocalizationsEn extends NcLocalizations {
   String get logoutConfirmBody => 'You will need a new code to sign in again.';
 
   @override
+  String get accountDelete => 'Delete my account';
+
+  @override
+  String get accountDeleteTitle => 'Delete your account?';
+
+  @override
+  String get accountDeleteBody =>
+      'This is permanent. Your name, number, addresses and access to your history will be erased. Reports of care already given are kept, with the patient\'s name, for as long as the law requires.';
+
+  @override
+  String get accountDeleteConfirm => 'Yes, delete';
+
+  @override
+  String get accountDeleted => 'Your account has been deleted.';
+
+  @override
   String get errorNetwork => 'No connection. Check your network and try again.';
 
   @override

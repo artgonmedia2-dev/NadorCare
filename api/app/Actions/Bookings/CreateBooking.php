@@ -71,8 +71,9 @@ class CreateBooking
         $quote = $this->prices->quote($service, $scheduledAt);
 
         return DB::transaction(function () use ($booker, $createdBy, $channel, $data, $service, $profile, $address, $scheduledAt, $prescription, $quote) {
-            // Verrou sur le profil : deux envois simultanés de la même demande ne passent pas tous les deux.
-            PatientProfile::query()->whereKey($profile->getKey())->lockForUpdate()->first();
+            // Verrou sur le profil : deux envois simultanés de la même demande ne passent pas tous les deux,
+            // et un profil retiré entre-temps (compte supprimé) arrête la demande.
+            PatientProfile::query()->whereKey($profile->getKey())->lockForUpdate()->firstOrFail();
 
             $duplicate = Booking::query()
                 ->where('patient_profile_id', $profile->getKey())

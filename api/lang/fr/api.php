@@ -25,6 +25,8 @@ return [
         'otp_too_soon' => 'Patientez :seconds secondes avant de demander un nouveau code.',
         'consent_required' => 'Vous devez accepter les conditions générales et la politique de confidentialité pour créer un compte.',
         'account_suspended' => 'Ce compte est suspendu. Contactez la coordination.',
+        'account_in_use' => 'Un soin est prévu, en cours ou en litige. Annulez-le ou attendez sa fin avant de supprimer votre compte.',
+        'account_managed_by_agency' => 'Ce compte sert aussi à l\'équipe Azul Santé. Adressez votre demande à la coordination.',
         'unauthenticated' => 'Connectez-vous pour continuer.',
         'forbidden' => 'Vous n\'avez pas le droit de faire cette action.',
         'not_found' => 'Élément introuvable.',

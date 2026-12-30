@@ -23,6 +23,8 @@ return [
         'otp_too_soon' => 'Wait :seconds seconds before requesting a new code.',
         'consent_required' => 'You must accept the terms and the privacy policy to create an account.',
         'account_suspended' => 'This account is suspended. Contact the coordination team.',
+        'account_in_use' => 'A visit is planned, in progress or in dispute. Cancel it or wait until it ends before deleting your account.',
+        'account_managed_by_agency' => 'This account is also used by the Azul Santé team. Send your request to the coordination team.',
         'unauthenticated' => 'Sign in to continue.',
         'forbidden' => 'You are not allowed to do this.',
         'not_found' => 'Item not found.',

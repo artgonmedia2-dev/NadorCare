@@ -205,30 +205,31 @@ export const legalPages: Record<Locale, Record<LegalSlug, LegalPage>> = {
         {
           title: 'Faire la demande',
           list: [
-            `Envoyez-nous « Supprimer mon compte » sur WhatsApp ou par e-mail à ${legalEmail}, ou appelez-nous.`,
+            "Dans l'application Azul Santé : onglet Compte, puis « Supprimer mon compte » tout en bas. La suppression est immédiate.",
+            `Sans l'application : envoyez-nous « Supprimer mon compte » sur WhatsApp ou par e-mail à ${legalEmail}, ou appelez-nous.`,
             'Écrivez ou appelez depuis le numéro de téléphone de votre compte : il nous sert à vérifier que la demande vient de vous. Par e-mail, indiquez ce numéro.',
             "Notre équipe vous confirme la suppression. N'envoyez ni pièce d'identité ni document médical avec votre demande.",
           ],
-          body: ["La suppression est gratuite. Elle est faite par notre équipe : il n'y a pas encore de bouton dans l'application, et désinstaller l'application ne supprime pas votre compte."],
+          body: ["La suppression est gratuite. Désinstaller l'application ne supprime pas votre compte."],
         },
         {
           title: 'Ce qui est supprimé',
           list: [
             'votre nom, votre numéro de téléphone et votre accès au compte ;',
-            'les fiches des patients que vous avez ajoutées et leurs adresses ;',
+            'les adresses, et les fiches des patients qui n’ont reçu aucun soin ;',
             'les ordonnances et les notes qui ne sont liées à aucun soin réalisé.',
           ],
         },
         {
           title: 'Ce que nous devons garder',
           body: [
-            "Les comptes rendus des soins déjà réalisés et les documents de comptabilité sont conservés aussi longtemps que la loi l'exige, puis effacés. Ils ne servent à rien d'autre.",
+            "Les comptes rendus des soins déjà réalisés, avec le nom, la date de naissance et le sexe du patient, la note et l'ordonnance de ce soin, ainsi que les documents de comptabilité, sont conservés aussi longtemps que la loi l'exige. Ils ne servent à rien d'autre.",
           ],
         },
         {
           title: 'Avant de supprimer',
           body: [
-            "Si un soin est prévu, dites-nous s'il faut l'annuler. La suppression est définitive : pour revenir, il faudra créer un nouveau compte.",
+            "Si un soin est prévu, annulez-le d'abord ou attendez sa fin. La suppression est définitive : pour revenir, il faudra créer un nouveau compte.",
             'Vous pouvez aussi demander à effacer une seule information, par exemple une adresse ou la fiche d’un patient, et garder votre compte.',
           ],
         },
@@ -409,30 +410,31 @@ export const legalPages: Record<Locale, Record<LegalSlug, LegalPage>> = {
         {
           title: 'Make the request',
           list: [
-            `Send us “Delete my account” on WhatsApp or by email to ${legalEmail}, or call us.`,
+            'In the Azul Santé app: Account tab, then “Delete my account” at the very bottom. Deletion is immediate.',
+            `Without the app: send us “Delete my account” on WhatsApp or by email to ${legalEmail}, or call us.`,
             'Write or call from the phone number of your account: we use it to check that the request comes from you. By email, tell us that number.',
             'Our team confirms the deletion to you. Do not send an identity or medical document with your request.',
           ],
-          body: ['Deletion is free. Our team does it: there is no button in the app yet, and uninstalling the app does not delete your account.'],
+          body: ['Deletion is free. Uninstalling the app does not delete your account.'],
         },
         {
           title: 'What is deleted',
           list: [
             'your name, phone number and access to the account;',
-            'the patient profiles you added and their addresses;',
+            'addresses, and the profiles of patients who have not received any care;',
             'prescriptions and notes that are not linked to any care already given.',
           ],
         },
         {
           title: 'What we have to keep',
           body: [
-            'Reports of care already given and accounting documents are kept for as long as the law requires, then erased. They are not used for anything else.',
+            'Reports of care already given, with the patient’s name, date of birth and sex, the note and prescription for that care, and accounting documents are kept for as long as the law requires. They are not used for anything else.',
           ],
         },
         {
           title: 'Before you delete',
           body: [
-            'If care is planned, tell us whether to cancel it. Deletion is permanent: to come back, you will need to create a new account.',
+            'If care is planned, cancel it first or wait until it ends. Deletion is permanent: to come back, you will need to create a new account.',
             'You can also ask us to erase a single item, such as an address or a patient profile, and keep your account.',
           ],
         },
@@ -604,28 +606,29 @@ export const legalPages: Record<Locale, Record<LegalSlug, LegalPage>> = {
         {
           title: 'تقديم الطلب',
           list: [
-            `أرسل لنا «حذف حسابي» عبر واتساب أو بالبريد الإلكتروني إلى ${legalEmail}، أو اتصل بنا.`,
+            'في تطبيق أزول للصحة: تبويب الحساب، ثم «حذف حسابي» في أسفل الصفحة. الحذف فوري.',
+            `دون التطبيق: أرسل لنا «حذف حسابي» عبر واتساب أو بالبريد الإلكتروني إلى ${legalEmail}، أو اتصل بنا.`,
             'راسلنا أو اتصل بنا من رقم الهاتف المرتبط بحسابك: نستعمله للتحقق من أن الطلب صادر عنك. عبر البريد الإلكتروني، اذكر هذا الرقم.',
             'يؤكد لك فريقنا الحذف. لا ترسل وثيقة هوية ولا وثيقة طبية مع طلبك.',
           ],
-          body: ['الحذف مجاني ويقوم به فريقنا: لا يوجد بعد زر لذلك في التطبيق، وإزالة التطبيق من الهاتف لا تحذف حسابك.'],
+          body: ['الحذف مجاني. إزالة التطبيق من الهاتف لا تحذف حسابك.'],
         },
         {
           title: 'ما الذي يُحذف',
           list: [
             'اسمك ورقم هاتفك وإمكانية الدخول إلى الحساب؛',
-            'ملفات المرضى التي أضفتها وعناوينهم؛',
+            'العناوين، وملفات المرضى الذين لم يتلقوا أي علاج؛',
             'الوصفات والملاحظات غير المرتبطة بأي علاج منجز.',
           ],
         },
         {
           title: 'ما يجب علينا الاحتفاظ به',
-          body: ['نحتفظ بتقارير العلاجات المنجزة والوثائق المحاسبية طيلة المدة التي يفرضها القانون، ثم تُمحى. لا تُستعمل لأي غرض آخر.'],
+          body: ['نحتفظ بتقارير العلاجات المنجزة، مع اسم المريض وتاريخ ميلاده وجنسه وملاحظة ذلك العلاج ووصفته، وبالوثائق المحاسبية، طيلة المدة التي يفرضها القانون. لا تُستعمل لأي غرض آخر.'],
         },
         {
           title: 'قبل الحذف',
           body: [
-            'إذا كان لديك علاج مبرمج، فأخبرنا هل نلغيه. الحذف نهائي: للعودة، يجب إنشاء حساب جديد.',
+            'إذا كان لديك علاج مبرمج، فألغه أولا أو انتظر نهايته. الحذف نهائي: للعودة، يجب إنشاء حساب جديد.',
             'يمكنك أيضا طلب محو معلومة واحدة فقط، مثل عنوان أو ملف مريض، مع الاحتفاظ بحسابك.',
           ],
         },

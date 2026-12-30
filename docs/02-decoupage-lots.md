@@ -127,7 +127,7 @@ Chaque tâche couvre les points d'API et les écrans.
 | 4.10 | Historique : interventions, comptes rendus, reçus, nouvelle réservation en un geste |
 | 4.11 | Évaluation et signalement d'un problème |
 | 4.12 | Messagerie avec la coordination et appel direct |
-| 4.13 | Droits loi 09-08 : accès, rectification, suppression depuis l'application ; mentions légales et message « urgences : 141 et 15 » |
+| 4.13 | Droits loi 09-08 : accès, rectification, suppression depuis l'application ; mentions légales et message « urgences : 141 et 15 » — **suppression livrée le 2026-12-30** (application patient et API) ; restent l'export des données et le traitement au back-office des demandes reçues par WhatsApp |
 
 ## Lot 5 — Application professionnel
 

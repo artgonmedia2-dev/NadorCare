@@ -32,6 +32,12 @@ class DiscardUnusedPrescriptions
             ->limit(100));
     }
 
+    /** Compte supprimé : aucune ordonnance sans soin ne lui survit. */
+    public function allFor(User $user): int
+    {
+        return $this->discard($this->unused()->where('uploaded_by', $user->getKey()));
+    }
+
     public function expired(): int
     {
         return $this->discard($this->unused()->where('created_at', '<', now()->subHours(self::KEEP_HOURS)));

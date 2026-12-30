@@ -191,6 +191,22 @@ class NcLocalizationsAr extends NcLocalizations {
   String get logoutConfirmBody => 'ستحتاج إلى رمز جديد لتسجيل الدخول من جديد.';
 
   @override
+  String get accountDelete => 'حذف حسابي';
+
+  @override
+  String get accountDeleteTitle => 'هل تريد حذف حسابك؟';
+
+  @override
+  String get accountDeleteBody =>
+      'الحذف نهائي. سيُمحى اسمك ورقمك وعناوينك وإمكانية الاطلاع على سجلك. نحتفظ بتقارير العلاجات المنجزة، مع اسم المريض، طيلة المدة التي يفرضها القانون.';
+
+  @override
+  String get accountDeleteConfirm => 'نعم، احذف';
+
+  @override
+  String get accountDeleted => 'تم حذف حسابك.';
+
+  @override
   String get errorNetwork => 'لا يوجد اتصال. تحقق من الشبكة وحاول من جديد.';
 
   @override
