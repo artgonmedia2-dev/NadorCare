@@ -668,6 +668,17 @@ export function BookingWizard({ locale, t, service, evening = null }: Props) {
             </label>
           ))}
         </fieldset>
+        {/* Nouvel onglet : quitter la page effacerait la réservation en cours. */}
+        <p className="small">
+          <a className="text-link" href={`/${locale}/conditions-utilisation`} target="_blank">
+            {t.consentReadTerms}
+          </a>
+        </p>
+        <p className="small">
+          <a className="text-link" href={`/${locale}/confidentialite`} target="_blank">
+            {t.consentReadPrivacy}
+          </a>
+        </p>
         <div className="actions">
           <SubmitButton busy={busy} label={t.consentAccept} disabled={!all} />
           <button type="button" className="button button-text" disabled={busy} onClick={() => go('phone')}>

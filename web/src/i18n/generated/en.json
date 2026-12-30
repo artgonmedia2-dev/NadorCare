@@ -266,5 +266,9 @@
   "zoneFaqTitle": "Questions about care in {town}",
   "zonePriceQ": "Is the price the same in {town} as in Nador?",
   "zonePriceA": "The prices shown are daytime prices, travel within Nador included. For {town}, we confirm the total, travel included, before the care. You pay the caregiver in cash.",
-  "zoneOthersTitle": "Other towns we serve"
+  "zoneOthersTitle": "Other towns we serve",
+  "legalNav": "Legal information",
+  "legalContact": "Contact us",
+  "consentReadTerms": "Read the terms of use",
+  "consentReadPrivacy": "Read the privacy policy"
 }

@@ -1,4 +1,5 @@
 import { AdsTag } from '@/components/AdsTag';
+import { legalPages, legalSlugs } from '@/content/legal';
 import { contact, googleProfileUrl, openingHours, servedTowns } from '@/content/agency';
 import type { Metadata, Viewport } from 'next';
 import { Figtree, Noto_Sans } from 'next/font/google';
@@ -225,6 +226,15 @@ export default async function LocaleLayout({ children, params }: Props) {
               </div>
             </div>
           </div>
+          <nav className="container footer-legal" aria-label={t.legalNav}>
+            <ul>
+              {legalSlugs.map((slug) => (
+                <li key={slug}>
+                  <Link href={`/${locale}/${slug}`}>{legalPages[locale][slug].title}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </footer>
 
         {(phone || whatsapp) && (

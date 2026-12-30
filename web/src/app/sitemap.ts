@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 
+import { legalSlugs } from '@/content/legal';
 import { zones } from '@/content/zones';
 import { defaultLocale, locales } from '@/i18n/config';
 import { absoluteUrl } from '@/lib/seo';
@@ -22,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/soins',
     '/tarifs',
     '/zones',
+    ...legalSlugs.map((slug) => `/${slug}`),
     ...zones.map((zone) => `/zones/${zone.slug}`),
     ...services.filter((service) => service.delivery_mode === 'home').map((service) => `/soins/${service.slug}`),
   ];

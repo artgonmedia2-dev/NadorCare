@@ -171,7 +171,11 @@
     "zoneFaqTitle": "Questions sur les soins à {town}",
     "zonePriceQ": "Le tarif est-il le même à {town} qu'à Nador ?",
     "zonePriceA": "Les tarifs affichés sont ceux du jour, déplacement à Nador compris. Pour {town}, nous vous confirmons le total, déplacement compris, avant le soin. Vous réglez en espèces au soignant.",
-    "zoneOthersTitle": "Autres villes desservies"
+    "zoneOthersTitle": "Autres villes desservies",
+    "legalNav": "Informations légales",
+    "legalContact": "Nous écrire",
+    "consentReadTerms": "Lire les conditions d'utilisation",
+    "consentReadPrivacy": "Lire la politique de confidentialité"
   },
   "en": {
     "siteName": "Azul Santé",
@@ -345,7 +349,11 @@
     "zoneFaqTitle": "Questions about care in {town}",
     "zonePriceQ": "Is the price the same in {town} as in Nador?",
     "zonePriceA": "The prices shown are daytime prices, travel within Nador included. For {town}, we confirm the total, travel included, before the care. You pay the caregiver in cash.",
-    "zoneOthersTitle": "Other towns we serve"
+    "zoneOthersTitle": "Other towns we serve",
+    "legalNav": "Legal information",
+    "legalContact": "Contact us",
+    "consentReadTerms": "Read the terms of use",
+    "consentReadPrivacy": "Read the privacy policy"
   },
   "ar": {
     "siteName": "أزول للصحة",
@@ -519,6 +527,10 @@
     "zoneFaqTitle": "أسئلة حول العلاج في {town}",
     "zonePriceQ": "هل السعر في {town} هو نفسه في الناظور؟",
     "zonePriceA": "الأسعار المعروضة هي أسعار النهار، والتنقل داخل الناظور مشمول. بالنسبة إلى {town}، نؤكد لك المبلغ الإجمالي، مع التنقل، قبل العلاج. تدفع نقدا للمعالج.",
-    "zoneOthersTitle": "مدن أخرى نغطيها"
+    "zoneOthersTitle": "مدن أخرى نغطيها",
+    "legalNav": "معلومات قانونية",
+    "legalContact": "راسلنا",
+    "consentReadTerms": "قراءة شروط الاستخدام",
+    "consentReadPrivacy": "قراءة سياسة الخصوصية"
   }
 }

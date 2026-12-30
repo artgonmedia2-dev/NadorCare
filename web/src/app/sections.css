@@ -553,3 +553,56 @@ button.chip {
   }
 }
 
+
+/* --- Pages légales (2026-12-30) : une colonne de lecture --- */
+.legal {
+  padding-block: clamp(2rem, 5vw, 3.25rem);
+}
+
+.legal > * {
+  max-width: 44rem;
+}
+
+.legal > section {
+  margin-block-start: 2rem;
+}
+
+.legal :is(p, ul, dl) {
+  margin-block-start: 0.75rem;
+}
+
+.legal ul {
+  padding-inline-start: 1.25rem;
+}
+
+.legal li + li {
+  margin-block-start: 0.4rem;
+}
+
+.legal dl > div {
+  padding-block: 0.6rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.legal dt {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.legal dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: start;
+}
+
+/* `dir="auto"` choisit le sens des lettres, pas le bord : la valeur reste sous son libellé. */
+[dir="rtl"] .legal dd {
+  text-align: right;
+}
+
+.footer-legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-block-start: 1.5rem;
+}

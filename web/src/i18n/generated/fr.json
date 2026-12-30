@@ -266,5 +266,9 @@
   "zoneFaqTitle": "Questions sur les soins à {town}",
   "zonePriceQ": "Le tarif est-il le même à {town} qu'à Nador ?",
   "zonePriceA": "Les tarifs affichés sont ceux du jour, déplacement à Nador compris. Pour {town}, nous vous confirmons le total, déplacement compris, avant le soin. Vous réglez en espèces au soignant.",
-  "zoneOthersTitle": "Autres villes desservies"
+  "zoneOthersTitle": "Autres villes desservies",
+  "legalNav": "Informations légales",
+  "legalContact": "Nous écrire",
+  "consentReadTerms": "Lire les conditions d'utilisation",
+  "consentReadPrivacy": "Lire la politique de confidentialité"
 }
